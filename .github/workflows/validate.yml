@@ -25,4 +25,31 @@ jobs:
       - name: Run calculation tests
         run: node --test tests/*.test.cjs
       - name: Validate PWA manifest and offline assets
-        run: node -e "const fs=require('fs'); JSON.parse(fs.readFileSync('manifest.webmanifest','utf8')); const sw=fs.readFileSync('sw.js','utf8'); for (const f of ['./field-lab-core.js','./field-lab.js','./extended-instruments.js']) { if (!sw.includes(f)) throw new Error('Missing offline asset '+f); } console.log('Manifest and offline assets: OK')"
+        run: |
+          node - <<'NODE'
+          const fs = require('node:fs');
+          const manifest = JSON.parse(fs.readFileSync('manifest.webmanifest', 'utf8'));
+          const sw = fs.readFileSync('sw.js', 'utf8');
+          const requiredFiles = [
+            './index.html',
+            './styles.css',
+            './app.js',
+            './manifest.webmanifest',
+            './icon.svg',
+            './field-lab-core.js',
+            './field-lab.js',
+            './extended-instruments.js'
+          ];
+          for (const file of requiredFiles) {
+            if (!fs.existsSync(file.slice(2))) {
+              throw new Error('Missing required offline file: ' + file);
+            }
+            if (!sw.includes(file)) {
+              throw new Error('Missing offline asset in service worker: ' + file);
+            }
+          }
+          if (!Array.isArray(manifest.icons) || manifest.icons.length === 0) {
+            throw new Error('PWA manifest must declare at least one icon');
+          }
+          console.log('Manifest and offline assets validation passed.');
+          NODE
