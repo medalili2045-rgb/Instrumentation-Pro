@@ -10,7 +10,9 @@ A free, bilingual Arabic-English Progressive Web App (PWA) for industrial instru
 - Common ISA/P&ID tag glossary with project-convention caveats.
 - Field troubleshooting guide with possible causes, safe verification sequence and cautions.
 - Technical quiz, field checklist, local favorites and checklist progress.
-- Official reference links (ISA, Emerson, FieldComm Group, Endress+Hauser, IEC and OSHA).
+- Official reference links (ISA, Emerson, Siemens, Yokogawa, ABB, FieldComm Group, Endress+Hauser, IEC and OSHA).
+- Hydrostatic level and square-root DP-flow teaching calculators.
+- Calibration verification vs sensor/analog trim guidance, plus a generic documented verification sequence.
 - PWA offline cache with versioned cache invalidation.
 
 ## Open
