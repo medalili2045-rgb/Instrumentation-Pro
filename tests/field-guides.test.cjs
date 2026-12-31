@@ -4,7 +4,7 @@ const guides = require("../field-guides.js");
 
 test("field guide library contains the expected practical topics", () => {
   const ids = new Set(guides.map(guide => guide.id));
-  for (const id of ["loop-check", "dp-impulse-lines", "control-valve", "temperature-sensors", "hart-commissioning", "gas-detection", "analyzer-sampling", "sis-proof-testing"]) {
+  for (const id of ["loop-check", "dp-impulse-lines", "control-valve", "temperature-sensors", "hart-commissioning", "gas-detection", "analyzer-sampling", "analog-io-modules", "hazardous-area-is", "instrument-air", "sis-proof-testing"]) {
     assert.ok(ids.has(id), "missing guide: " + id);
   }
 });
