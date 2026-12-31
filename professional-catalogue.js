@@ -1,7 +1,7 @@
 "use strict";
 (() => {
   const $ = (id) => document.getElementById(id);
-  const lang = () => document.documentElement.lang === "en" ? "en" : "ar";
+  const lang = () => document.documentElement?.lang === "en" ? "en" : "ar";
   const categoryNames = {
     all:{ar:"كل الفئات",en:"All categories"},
     pressure:{ar:"الضغط",en:"Pressure"},
