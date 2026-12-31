@@ -45,3 +45,25 @@ img,svg,video,canvas{max-width:100%;height:auto}
   .brand small{max-width:155px}
   .quick-stats{gap:12px}
 }
+
+
+/* Research-backed field playbooks */
+.field-guide-list{display:grid;gap:13px}
+.field-guide-card{min-width:0;background:linear-gradient(145deg,#132536,#0d1a27);border:1px solid var(--line);border-radius:13px;padding:15px}
+.guide-card-head>small{display:block;color:var(--cyan);font-size:9px;letter-spacing:1.3px;direction:ltr;text-align:start}
+.guide-card-head h3{font-size:17px;line-height:1.5;margin:4px 0 6px}
+.guide-card-head p{font-size:12px;line-height:1.85;color:var(--muted);margin:0 0 12px}
+.guide-section-list{display:grid;gap:7px}
+.guide-section{border:1px solid var(--line);border-radius:9px;background:#0a1722;padding:0 11px}
+.guide-section summary{padding:11px 1px;cursor:pointer;color:var(--cyan);font-size:12px;font-weight:700;line-height:1.6}
+.guide-section ul{margin:0;padding:0 20px 12px 0}
+html[dir="ltr"] .guide-section ul{padding:0 0 12px 20px}
+.guide-section li{font-size:11px;line-height:1.9;color:#c6d3dc;padding:3px 0}
+.guide-warning{margin-top:11px;border:1px solid #66502f;background:#241e14;border-radius:9px;padding:11px}
+.guide-warning b{font-size:11px;color:var(--gold)}
+.guide-warning p{font-size:11px;line-height:1.8;color:#dfd0b2;margin:4px 0 0}
+.guide-sources{display:flex;flex-wrap:wrap;gap:8px 13px;align-items:center;margin-top:11px;padding-top:10px;border-top:1px solid var(--line)}
+.guide-sources b{width:100%;font-size:11px;color:var(--cyan)}
+.guide-sources a{font-size:10px;line-height:1.6;color:var(--cyan);text-decoration:none;overflow-wrap:anywhere}
+.guide-sources a:hover{text-decoration:underline}
+@media(max-width:600px){.field-guide-card{padding:12px}.guide-card-head h3{font-size:15px}.guide-section li{font-size:11px}}
