@@ -1,7 +1,7 @@
 "use strict";
 (() => {
   const $ = (id) => document.getElementById(id);
-  const lang = () => document.documentElement.lang === "en" ? "en" : "ar";
+  const lang = () => document.documentElement?.lang === "en" ? "en" : "ar";
   const categoryNames = {
     all:{ar:"كل الفئات",en:"All categories"},
     pressure:{ar:"الضغط",en:"Pressure"},
@@ -44,7 +44,13 @@
 
   function buildIndex() {
     const result = [];
-    const add = (record) => { if (record && record.id && !result.some(x=>x.id===record.id)) result.push(record); };
+    const add = (record) => {
+      if (!record || !record.id) return;
+      const identity = normalize([record.tag,record.name?.en].join("|"));
+      if (result.some(existing => existing.id===record.id ||
+        normalize([existing.tag,existing.name?.en].join("|"))===identity)) return;
+      result.push(record);
+    };
     (window.InstrumentationProfessionalCatalogue || []).forEach(add);
     (window.InstrumentationBaseCatalogue || []).forEach(x => add({
       id:"base-"+x.tag, category:x.cat || "automation", tag:x.tag,
@@ -90,7 +96,7 @@
     return score;
   }
 
-  window.InstrumentationCatalogueSearch = {normalize, scoreRecord};
+  window.InstrumentationCatalogueSearch = {normalize, scoreRecord, buildIndex};
   const state={query:"",category:"all",selected:null,records:[]};
   function searchRecords(query, category) {
     return state.records.map(record=>({record,score:scoreRecord(record,query)}))

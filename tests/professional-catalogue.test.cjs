@@ -49,6 +49,21 @@ test("every catalogue record has a stable unique identifier and core fields", ()
   }
 });
 
+test("unified index removes exact duplicate entries across existing catalogues", () => {
+  sandbox.window.InstrumentationBaseCatalogue = [{
+    tag:"PT", name:"Pressure Transmitter", ar:"مرسل ضغط", cat:"pressure",
+    principle:{ar:"",en:""}, checks:{ar:"",en:""}, notes:{ar:"",en:""}
+  }];
+  sandbox.window.InstrumentationExtendedCatalogue = [{
+    tag:"PT", en:"Pressure Transmitter", ar:"مرسل ضغط",
+    principleEn:"duplicate core record", principleAr:"سجل مكرر",
+    checkEn:"check", checkAr:"فحص", limitEn:"limit", limitAr:"حد"
+  }];
+  const merged=search.buildIndex();
+  const matches=merged.filter(record=>record.tag==="PT" && record.name?.en?.toLowerCase()==="pressure transmitter");
+  assert.equal(matches.length,1,"matching base/specialist records should not appear twice");
+});
+
 test("search matches product families, model identifiers, aliases and equipment grades", () => {
   const byId = id => records.find(record => record.id === id);
   assert.ok(search.scoreRecord(byId("pressure-pt"), "3051") > 0, "Rosemount 3051 model family must be searchable");
