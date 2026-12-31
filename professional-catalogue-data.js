@@ -165,5 +165,30 @@
     principle:r[6], components:r[7], inspection:r[8], faults:r[9], safety:r[10],
     references:(r[11]||"").split("|").filter(Boolean).map(url=>({label:sourceLabels[url]||"Manufacturer / standards reference",url}))
   }));
+  const photoMap = {
+    "pressure-pt": [
+      {url:"https://www.emerson.com/is/image/emerson/1-dl-rmt-3051t-rt-inline-family?fmt=webp-alpha&qlt=95",alt:"Rosemount 3051 pressure transmitter",caption:"Rosemount 3051 — manufacturer product image",source:"Emerson official product image",sourceUrl:"https://www.emerson.com/en/measurement-instrumentation/products/rosemount-3051-pressure-transmitter-family",license:"Official product image; subject to manufacturer website terms",kind:"manufacturer"},
+      {url:"https://commons.wikimedia.org/wiki/Special:FilePath/Vessel_pressure_instrumentation.jpg",alt:"Pressure instruments installed on a process vessel",caption:"Typical pressure instrumentation installation — not a model-specific image",source:"Alnitak3 · CC BY-SA 4.0",sourceUrl:"https://commons.wikimedia.org/wiki/File:Vessel_pressure_instrumentation.jpg",license:"CC BY-SA 4.0",kind:"application"}
+    ],
+    "pressure-pdt": [
+      {url:"https://commons.wikimedia.org/wiki/Special:FilePath/Flow_measurement_with_dP_cell.jpg",alt:"Differential pressure flow measurement installation",caption:"DP measurement application — generic illustration, not a particular transmitter model",source:"Bitjungle · CC BY-SA 4.0",sourceUrl:"https://commons.wikimedia.org/wiki/File:Flow_measurement_with_dP_cell.jpg",license:"CC BY-SA 4.0",kind:"application"}
+    ],
+    "valves-pos": [
+      {url:"https://commons.wikimedia.org/wiki/Special:FilePath/Control_valve_with_positioner.jpg",alt:"Control valve with digital positioner",caption:"Control valve and positioner application — confirm actual model separately",source:"Bitjungle · CC BY-SA 4.0",sourceUrl:"https://commons.wikimedia.org/wiki/File:Control_valve_with_positioner.jpg",license:"CC BY-SA 4.0",kind:"application"}
+    ],
+    "valves-fcv": [
+      {url:"https://commons.wikimedia.org/wiki/Special:FilePath/Control_valve_with_positioner.jpg",alt:"Control valve with positioner",caption:"Control valve installation example — not a model-specific assembly",source:"Bitjungle · CC BY-SA 4.0",sourceUrl:"https://commons.wikimedia.org/wiki/File:Control_valve_with_positioner.jpg",license:"CC BY-SA 4.0",kind:"application"}
+    ],
+    "flow-ft-dp": [
+      {url:"https://commons.wikimedia.org/wiki/Special:FilePath/Flow_measurement_with_dP_cell.jpg",alt:"Differential pressure flow measurement",caption:"DP flow measurement application — generic installation image",source:"Bitjungle · CC BY-SA 4.0",sourceUrl:"https://commons.wikimedia.org/wiki/File:Flow_measurement_with_dP_cell.jpg",license:"CC BY-SA 4.0",kind:"application"}
+    ],
+    "flow-fe-orifice": [
+      {url:"https://commons.wikimedia.org/wiki/Special:FilePath/Flow_measurement_with_dP_cell.jpg",alt:"Orifice differential pressure flow setup",caption:"DP/orifice flow application — verify the actual primary element drawing",source:"Bitjungle · CC BY-SA 4.0",sourceUrl:"https://commons.wikimedia.org/wiki/File:Flow_measurement_with_dP_cell.jpg",license:"CC BY-SA 4.0",kind:"application"}
+    ],
+    "level-lt-radar": [
+      {url:"https://commons.wikimedia.org/wiki/Special:FilePath/Vessel_level_instrumentation.jpg",alt:"Level instrumentation mounted on a vessel",caption:"Vessel level instrumentation example — not a specific radar model",source:"Alnitak3 · CC BY-SA 4.0",sourceUrl:"https://commons.wikimedia.org/wiki/File:Vessel_level_instrumentation.jpg",license:"CC BY-SA 4.0",kind:"application"}
+    ]
+  };
+  for (const record of entries) record.photos = photoMap[record.id] || [];
   window.InstrumentationProfessionalCatalogue = entries;
 })();
