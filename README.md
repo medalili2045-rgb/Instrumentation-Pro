@@ -42,6 +42,9 @@ This is an educational reference, not a certified calibration system, engineerin
 - Emerson, Rosemount 3051P manual: https://www.emerson.com/is/content/emerson/en/measurement-instrumentation/technical/products/pressure/documents/doc-rosemount-3051-00809-0700-4001.pdf
 - FieldComm Group, HART Technology Explained: https://www.fieldcommgroup.org/technologies/hart/hart-technology-explained
 - Endress+Hauser, Flow Measurement Overview: https://www.endress.com/en/field-instruments-overview/flow-measurement-product-overview
+- Endress+Hauser, Level Measurement Technologies: https://www.endress.com/en/field-instruments-overview/level-measurement
+- Endress+Hauser, Guided Radar Measurement Principle: https://www.endress.com/en/field-instruments-overview/level-measurement/Guided-radar-level-measurement
+- Endress+Hauser, Ultrasonic Measurement Principle: https://www.mesc.endress.com/en/field-instruments-overview/level-measurement/Ultrasonic-level-measurement
 - IEC TR 61511-0: https://webstore.iec.ch/en/publication/60766
 - OSHA 1910.147, Control of Hazardous Energy: https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.147
 
