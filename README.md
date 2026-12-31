@@ -62,3 +62,21 @@ The existing application has been extended in-place with:
 - Additional bilingual specialist reference entries for PLC, DCS, SCADA, HART, Modbus, FOUNDATION Fieldbus, instrument air and SIS/ESD.
 
 The PWA service-worker cache is versioned to v3.1.0 and includes the new calculator script. Automated tests cover the engineering calculation functions and catalogue structure. Safety: calculator outputs are educational estimates; verify exact model data, process conditions, approved drawings, site permits and qualified engineering review before field decisions.
+
+
+## Field-reference release update (2026-12-31)
+
+This update extends the existing application in place; it does not replace its original structure.
+
+- Existing baseline catalogue: 26 instrument records. Specialist catalogue: 28 bilingual structured records, including PLC, DCS, SCADA, HART, Modbus, FOUNDATION Fieldbus, instrument air and SIS/ESD.
+- Interactive engineering calculations: 4–20 mA/PV scaling, pressure units, DP hydrostatic level, DP square-root flow, loop voltage budget, °C/°F/K, Pt100/Pt1000 Callendar–Van Dusen resistance/temperature, generic analogue scaling, span/error and simplified liquid Kv/Cv.
+- Field lab: five-point as-found calibration verification, loop voltage budget, conceptual wiring diagrams and eight bilingual troubleshooting scenarios.
+- PWA: SVG plus 192×192 and 512×512 PNG icons; the service-worker cache is versioned as v3.2.0 and precaches the app's core assets.
+- CI checks JavaScript syntax, engineering calculation tests, PWA manifest declarations, PNG signatures/dimensions, and the presence of every declared offline asset.
+
+The current automated suite contains 17 Node.js tests. It does not yet constitute full browser/device acceptance testing, live offline-mode verification on Android, exhaustive external-link monitoring, or a complete manufacturer-specific work procedure library. The app is an educational engineering reference; actual configuration, calibration, proof testing, valve sizing and commissioning must follow the exact device manual, approved project documents, site permits, isolation requirements and qualified supervision.
+
+### Calculation assumptions
+
+- Pt100/Pt1000 resistance uses the Callendar–Van Dusen coefficients published in WIKA technical information over the calculator's stated -200 to +600 °C range; sensor operating limits depend on the actual element and assembly.
+- The valve coefficient tool is a simplified single-phase, non-flashing, non-cavitating liquid estimate using Q in m³/h, ΔP in bar and specific gravity. It is not a full IEC 60534 / ISA-75 sizing calculation and must not be used for gas, steam or final valve selection.
