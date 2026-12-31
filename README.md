@@ -1,23 +1,37 @@
 # Instrumentation Pro
 
-An Arabic-first, mobile-friendly technical reference for industrial instrumentation and process control.
+A free, bilingual Arabic-English Progressive Web App (PWA) for industrial instrumentation, measurement and process control.
 
-## Preview features
-- Searchable instrument library: PT, TT, RTD, thermocouple, LT, FT, PDT, PG, LS, control valve, I/P converter, and rotameter.
-- Linear 4–20 mA range calculator.
-- ISA/P&ID tag glossary.
-- Introductory troubleshooting guide.
-- Short technical quiz.
-- Progressive Web App manifest and offline cache.
+## Included in v1.1
+- Arabic / English language toggle with RTL/LTR layout.
+- 25+ instrument reference entries across pressure, temperature, level, flow, final elements and analyzers.
+- Device principle, typical applications, inspection points and model-specific safety notes.
+- 4–20 mA forward and reverse calculators, loop resistor voltage-drop calculator, pressure unit conversion.
+- Common ISA/P&ID tag glossary with project-convention caveats.
+- Field troubleshooting guide with possible causes, safe verification sequence and cautions.
+- Technical quiz, field checklist, local favorites and checklist progress.
+- Official reference links (ISA, Emerson, FieldComm Group, Endress+Hauser, IEC and OSHA).
+- PWA offline cache with versioned cache invalidation.
 
 ## Open
-Once GitHub Pages deployment completes, open:
 https://medalili2045-rgb.github.io/Instrumentation-Pro/
 
-On Android Chrome, use the browser menu and choose **Add to Home screen** (or **Install app**, if shown).
+On Android Chrome, open the URL and choose **Install app** or **Add to Home screen** from the browser menu.
 
-## Safety
-This is an educational reference, not a substitute for site procedures or the exact manual for the installed model. Follow permit-to-work, isolation/LOTO, and qualified supervision. Never disconnect or calibrate live process equipment without authorization.
+## Offline behaviour
+The app shell and its bundled reference content are cached after the first successful HTTPS visit. The official external manuals and source links still require an internet connection. Browser storage can be cleared by the operating system, so do not use local favourites/checklists as official maintenance records.
 
-## Project status
-Early review build. Manufacturer-specific manuals, verified citations, expanded calibration procedures, and comprehensive functional testing are still pending.
+## Technical and safety limitations
+This is an educational reference, not a certified calibration system, engineering design tool, permit system, or replacement for approved site procedures. Exact menus, ranges, alarm currents, wiring, hazardous-area requirements and calibration sequences vary by manufacturer, model, firmware and application. Always use the exact manufacturer manual, approved datasheet, project drawings and site procedures. Do not bypass trips/interlocks or work on live process equipment without authorization, isolation/LOTO and qualified supervision.
+
+## Sources
+- ISA, ANSI/ISA-5.1-2024: https://www.isa.org/standard/isa-5-1
+- Emerson, Rosemount 4051S manual: https://www.emerson.com/en/measurement-instrumentation/catalog/pressure-measurement/4051s-manual
+- Emerson, Rosemount 3051P manual: https://www.emerson.com/is/content/emerson/en/measurement-instrumentation/technical/products/pressure/documents/doc-rosemount-3051-00809-0700-4001.pdf
+- FieldComm Group, HART Technology Explained: https://www.fieldcommgroup.org/technologies/hart/hart-technology-explained
+- Endress+Hauser, Flow Measurement Overview: https://www.endress.com/en/field-instruments-overview/flow-measurement-product-overview
+- IEC TR 61511-0: https://webstore.iec.ch/en/publication/60766
+- OSHA 1910.147, Control of Hazardous Energy: https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.147
+
+## License and standards
+No proprietary standard text or commercial manual content is reproduced. Follow the licensing terms of external standards and manuals.
