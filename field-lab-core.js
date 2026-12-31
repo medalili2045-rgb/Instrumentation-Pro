@@ -4,7 +4,7 @@
   if(typeof module!=="undefined"&&module.exports) module.exports=api;
   if(root) root.InstrumentationFieldCore=api;
 })(typeof globalThis!=="undefined"?globalThis:this,function(){
-  const finite=(n)=>Number.isFinite(Number(n));
+  const finite=(n)=>n!==null&&n!==""&&n!==undefined&&Number.isFinite(Number(n));
   function validSpan(lrv,urv){
     if(!finite(lrv)||!finite(urv)||Number(urv)===Number(lrv)) throw new RangeError("A finite, non-zero span is required");
   }
