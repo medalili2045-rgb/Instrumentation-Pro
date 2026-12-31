@@ -21,7 +21,7 @@ jobs:
           node --check field-lab-core.js
           node --check field-lab.js
           node --check extended-instruments.js
-          node --check advanced-calculators.js
+          node --check advanced-calculators.js\n          node --check field-guides.js
           node --check sw.js
       - name: Run calculation tests
         run: node --test tests/*.test.cjs
@@ -43,7 +43,7 @@ jobs:
             './field-lab-core.js',
             './field-lab.js',
             './extended-instruments.js',
-            './advanced-calculators.js'
+            './advanced-calculators.js',\n            './field-guides.js'
           ];
           const pngSignature = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
           for (const [file, size] of [['icon-192.png', 192], ['icon-512.png', 512]]) {
@@ -69,5 +69,5 @@ jobs:
           if (!Array.isArray(manifest.icons) || manifest.icons.length === 0) {
             throw new Error('PWA manifest must declare at least one icon');
           }
-          console.log('Manifest and offline assets validation passed.');
+          if (!html.includes('src="field-guides.js"') || !html.includes('id="fieldGuideList"')) {\n            throw new Error('Field guide library is not wired into index.html');\n          }\n          console.log('Manifest and offline assets validation passed.');
           NODE
