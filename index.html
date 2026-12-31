@@ -63,6 +63,13 @@
 <div class="loop-diagram" role="img" aria-label="Simplified 24 volt two wire transmitter current loop">
 <div class="loop-node">+24 V<br><small>DC supply</small></div><span class="loop-arrow">→</span><div class="loop-node">TX<br><small>2-wire transmitter</small></div><span class="loop-arrow">→</span><div class="loop-node">AI<br><small>Input / load</small></div><span class="loop-arrow">→</span><div class="loop-node">0 V<br><small>Return</small></div>
 </div><p class="muted" data-lab-text="diagramNote">رسم تعليمي مفاهيمي؛ تحقق من القطبية وطريقة توصيل AI ومقاومته من مخطط المشروع ودليل الجهاز.</p></div>
+<div class="panel"><h3 data-lab-text="wiringTitle">Other common wiring and signal paths</h3>
+<div class="wiring-card"><b data-lab-text="fourWire">4-wire transmitter</b><div class="signal-chain"><span>Power supply</span><i>→</i><span>Transmitter power</span><em>separate from</em><span>4–20 mA output</span><i>→</i><span>AI channel</span></div><p class="muted" data-lab-text="fourWireNote"></p></div>
+<div class="wiring-card"><b data-lab-text="rtd3">3-wire RTD concept</b><div class="signal-chain"><span>Lead B</span><i>↘</i><span>RTD element</span><i>←</i><span>Lead B</span><span>Lead A</span><i>↗</i></div><p class="muted" data-lab-text="rtd3Note"></p></div>
+<div class="wiring-card"><b data-lab-text="tc">Thermocouple loop</b><div class="signal-chain"><span>TC + / −</span><i>→</i><span>Matching extension cable</span><i>→</i><span>CJC / transmitter / AI</span></div><p class="muted" data-lab-text="tcNote"></p></div>
+<div class="wiring-card"><b data-lab-text="ioChain">Field-to-control signal path</b><div class="signal-chain"><span>Instrument</span><i>→</i><span>Field JB</span><i>→</i><span>Marshalling</span><i>→</i><span>AI card</span><i>→</i><span>PLC / DCS</span></div><p class="muted" data-lab-text="ioChainNote"></p></div>
+<div class="wiring-card"><b data-lab-text="pneumatic">Pneumatic control path</b><div class="signal-chain"><span>4–20 mA</span><i>→</i><span>I/P</span><i>→</i><span>Positioner</span><i>→</i><span>Actuator</span><i>→</i><span>Valve</span></div><p class="muted" data-lab-text="pneumaticNote"></p></div>
+</div>
 <div class="panel"><h3 data-lab-text="guides">مذكرات ميدانية حسب نوع الجهاز</h3>
 <details class="fault" open><summary data-lab-text="pt">Pressure Transmitter</summary><ol class="steps"><li data-lab-text="pt1"></li><li data-lab-text="pt2"></li><li data-lab-text="pt3"></li><li data-lab-text="pt4"></li><li data-lab-text="pt5"></li></ol></details>
 <details class="fault"><summary data-lab-text="temp">RTD / Thermocouple</summary><ol class="steps"><li data-lab-text="temp1"></li><li data-lab-text="temp2"></li><li data-lab-text="temp3"></li><li data-lab-text="temp4"></li><li data-lab-text="temp5"></li></ol></details>
