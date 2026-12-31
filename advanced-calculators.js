@@ -16,6 +16,7 @@
     resistanceOhms:{ar:"المقاومة المقاسة (Ω)",en:"Measured resistance (Ω)"},
     calculatedResistance:{ar:"المقاومة النظرية عند درجة الحرارة",en:"Calculated resistance at temperature"},
     signalTitle:{ar:"حاسبة الإشارة والمجال (4–20 mA / 0–10 V)",en:"Signal and range calculator (4–20 mA / 0–10 V)"},
+    signalSpan:{ar:"Span",en:"Span"},
     lrv:{ar:"LRV — الحد الأدنى للمجال",en:"LRV — lower range value"},
     urv:{ar:"URV — الحد الأعلى للمجال",en:"URV — upper range value"},
     signalLow:{ar:"الحد الأدنى للإشارة",en:"Signal lower limit"},
@@ -71,10 +72,12 @@
       const lrv=value("advSignalLrv"),urv=value("advSignalUrv"),low=value("advSignalLow"),high=value("advSignalHigh"),signal=value("advSignalValue");
       if([lrv,urv,low,high,signal].some(x=>x===null))throw new TypeError();
       const result=core.analogSignalToValue(signal,lrv,urv,low,high);
+      const range=core.instrumentRange(lrv,urv);
       show("advSignalResult",fmt(result.pv,3));
       show("advSignalPercent",fmt(result.percent,2)+"%");
+      show("advSignalSpan",t("signalSpan")+" = "+fmt(range.span,3));
       show("advSignalError","");
-    }catch{show("advSignalResult","—");show("advSignalPercent","—");show("advSignalError",t("invalid"))}
+    }catch{show("advSignalResult","—");show("advSignalPercent","—");show("advSignalSpan","—");show("advSignalError",t("invalid"))}
   }
   function updateError(){
     try{
