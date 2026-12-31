@@ -1,7 +1,7 @@
 name: Validate Instrumentation Pro
 on:
   push:
-    branches: [main, field-lab-expansion, 'research-field-guides-*']
+    branches: [main, field-lab-expansion, 'research-field-guides-*', visual-online-library]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -23,6 +23,7 @@ jobs:
           node --check extended-instruments.js
           node --check advanced-calculators.js
           node --check field-guides.js
+          node --check visual-library.js
           node --check sw.js
       - name: Run calculation tests
         run: node --test tests/*.test.cjs
@@ -45,7 +46,8 @@ jobs:
             './field-lab.js',
             './extended-instruments.js',
             './advanced-calculators.js',
-            './field-guides.js'
+            './field-guides.js',
+            './visual-library.js'
           ];
           const pngSignature = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
           for (const [file, size] of [['icon-192.png', 192], ['icon-512.png', 512]]) {
@@ -74,5 +76,6 @@ jobs:
           if (!html.includes('src="field-guides.js"') || !html.includes('id="fieldGuideList"')) {
             throw new Error('Field guide library is not wired into index.html');
           }
+          if (!html.includes('src="visual-library.js"') || !html.includes('id="visualLibrary"')) throw new Error('Visual library not wired');
           console.log('Manifest and offline assets validation passed.');
           NODE
