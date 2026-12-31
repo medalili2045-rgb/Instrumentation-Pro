@@ -60,7 +60,7 @@ test("unified index removes exact duplicate entries across existing catalogues",
     checkEn:"check", checkAr:"فحص", limitEn:"limit", limitAr:"حد"
   }];
   const merged=search.buildIndex();
-  const matches=merged.filter(record=>record.tag==="PT" && record.name?.en==="Pressure Transmitter" && record.name?.ar==="مرسل ضغط");
+  const matches=merged.filter(record=>record.tag==="PT" && record.name?.en?.toLowerCase()==="pressure transmitter" && record.name?.ar==="مرسل ضغط");
   assert.equal(matches.length,1,"matching base/specialist records should not appear twice");
 });
 
