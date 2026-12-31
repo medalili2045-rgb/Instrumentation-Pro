@@ -45,7 +45,13 @@
     if(!finite(dpPercent)||Number(dpPercent)<0||Number(dpPercent)>100) throw new RangeError("DP percent must be between 0 and 100");
     return Math.sqrt(Number(dpPercent)/100)*100;
   }
-  function filterCatalogue(items,query){\n    if(!Array.isArray(items)) return [];\n    const q=String(query||"").trim().toLocaleLowerCase();\n    if(!q) return items.slice();\n    return items.filter(item=>[item.tag,item.en,item.ar,item.principleEn,item.principleAr].some(value=>String(value||"").toLocaleLowerCase().includes(q)));\n  }\n  function loopVoltageBudget({supplyV,currentMa,totalLoadOhms,minDeviceV}={}){
+  function filterCatalogue(items,query){
+    if(!Array.isArray(items)) return [];
+    const q=String(query||"").trim().toLocaleLowerCase();
+    if(!q) return items.slice();
+    return items.filter(item=>[item.tag,item.en,item.ar,item.principleEn,item.principleAr].some(value=>String(value||"").toLocaleLowerCase().includes(q)));
+  }
+  function loopVoltageBudget({supplyV,currentMa,totalLoadOhms,minDeviceV}={}){
     if(![supplyV,currentMa,totalLoadOhms,minDeviceV].every(finite)||Number(supplyV)<0||Number(currentMa)<0||Number(totalLoadOhms)<0||Number(minDeviceV)<0)
       throw new RangeError("Loop values must be finite and non-negative");
     const loadDropV=Number(currentMa)/1000*Number(totalLoadOhms);
