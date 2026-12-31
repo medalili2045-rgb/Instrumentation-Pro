@@ -67,3 +67,16 @@ test("searches bilingual instrument catalogue by tag, Arabic or English name", (
   assert.equal(core.filterCatalogue(items, "ph").length, 1);
   assert.equal(core.filterCatalogue(items, "").length, 2);
 });
+
+global.window = global.window || {};
+const catalogue = require("../extended-instruments.js");
+
+test("specialist catalogue contains twenty bilingual, structured entries", () => {
+  assert.equal(catalogue.length, 20);
+  for (const item of catalogue) {
+    for (const key of ["tag","en","ar","principleEn","principleAr","useEn","useAr","checkEn","checkAr","limitEn","limitAr"]) {
+      assert.equal(typeof item[key], "string");
+      assert.ok(item[key].length > 0);
+    }
+  }
+});
