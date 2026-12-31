@@ -20,13 +20,13 @@
     ar:{
       title:"الموسوعة التقنية الشاملة",sub:"ابحث بالاسم، الاختصار، ISA Tag، الشركة، الموديل، الرقم أو الاسم البديل.",
       placeholder:"مثال: Rosemount 3051 أو PT أو B7M أو Proximity M155",
-      result:"نتيجة",open:"فتح الملف التقني",back:"العودة إلى النتائج",aliases:"الأسماء والاختصارات",models:"عائلات وموديلات معروفة",principle:"المبدأ",components:"المكونات",inspection:"الفحص والتحقق",faults:"أعراض وأسباب شائعة",safety:"حدود السلامة",refs:"مصادر رسمية",photos:"صور هذا النوع / الموديل",photosNote:"لا توجد صورة مصنع موثقة مخزنة لكل موديل في التطبيق حالياً. افتح بحث الصور للموديل المحدد، وتأكد من تطابق الملصق والهيئة قبل اعتماد الصورة.",orderCode:"رقم الطلب / Part Number",orderNote:"رقم الطلب الكامل يتغير باختلاف خيارات المادة والمدى والاتصال والشهادات. لا تستنتجه من اسم العائلة؛ طابق لوحة البيانات أو configurator ودليل المصنع.",noResults:"لا توجد نتائج مطابقة. جرّب الاختصار أو رقم الموديل أو الاسم بالإنجليزية.",catalogue:"سجل موسع",base:"المكتبة الأساسية",specialist:"المكتبة التخصصية",searchWeb:"بحث في المراجع والـ Manuals",searchImages:"بحث صور لهذا الموديل",photoTitle:"البحث بمساعدة صورة لوحة البيانات",photoHint:"التقط صورة للوحة البيانات أو اخترها من الهاتف. ستبقى الصورة على جهازك؛ لا يوجد رفع تلقائي أو تعرف آلي داخل التطبيق في هذه النسخة.",choosePhoto:"التقاط / اختيار صورة",lens:"فتح Google Lens يدوياً",textLabel:"اكتب النص المقروء من لوحة البيانات",textPlaceholder:"الشركة، Model، Serial، Order code...",searchText:"ابحث بالنص",noPhoto:"لم تختر صورة بعد",clear:"مسح",records:"سجل تقني",disclaimer:"معلومات التعريف والعائلات هنا للفهرسة الأولية. التوصيل والإعداد والمعايرة والاختبارات يجب أن تتبع دليل الموديل الدقيق ورسومات المشروع وإجراءات الموقع.",
+      result:"نتيجة",open:"فتح الملف التقني",back:"العودة إلى النتائج",aliases:"الأسماء والاختصارات",models:"عائلات وموديلات معروفة",principle:"المبدأ",components:"المكونات",inspection:"الفحص والتحقق",faults:"أعراض وأسباب شائعة",safety:"حدود السلامة",refs:"مصادر رسمية",photos:"صور هذا النوع / الموديل",photosNote:"تظهر هنا الصور التي أمكن توثيق مصدرها. بعض الصور صور تطبيق عامة وليست للموديل نفسه؛ راجع التعليق والترخيص. بقية الموديلات تتوفر لها وصلة بحث صور خارجية، وتحتاج الإنترنت.",orderCode:"رقم الطلب / Part Number",orderNote:"رقم الطلب الكامل يتغير باختلاف خيارات المادة والمدى والاتصال والشهادات. لا تستنتجه من اسم العائلة؛ طابق لوحة البيانات أو configurator ودليل المصنع.",noResults:"لا توجد نتائج مطابقة. جرّب الاختصار أو رقم الموديل أو الاسم بالإنجليزية.",catalogue:"سجل موسع",base:"المكتبة الأساسية",specialist:"المكتبة التخصصية",searchWeb:"بحث في المراجع والـ Manuals",searchImages:"بحث صور لهذا الموديل",photoTitle:"البحث بمساعدة صورة لوحة البيانات",photoHint:"التقط صورة للوحة البيانات أو اخترها من الهاتف. ستبقى الصورة على جهازك؛ لا يوجد رفع تلقائي أو تعرف آلي داخل التطبيق في هذه النسخة.",choosePhoto:"التقاط / اختيار صورة",lens:"فتح Google Lens يدوياً",textLabel:"اكتب النص المقروء من لوحة البيانات",textPlaceholder:"الشركة، Model، Serial، Order code...",searchText:"ابحث بالنص",noPhoto:"لم تختر صورة بعد",clear:"مسح",records:"سجل تقني",disclaimer:"معلومات التعريف والعائلات هنا للفهرسة الأولية. التوصيل والإعداد والمعايرة والاختبارات يجب أن تتبع دليل الموديل الدقيق ورسومات المشروع وإجراءات الموقع.",
       manufacturer:"الشركة / العائلة",tag:"الرمز",category:"الفئة"
     },
     en:{
       title:"Industrial Technical Catalogue",sub:"Search by name, abbreviation, ISA tag, manufacturer, model, number or alias.",
       placeholder:"Example: Rosemount 3051, PT, B7M, Proximity M155",
-      result:"results",open:"Open technical record",back:"Back to results",aliases:"Aliases & abbreviations",models:"Known product families / models",principle:"Principle",components:"Main components",inspection:"Inspection & verification",faults:"Common symptoms / causes",safety:"Safety boundary",refs:"Official references",photos:"Images for this type / model",photosNote:"A verified manufacturer photo is not stored for every model in the app yet. Open image search for the exact model and confirm the nameplate and physical variant before relying on a picture.",orderCode:"Order code / Part number",orderNote:"The complete order code changes with material, range, connection and approval options. Do not infer it from a family name; match the nameplate or official configurator and manual.",noResults:"No matching records. Try a tag, model number or English name.",catalogue:"Expanded catalogue",base:"Core catalogue",specialist:"Specialist catalogue",searchWeb:"Search manuals and references",searchImages:"Search model images",photoTitle:"Photo-assisted nameplate lookup",photoHint:"Take or choose a nameplate photo. It stays on your device; this release does not upload it or perform automatic visual recognition.",choosePhoto:"Take / choose photo",lens:"Open Google Lens manually",textLabel:"Type text visible on the nameplate",textPlaceholder:"Manufacturer, Model, Serial, Order code...",searchText:"Search text",noPhoto:"No photo selected",clear:"Clear",records:"records",disclaimer:"Identification and family names are for initial indexing. Wiring, setup, calibration and testing must follow the exact model manual, project drawings and site procedures.",
+      result:"results",open:"Open technical record",back:"Back to results",aliases:"Aliases & abbreviations",models:"Known product families / models",principle:"Principle",components:"Main components",inspection:"Inspection & verification",faults:"Common symptoms / causes",safety:"Safety boundary",refs:"Official references",photos:"Images for this type / model",photosNote:"Only images with traceable sources are shown here. Some are generic application photos, not the exact model; check each caption and licence. Other models open an external image search and require internet.",orderCode:"Order code / Part number",orderNote:"The complete order code changes with material, range, connection and approval options. Do not infer it from a family name; match the nameplate or official configurator and manual.",noResults:"No matching records. Try a tag, model number or English name.",catalogue:"Expanded catalogue",base:"Core catalogue",specialist:"Specialist catalogue",searchWeb:"Search manuals and references",searchImages:"Search model images",photoTitle:"Photo-assisted nameplate lookup",photoHint:"Take or choose a nameplate photo. It stays on your device; this release does not upload it or perform automatic visual recognition.",choosePhoto:"Take / choose photo",lens:"Open Google Lens manually",textLabel:"Type text visible on the nameplate",textPlaceholder:"Manufacturer, Model, Serial, Order code...",searchText:"Search text",noPhoto:"No photo selected",clear:"Clear",records:"records",disclaimer:"Identification and family names are for initial indexing. Wiring, setup, calibration and testing must follow the exact model manual, project drawings and site procedures.",
       manufacturer:"Manufacturer / family",tag:"Tag",category:"Category"
     }
   };
@@ -143,6 +143,9 @@
     if(r.safety)html+='<article class="pro-safety"><h4>'+esc(tr("safety"))+'</h4><p>'+esc(r.safety)+'</p></article>';
     html+='</div>';
     html+='<div class="pro-photo-block"><div><h4>'+esc(tr("photos"))+'</h4><p>'+esc(tr("photosNote"))+'</p></div><a class="pro-action-link" href="'+imagesUrl+'" target="_blank" rel="noopener noreferrer">'+esc(tr("searchImages"))+'</a></div>';
+    if(r.photos?.length){
+      html+='<div class="pro-photo-gallery">'+r.photos.map((photo,index)=>'<figure class="pro-photo-card"><a href="'+esc(photo.url)+'" target="_blank" rel="noopener noreferrer"><img data-catalogue-photo="'+index+'" src="'+esc(photo.url)+'" alt="'+esc(photo.alt)+'" loading="lazy"></a><figcaption><b>'+esc(photo.caption)+'</b><small>'+esc(photo.source)+' · '+esc(photo.license)+'</small><a href="'+esc(photo.sourceUrl)+'" target="_blank" rel="noopener noreferrer">'+(lang()==="ar"?"صفحة المصدر والترخيص":"Source and licence page")+' ↗</a></figcaption></figure>').join("")+'</div>';
+    }
     html+='<div class="pro-order-note"><b>'+esc(tr("orderCode"))+'</b><p>'+esc(tr("orderNote"))+'</p></div>';
     html+='<div class="pro-reference-list"><h4>'+esc(tr("refs"))+'</h4>';
     html+=refs.length?refs.map(ref=>'<a href="'+esc(ref.url)+'" target="_blank" rel="noopener noreferrer">'+esc(ref.label||ref.url)+' ↗</a>').join(""):'<p>'+esc(tr("searchWeb"))+'</p>';
@@ -150,6 +153,12 @@
     html+='<p class="pro-disclaimer">'+esc(tr("disclaimer"))+'</p>';
     panel.classList.remove("hidden");
     panel.innerHTML=html;
+    panel.querySelectorAll("[data-catalogue-photo]").forEach(img=>{
+      img.addEventListener("error",()=>{
+        img.closest("figure")?.classList.add("image-unavailable");
+        img.alt=lang()==="ar"?"تعذر تحميل الصورة الخارجية":"External image could not be loaded";
+      });
+    });
     $("proBack")?.addEventListener("click",()=>{
       panel.classList.add("hidden");
       if(returnToSearch)$("professionalResults")?.scrollIntoView({behavior:"smooth",block:"start"});
@@ -220,8 +229,8 @@
     const selected=select?.value||"all";
     if(select)select.innerHTML=Object.entries(categoryNames).map(([key,label])=>'<option value="'+key+'">'+esc(label[lang()])+'</option>').join("");
     if(select)select.value=selected;
-    if(state.selected)openRecord(state.selected,false);
     runCatalogueSearch();
+    if(state.selected)openRecord(state.selected,false);
   }
 
   function init() {
@@ -252,6 +261,10 @@
       $("professionalSearch").value=mainSearch?.value||"";
       runCatalogueSearch();
       openRecord(button.dataset.proRecord);
+    });
+    $("clearSearch")?.addEventListener("click",()=>{
+      $("unifiedSearchResults")?.classList.add("hidden");
+      if($("unifiedSearchCount"))$("unifiedSearchCount").textContent="";
     });
     bindPhotoLookup();
     document.querySelectorAll('#nav button,[data-go]').forEach(button=>{
