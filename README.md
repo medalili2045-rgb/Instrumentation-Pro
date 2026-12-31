@@ -1,6 +1,6 @@
 # Instrumentation Pro
 
-**Current release: v1.4 — 2026-12-31**
+**Current release: v1.6.0 (candidate) — 2027-01-01**
 
 
 A free, bilingual Arabic-English Progressive Web App (PWA) for industrial instrumentation, measurement and process control.

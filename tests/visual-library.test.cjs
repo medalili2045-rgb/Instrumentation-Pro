@@ -17,4 +17,5 @@ test("visual library contains licensed photos, diagrams and online search",()=>{
  assert.ok(js.includes("creativecommons.org/licenses/by-sa/4.0"));
  assert.ok(js.includes("google.com/search"));
  assert.ok(js.includes("navigator.onLine"));
+ for(const standard of ["ANSI/ISA-5.1-2024","IEC 60534-2-1:2011","IEC 61511 series","IEC 60079-14:2024","IEC 60079-11:2023","ISO 8573-1:2010"]) assert.ok(js.includes(standard),standard);
 });
