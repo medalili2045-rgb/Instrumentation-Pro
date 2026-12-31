@@ -1,0 +1,39 @@
+name: Validate Instrumentation Pro
+on:
+  push:
+    branches: [main, field-lab-expansion]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: |
+          node --check app.js
+          node --check field-lab-core.js
+          node --check field-lab.js
+          node --check sw.js
+      - name: Run calculation tests
+        run: node --test tests/*.test.cjs
+      - name: Validate PWA manifest
+        run: node -e "JSON.parse(require('fs').readFileSync('manifest.webmanifest','utf8')); console.log('Manifest JSON: OK')"
+      - name: Verify offline assets are listed
+        run: |
+          node - <<'NODE'
+          const fs = require('fs');
+          const sw = fs.readFileSync('sw.js','utf8');
+          for (const file of ['./field-lab-core.js','./field-lab.js']) {
+            if (!sw.includes(file)) throw new Error('Missing offline asset: ' + file);
+          }
+          console.log('Field lab offline assets: OK');
+          NODE
