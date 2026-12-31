@@ -1,7 +1,7 @@
 name: Validate Instrumentation Pro
 on:
   push:
-    branches: [main, field-lab-expansion, 'research-field-guides-*', visual-online-library]
+    branches: [main, field-lab-expansion, 'research-field-guides-*', visual-online-library, android-observer-3d-20270101]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -24,6 +24,8 @@ jobs:
           node --check advanced-calculators.js
           node --check field-guides.js
           node --check visual-library.js
+          node --check engineering-visuals.js
+          node --check vayron-observer.js
           node --check sw.js
       - name: Run calculation tests
         run: node --test tests/*.test.cjs
@@ -47,7 +49,9 @@ jobs:
             './extended-instruments.js',
             './advanced-calculators.js',
             './field-guides.js',
-            './visual-library.js'
+            './visual-library.js',
+            './engineering-visuals.js',
+            './vayron-observer.js'
           ];
           const pngSignature = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
           for (const [file, size] of [['icon-192.png', 192], ['icon-512.png', 512]]) {
