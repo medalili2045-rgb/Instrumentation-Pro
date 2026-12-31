@@ -44,7 +44,13 @@
 
   function buildIndex() {
     const result = [];
-    const add = (record) => { if (record && record.id && !result.some(x=>x.id===record.id)) result.push(record); };
+    const add = (record) => {
+      if (!record || !record.id) return;
+      const identity = normalize([record.tag,record.name?.en,record.name?.ar].join("|"));
+      if (result.some(existing => existing.id===record.id ||
+        normalize([existing.tag,existing.name?.en,existing.name?.ar].join("|"))===identity)) return;
+      result.push(record);
+    };
     (window.InstrumentationProfessionalCatalogue || []).forEach(add);
     (window.InstrumentationBaseCatalogue || []).forEach(x => add({
       id:"base-"+x.tag, category:x.cat || "automation", tag:x.tag,
@@ -90,7 +96,7 @@
     return score;
   }
 
-  window.InstrumentationCatalogueSearch = {normalize, scoreRecord};
+  window.InstrumentationCatalogueSearch = {normalize, scoreRecord, buildIndex};
   const state={query:"",category:"all",selected:null,records:[]};
   function searchRecords(query, category) {
     return state.records.map(record=>({record,score:scoreRecord(record,query)}))
