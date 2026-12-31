@@ -668,6 +668,11 @@ if (typeof module !== "undefined" && module.exports) module.exports = FIELD_GUID
   const currentLang = () => document.documentElement.lang === "en" ? "en" : "ar";
   const render = () => {
     const lang = currentLang();
+    document.querySelectorAll("[data-guide-ar][data-guide-en]").forEach(el => {
+      el.textContent = el.getAttribute("data-guide-" + lang);
+    });
+    const placeholder = search.getAttribute("data-guide-placeholder-" + lang);
+    if (placeholder) search.placeholder = placeholder;
     const query = search.value.trim().toLocaleLowerCase();
     const rows = FIELD_GUIDES.filter(guide => {
       const haystack = [
