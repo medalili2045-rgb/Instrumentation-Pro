@@ -576,6 +576,234 @@ const FIELD_GUIDES = [
     ]
   },
   {
+    id: "analog-io-modules",
+    title: { ar: "بطاقات PLC/DCS وقياس Analog I/O", en: "PLC/DCS analog I/O modules" },
+    summary: {
+      ar: "تمييز 2-wire و4-wire transmitters، active/passive inputs، اختيار current/voltage mode، wire-break diagnostics، channel status وتحويل raw counts إلى engineering value.",
+      en: "Distinguish two- and four-wire transmitters, active/passive inputs, current/voltage modes, wire-break diagnostics, channel status and raw-count scaling to engineering values."
+    },
+    warning: {
+      ar: "لا تنقل الأسلاك أو تغيّر channel configuration أو تجسّر أطرافاً على بطاقة I/O وهي موصولة بالطاقة دون إجراء الموقع. رقم الطرف ونوع التغذية والعزل والتوصيل تختلف بين الموديلات والوحدات.",
+      en: "Do not move wiring, change channel configuration or jumper terminals on an energised I/O module without the site procedure. Terminal numbers, supply, isolation and wiring differ by module and model."
+    },
+    sections: [
+      {
+        heading: { ar: "افهم نوع القناة قبل التوصيل", en: "Identify the channel before wiring" },
+        points: {
+          ar: [
+            "2-wire loop-powered transmitter يأخذ الطاقة من نفس حلقة التيار، لذلك يجب فهم مصدر loop supply ومسار الرجوع عبر مدخل التيار.",
+            "4-wire transmitter غالباً يملك تغذية منفصلة عن خرج الإشارة؛ لا توصل التغذية إلى طرف AI قبل مراجعة مخطط الموديل.",
+            "Active input قد يوفّر تغذية للحلقة، وPassive input يحتاج مصدراً خارجياً؛ المصطلحات والتوصيلات تختلف بين المصنعين.",
+            "بطاقة AI قد تقبل current أو voltage أو RTD/TC، لكن اختيار mode الخاطئ يسبب قيمة غير صحيحة أو عدم قراءة الإشارة.",
+            "تحقق من channel isolation وcommon reference وmaximum common-mode voltage؛ لا تفترض أن كل قناة معزولة عن الأخرى."
+          ],
+          en: [
+            "A two-wire loop-powered transmitter receives power through the same current loop, so identify the loop supply and current return path through the input.",
+            "A four-wire transmitter commonly has a separate power supply and signal output; do not land its supply on an AI terminal without the module wiring diagram.",
+            "An active input may provide loop power, while a passive input requires an external source. Terminology and circuits vary by vendor.",
+            "An AI module may support current, voltage, RTD or thermocouple modes; the wrong mode can produce incorrect values or no signal.",
+            "Check channel isolation, common reference and maximum common-mode voltage. Do not assume every channel is isolated."
+          ]
+        }
+      },
+      {
+        heading: { ar: "التشخيص من البطاقة إلى الـ DCS", en: "Diagnose from the card to the DCS" },
+        points: {
+          ar: [
+            "اقرأ channel diagnostics وmodule status وLEDs وdiagnostic buffer قبل فك الأسلاك؛ قد يظهر wire break أو short circuit أو over/under-range.",
+            "Wire-break detection في بعض وحدات Siemens متاح فقط على مجال 4–20 mA بسبب live-zero؛ لكن thresholds وإمكانية التفعيل تختلف حسب نوع البطاقة.",
+            "راجع channel type/range وfilter/integration time وHART configuration وchannel address في المشروع المعتمد.",
+            "قارن التيار المقاس عند نقطة اختبار مسموحة مع raw input value ثم scaled PV في PLC/DCS؛ افحص كل تحويل على حدة.",
+            "تأكد من LRV/URV والوحدة واتجاه التحويل والـ overflow/underflow limits؛ لا تصلح اختلاف scaling بتغيير مرسل الحقل دون إثبات السبب."
+          ],
+          en: [
+            "Read channel diagnostics, module status, LEDs and diagnostic buffer before disconnecting wires; faults may include wire break, short circuit and over/under-range.",
+            "On some Siemens modules, wire-break detection is available only for 4–20 mA because of live-zero; thresholds and enablement vary by module.",
+            "Verify channel type/range, filter or integration time, HART configuration and channel address in the approved project.",
+            "Compare measured current at an approved test point with the raw input value and then the scaled PLC/DCS PV; inspect each conversion separately.",
+            "Confirm LRV/URV, units, conversion direction and overflow/underflow limits. Do not correct a scaling mismatch by changing the field transmitter without proving the cause."
+          ]
+        }
+      },
+      {
+        heading: { ar: "خطوات تحقق وتوثيق", en: "Verification and records" },
+        points: {
+          ar: [
+            "استخدم I/O list وloop diagram وmodule manual الخاص برقم الكتالوج والـ firmware الفعلي.",
+            "قارن نوع transmitter wiring مع الرسم: 2-wire/4-wire، مصدر التغذية، القطبية، barrier/isolator ونقاط shield/earth.",
+            "اختبر قناة I/O فقط ضمن تصريح الاختبار ونطاقه؛ لا تستخدم force أو simulation على قناة مرتبطة بحماية دون موافقة رسمية.",
+            "سجل raw value وengineering PV والـ quality/status والـ alarm state والـ channel diagnostics قبل وبعد الإصلاح.",
+            "بعد الاختبار أزل مصدر المحاكاة وjumper والـ force وتأكد مستقلاً من عودة القناة للوضع الطبيعي."
+          ],
+          en: [
+            "Use the approved I/O list, loop diagram and module manual for the exact catalog number and firmware.",
+            "Compare transmitter wiring with the drawing: two-/four-wire, supply source, polarity, barrier/isolator and shield/earth terminations.",
+            "Test an I/O channel only within the permit and approved scope. Never force or simulate a protection-related channel without formal authorisation.",
+            "Record raw value, engineering PV, quality/status, alarm state and channel diagnostics before and after repair.",
+            "After testing, remove simulation sources, jumpers and forces, then independently confirm the channel is restored to normal."
+          ]
+        }
+      }
+    ],
+    sources: [
+      { title: "Siemens — S7-1200 System Manual, analog signal modules and wiring", url: "https://cache.industry.siemens.com/dl/files/940/109772940/att_1002391/v1/s71200_system_manual_en-US_en-US.pdf" },
+      { title: "Siemens — Analog Value Processing Function Manual (wire-break diagnostics)", url: "https://cache.industry.siemens.com/dl/files/094/67989094/att_57770/v1/s71500_analog_value_processing_manual_en-US_en-US.pdf" },
+      { title: "Siemens — Analog input modules and diagnostics", url: "https://sieportal.siemens.com/en-ww/products-services/10147551" }
+    ]
+  },
+  {
+    id: "hazardous-area-is",
+    title: { ar: "المناطق الخطرة وEx وIntrinsic Safety", en: "Hazardous areas, Ex and intrinsic safety" },
+    summary: {
+      ar: "قراءة تصنيف المنطقة وشهادة الجهاز وطرق الحماية، وفهم علاقة field device بالـ barrier أو galvanic isolator، ومتطلبات مطابقة الدائرة ذات السلامة الذاتية.",
+      en: "Read area classification and equipment certificates, understand protection concepts and the relationship between a field device and its barrier or galvanic isolator, and verify intrinsic-safety circuit compatibility."
+    },
+    warning: {
+      ar: "هذا الموضوع لا يسمح بتركيب أو فتح أو اختبار معدة Ex اعتماداً على شرح مختصر. يجب أن ينفذ العمل أشخاص مؤهلون وفق شهادة الجهاز وcontrol drawing وIEC 60079-14 وإجراءات الموقع وتصريح العمل.",
+      en: "This overview does not authorise installation, opening or testing Ex equipment from a short guide. Work must be done by competent personnel using the equipment certificate, control drawing, IEC 60079-14 and site permit."
+    },
+    sections: [
+      {
+        heading: { ar: "ما الذي تعنيه Zone وEx marking؟", en: "Understand zones and Ex marking" },
+        points: {
+          ar: [
+            "تصنيف Zone يصف احتمال وجود جو قابل للانفجار ومدته؛ الغاز والغبار لهما تصنيفات مختلفة. راجع hazardous-area dossier المعتمد.",
+            "Ex marking يحدد نوع الحماية ومجموعة الغاز/الغبار ودرجة الحرارة ومستوى الحماية EPL ونطاقات البيئة؛ يجب أن تتوافق مع منطقة التركيب.",
+            "طرق الحماية مثل Ex d وEx e وEx i ليست بدائل متساوية؛ لكل طريقة شروط تصميم وفحص وصيانة مختلفة.",
+            "تحقق من ambient temperature range وIP rating ومادة enclosure وgland type وأي special conditions تحمل اللاحقة X في الشهادة.",
+            "لا تستنتج Zone من اسم الموقع أو من وجود أجهزة Ex مجاورة؛ ارجع إلى classification drawing المعتمد."
+          ],
+          en: [
+            "A Zone classification describes the likelihood and duration of an explosive atmosphere; gas and dust use different classifications. Refer to the approved hazardous-area dossier.",
+            "Ex marking identifies protection concept, gas/dust group, temperature class, Equipment Protection Level and environmental limits; all must suit the installation area.",
+            "Protection concepts such as Ex d, Ex e and Ex i are not interchangeable; each has different design, inspection and maintenance requirements.",
+            "Check ambient-temperature range, IP rating, enclosure material, gland type and any certificate special conditions marked with an X suffix.",
+            "Never infer the Zone from the site name or nearby Ex equipment; use the approved area-classification drawing."
+          ]
+        }
+      },
+      {
+        heading: { ar: "Barrier وIntrinsic Safety", en: "Barriers and intrinsic safety" },
+        points: {
+          ar: [
+            "Intrinsic Safety يحد طاقة الدائرة بحيث لا تشعل الجو الخطر ضمن شروط الشهادة والحساب؛ لا يعني أن كل جهاز منخفض الجهد آمن ذاتياً.",
+            "Zener barrier يعتمد عناصر تحديد الجهد/التيار ومسار تأريض مصمم؛ أما galvanic isolator فيوفر عزلاً وفق تصميمه. لا تستبدل أحدهما بالآخر دون مراجعة هندسية.",
+            "طابق بيانات associated apparatus مع field device: Uo ≤ Ui وIo ≤ Ii وPo ≤ Pi، مع التحقق من شروط C وL المسموح بها بعد احتساب الكابل.",
+            "تحقق من gas group وEx ia/ib/ic وEPL وzone applicability وشروط التركيب في شهادة كل طرف والـ control drawing.",
+            "افصل دوائر IS عن non-IS حسب متطلبات الفصل والمسافات والمسارات والتعريف اللوني المعتمد؛ لا تخلط الأسلاك في terminal block غير مخصص."
+          ],
+          en: [
+            "Intrinsic safety limits circuit energy so it cannot ignite the hazardous atmosphere under certificate and calculation conditions; low voltage alone does not make a circuit intrinsically safe.",
+            "A Zener barrier uses voltage/current-limiting components and a designed earth path; a galvanic isolator provides isolation according to its design. Do not substitute one for the other without engineering review.",
+            "Match associated apparatus to the field device: Uo ≤ Ui, Io ≤ Ii and Po ≤ Pi, then verify allowable capacitance and inductance including cable contributions.",
+            "Check gas group, Ex ia/ib/ic, EPL, Zone applicability and installation conditions in each device certificate and control drawing.",
+            "Segregate IS from non-IS circuits according to separation, routing, identification and approved colour-code requirements; do not mix them in an unsuitable terminal block."
+          ]
+        }
+      },
+      {
+        heading: { ar: "فحص وصيانة دون افتراضات", en: "Inspection and maintenance without assumptions" },
+        points: {
+          ar: [
+            "طابق Tag وmodel وserial number وcertificate number وprotection marking مع قائمة المعدات المعتمدة.",
+            "تحقق من cable gland والـ stopping plug والـ enclosure cover وthread engagement وgasket وأي sealing requirements طبقاً للـ certificate.",
+            "لا تفتح enclosure أو تفصل connector في منطقة خطرة وهو energized إلا إذا أجازت الشهادة والإجراء ذلك صراحةً.",
+            "بعد أي تعديل، يجب تحديث documentation وEx inspection records وcontrol drawing وإدارة التغيير وفق نظام الموقع.",
+            "IEC 60079-14:2024 يتناول تصميم واختيار وتركيب المعدات والفحص الأولي؛ IEC 60079-11:2023 يحدد متطلبات أجهزة ودوائر intrinsic safety، مع مراعاة التصحيحات/التفسيرات الحالية."
+          ],
+          en: [
+            "Match tag, model, serial number, certificate number and protection marking to the approved equipment schedule.",
+            "Inspect cable glands, stopping plugs, enclosure covers, thread engagement, gaskets and sealing requirements according to the certificate.",
+            "Do not open an enclosure or disconnect a connector in a hazardous area while energised unless the certificate and procedure explicitly permit it.",
+            "After any change, update documentation, Ex inspection records, control drawings and management-of-change records under site rules.",
+            "IEC 60079-14:2024 covers design, selection, installation and initial inspection; IEC 60079-11:2023 specifies intrinsic-safety apparatus/circuits, subject to current corrigenda and interpretation sheets."
+          ]
+        }
+      }
+    ],
+    sources: [
+      { title: "IEC — IEC 60079-14:2024, electrical installation design, selection and inspection", url: "https://webstore.iec.ch/en/publication/66049" },
+      { title: "IEC — IEC 60079-11:2023, intrinsic safety (corrected 2026)", url: "https://webstore.iec.ch/en/publication/60654" },
+      { title: "Rockwell Automation — Zener Barrier Technical Data (IS circuit segregation and control drawings)", url: "https://literature.rockwellautomation.com/idc/groups/literature/documents/td/937-td003_-en-p.pdf" }
+    ]
+  },
+  {
+    id: "instrument-air",
+    title: { ar: "منظومة Instrument Air وجودة الهواء", en: "Instrument air system and air quality" },
+    summary: {
+      ar: "تتبع مصدر الهواء من compressor إلى receiver وdryer وfilters وheader وFRL ثم positioner/actuator، وفهم تأثير الماء والزيت والجسيمات والضغط على أداء الأجهزة الهوائية.",
+      en: "Trace air from compressor through receiver, dryer, filters, header and FRL to the positioner/actuator, and understand how water, oil, particles and pressure affect pneumatic instruments."
+    },
+    warning: {
+      ar: "لا تفك fittings أو filter bowls أو tubing وهي مضغوطة، ولا تستخدم الأكسجين أو غازاً غير معتمد بدل instrument air. قبل الصيانة اعزل الضغط وفرغه وفق إجراء الموقع؛ وضع الفشل للصمام يجب أن يكون معروفاً قبل عزل الهواء.",
+      en: "Do not loosen fittings, filter bowls or tubing under pressure, and never substitute oxygen or an unapproved gas for instrument air. Isolate and depressurise under site procedure; know the valve fail action before isolating air."
+    },
+    sections: [
+      {
+        heading: { ar: "مكونات الشبكة ووظيفتها", en: "System components and functions" },
+        points: {
+          ar: [
+            "Compressor يرفع ضغط الهواء؛ aftercooler وmoisture separator يزيلان جزءاً من الحرارة والماء قبل المعالجة اللاحقة.",
+            "Air receiver يقلل تذبذب الضغط ويوفر حجماً احتياطياً؛ حالة drain وcorrosion وpressure protection مهمة.",
+            "Dryer يخفض water content/dew point؛ نوعه وقدرته يجب أن يناسبان أقل درجة حرارة يمكن أن تتعرض لها الشبكة.",
+            "Prefilter/coalescing/particulate filters تزيل جسيمات أو قطرات الزيت/الماء بحسب تصميم المرحلة؛ فرق الضغط مؤشر على الانسداد.",
+            "Regulator أو filter-regulator قرب الجهاز يضبط ضغط التغذية المحلي؛ لا ترفع الضغط فوق الحد المسموح للمشغل أو الـ positioner."
+          ],
+          en: [
+            "The compressor raises air pressure; the aftercooler and moisture separator remove heat and part of the water before downstream treatment.",
+            "The air receiver reduces pressure fluctuations and provides stored volume; drains, corrosion and pressure protection matter.",
+            "The dryer lowers water content/dew point; its type and capacity must suit the lowest temperature the network may experience.",
+            "Prefilters, coalescing and particulate filters remove particles or oil/water aerosols according to the stage design; differential pressure helps indicate blockage.",
+            "A local regulator or filter-regulator sets device supply pressure. Never raise it above the actuator or positioner rating."
+          ]
+        }
+      },
+      {
+        heading: { ar: "ما الذي تقيسه جودة الهواء؟", en: "What defines air quality?" },
+        points: {
+          ar: [
+            "ISO 8573-1 يصنف نقاوة الهواء المضغوط بالنسبة إلى particle وwater وoil؛ لذلك تكتب فئة الجودة بثلاثة أرقام بترتيب هذه الملوثات.",
+            "Pressure dew point يجب أن يكون مناسباً لأقل حرارة يتعرض لها الخط لتجنب التكاثف أو التجمد؛ القيمة المطلوبة حسب مواصفة المشروع ودليل الأجهزة.",
+            "الزيت قد يفسد seals أو positioner ويؤثر في حساسات أو عمليات تحتاج هواءً خالياً من الزيت؛ راجع مواصفات كل مكون.",
+            "الأتربة والجسيمات قد تسد nozzle/relay أو orifice دقيقاً؛ لا تعتمد على وجود فلتر عام واحد لإثبات نظافة الهواء عند الجهاز.",
+            "لا تنقل قيمة particle size أو dew point من manual لموديل معين كأنها معيار لجميع المحطات؛ المواصفة تتحدد حسب التصميم."
+          ],
+          en: [
+            "ISO 8573-1 classifies compressed-air purity for particles, water and oil; the three class numbers are written in that order.",
+            "Pressure dew point must suit the lowest temperature seen by the line to prevent condensation or freezing; the required value comes from the project specification and device manuals.",
+            "Oil can damage seals or positioners and affect equipment/processes requiring oil-free air; check each component's specification.",
+            "Dust and particles can block fine nozzles, relays or orifices. One general filter does not prove clean air at the device.",
+            "Do not copy particle-size or dew-point values from one model manual as universal plant requirements; the design sets the specification."
+          ]
+        }
+      },
+      {
+        heading: { ar: "تشخيص مشاكل الهواء عند الصمام", en: "Diagnosing air problems at a valve" },
+        points: {
+          ar: [
+            "قارن header pressure مع pressure عند regulator ومع pressure عند positioner أثناء الحركة؛ static pressure وحده قد يخفي restriction.",
+            "ارتفاع filter differential pressure أو وجود ماء في bowl قد يشير إلى تحميل الفلتر أو فشل التصريف/التجفيف.",
+            "تسرب الهواء قد يظهر كاستهلاك مرتفع أو عدم ثبات actuator؛ استخدم طريقة كشف التسرب المعتمدة دون تقريب اليد من منافذ الضغط.",
+            "إذا كان الصمام بطيئاً أو لا يصل إلى setpoint، قارن supply pressure وpositioner output وtravel feedback والـ diagnostics قبل تعديل calibration.",
+            "قبل عزل الهواء، اعرف هل actuator spring-return أو double-acting وما وضع الفشل؛ قد تتحرك المعدة فجأة عند فقد التغذية."
+          ],
+          en: [
+            "Compare header pressure with regulator pressure and positioner pressure during movement; static pressure alone may hide a restriction.",
+            "High filter differential pressure or water in a bowl may indicate filter loading or failed drainage/drying.",
+            "Air leakage may appear as high consumption or unstable actuator behaviour. Use the approved leak-detection method and keep hands away from pressurised outlets.",
+            "For a slow valve or failure to reach setpoint, compare supply pressure, positioner output, travel feedback and diagnostics before changing calibration.",
+            "Before isolating air, identify whether the actuator is spring-return or double-acting and know its fail position; the equipment may move suddenly on supply loss."
+          ]
+        }
+      }
+    ],
+    sources: [
+      { title: "ISO — ISO 8573-1:2010, compressed-air contaminants and purity classes", url: "https://www.iso.org/standard/46418.html" },
+      { title: "Emerson/Biffi — Actuator Installation, Operation and Maintenance Manual (air quality)", url: "https://www.emerson.com/is/content/emerson/it/final-control/shared-assets/biffi/installation-and-maintenance-instructions/documents/biffi-algas-version-base-qa-manual-operator-actuators-en-us-11452550.pdf" },
+      { title: "Bürkert — Safety Manual, installation and instrument-air requirements", url: "https://www.burkert.com/en/content/download/333604/file/MA6013-SafetyManua-EU-EN.pdf?id=MAN0000000000000001000469533EN-" }
+    ]
+  },
+  {
     id: "sis-proof-testing",
     title: { ar: "SIS / ESD وProof Test", en: "SIS / ESD and proof testing" },
     summary: {
