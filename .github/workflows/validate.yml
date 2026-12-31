@@ -21,6 +21,7 @@ jobs:
           node --check field-lab-core.js
           node --check field-lab.js
           node --check extended-instruments.js
+          node --check advanced-calculators.js
           node --check sw.js
       - name: Run calculation tests
         run: node --test tests/*.test.cjs
@@ -30,6 +31,7 @@ jobs:
           const fs = require('node:fs');
           const manifest = JSON.parse(fs.readFileSync('manifest.webmanifest', 'utf8'));
           const sw = fs.readFileSync('sw.js', 'utf8');
+          const html = fs.readFileSync('index.html', 'utf8');
           const requiredFiles = [
             './index.html',
             './styles.css',
@@ -38,7 +40,8 @@ jobs:
             './icon.svg',
             './field-lab-core.js',
             './field-lab.js',
-            './extended-instruments.js'
+            './extended-instruments.js',
+            './advanced-calculators.js'
           ];
           for (const file of requiredFiles) {
             if (!fs.existsSync(file.slice(2))) {
@@ -47,6 +50,9 @@ jobs:
             if (!sw.includes(file)) {
               throw new Error('Missing offline asset in service worker: ' + file);
             }
+          }
+          if (!html.includes('src="advanced-calculators.js"')) {
+            throw new Error('Advanced calculator script is not linked from index.html');
           }
           if (!Array.isArray(manifest.icons) || manifest.icons.length === 0) {
             throw new Error('PWA manifest must declare at least one icon');

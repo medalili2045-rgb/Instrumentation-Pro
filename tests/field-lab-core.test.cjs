@@ -77,9 +77,9 @@ test("converts Celsius, Fahrenheit and Kelvin with absolute-zero validation", ()
 });
 test("calculates Pt100 and Pt1000 resistance using Callendar-Van Dusen", () => {
   assert.equal(core.ptResistance(0, 100), 100);
-  assert.equal(core.ptResistance(100, 100), 138.5055);
-  assert.equal(core.ptResistance(-100, 100), 60.25584);
-  assert.equal(core.ptResistance(100, 1000), 1385.055);
+  assert.ok(Math.abs(core.ptResistance(100, 100) - 138.5055) < 1e-9);
+  assert.ok(Math.abs(core.ptResistance(-100, 100) - 60.25584) < 1e-9);
+  assert.ok(Math.abs(core.ptResistance(100, 1000) - 1385.055) < 1e-9);
   assert.throws(() => core.ptResistance(700, 100), /-200 to 600/i);
 });
 test("converts RTD resistance back to temperature by numerical inversion", () => {
@@ -113,7 +113,7 @@ test("calculates simplified liquid valve Kv and US Cv values", () => {
 global.window = global.window || {};
 const catalogue = require("../extended-instruments.js");
 
-test("specialist catalogue contains twenty bilingual, structured entries", () => {
+test("specialist catalogue contains twenty-eight bilingual, structured entries", () => {
   assert.equal(catalogue.length, 28);
   for (const item of catalogue) {
     for (const key of ["tag","en","ar","principleEn","principleAr","useEn","useAr","checkEn","checkAr","limitEn","limitAr"]) {
