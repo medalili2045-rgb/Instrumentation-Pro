@@ -173,3 +173,13 @@ html[dir="ltr"] .guide-section ul{padding:0 0 12px 20px}
  .pro-photo-controls{grid-template-columns:minmax(0,1fr)}
  .pro-photo-controls input{grid-column:auto}
 }
+
+.pro-photo-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:12px}
+.pro-photo-card{margin:0;min-width:0;background:#07131f;border:1px solid var(--line);border-radius:11px;overflow:hidden}
+.pro-photo-card>a:first-child{display:block;background:#fff;min-height:130px}
+.pro-photo-card img{display:block;width:100%;height:170px;object-fit:contain;background:#fff}
+.pro-photo-card figcaption{display:flex;flex-direction:column;gap:6px;padding:10px}
+.pro-photo-card figcaption b{font-size:12px;line-height:1.6}
+.pro-photo-card figcaption small,.pro-photo-card figcaption a{font-size:10px;color:var(--muted);overflow-wrap:anywhere}
+.pro-photo-card figcaption a{color:var(--cyan)}
+.pro-photo-card.image-unavailable{display:none}
