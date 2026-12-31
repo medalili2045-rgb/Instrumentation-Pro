@@ -1,0 +1,270 @@
+"use strict";
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const lang = () => document.documentElement.lang === "en" ? "en" : "ar";
+  const categoryNames = {
+    all:{ar:"كل الفئات",en:"All categories"},
+    pressure:{ar:"الضغط",en:"Pressure"},
+    temperature:{ar:"الحرارة",en:"Temperature"},
+    level:{ar:"المستوى",en:"Level"},
+    flow:{ar:"التدفق",en:"Flow"},
+    analysis:{ar:"التحليل وكشف الغاز",en:"Analysis & gas detection"},
+    switches:{ar:"المفاتيح والحساسات",en:"Switches & sensors"},
+    valves:{ar:"الصمامات والمشغلات",en:"Valves & actuators"},
+    piping:{ar:"الأنابيب والفلنجات",en:"Piping & flanges"},
+    mechanical:{ar:"المعدات الميكانيكية",en:"Mechanical equipment"},
+    bolting:{ar:"المسامير والبولونات",en:"Bolting & fasteners"},
+    automation:{ar:"التحكم والكهرباء",en:"Automation & electrical"}
+  };
+  const copy = {
+    ar:{
+      title:"الموسوعة التقنية الشاملة",sub:"ابحث بالاسم، الاختصار، ISA Tag، الشركة، الموديل، الرقم أو الاسم البديل.",
+      placeholder:"مثال: Rosemount 3051 أو PT أو B7M أو Proximity M155",
+      result:"نتيجة",open:"فتح الملف التقني",back:"العودة إلى النتائج",aliases:"الأسماء والاختصارات",models:"عائلات وموديلات معروفة",principle:"المبدأ",components:"المكونات",inspection:"الفحص والتحقق",faults:"أعراض وأسباب شائعة",safety:"حدود السلامة",refs:"مصادر رسمية",photos:"صور هذا النوع / الموديل",photosNote:"لا توجد صورة مصنع موثقة مخزنة لكل موديل في التطبيق حالياً. افتح بحث الصور للموديل المحدد، وتأكد من تطابق الملصق والهيئة قبل اعتماد الصورة.",orderCode:"رقم الطلب / Part Number",orderNote:"رقم الطلب الكامل يتغير باختلاف خيارات المادة والمدى والاتصال والشهادات. لا تستنتجه من اسم العائلة؛ طابق لوحة البيانات أو configurator ودليل المصنع.",noResults:"لا توجد نتائج مطابقة. جرّب الاختصار أو رقم الموديل أو الاسم بالإنجليزية.",catalogue:"سجل موسع",base:"المكتبة الأساسية",specialist:"المكتبة التخصصية",searchWeb:"بحث في المراجع والـ Manuals",searchImages:"بحث صور لهذا الموديل",photoTitle:"البحث بمساعدة صورة لوحة البيانات",photoHint:"التقط صورة للوحة البيانات أو اخترها من الهاتف. ستبقى الصورة على جهازك؛ لا يوجد رفع تلقائي أو تعرف آلي داخل التطبيق في هذه النسخة.",choosePhoto:"التقاط / اختيار صورة",lens:"فتح Google Lens يدوياً",textLabel:"اكتب النص المقروء من لوحة البيانات",textPlaceholder:"الشركة، Model، Serial، Order code...",searchText:"ابحث بالنص",noPhoto:"لم تختر صورة بعد",clear:"مسح",records:"سجل تقني",disclaimer:"معلومات التعريف والعائلات هنا للفهرسة الأولية. التوصيل والإعداد والمعايرة والاختبارات يجب أن تتبع دليل الموديل الدقيق ورسومات المشروع وإجراءات الموقع.",
+      manufacturer:"الشركة / العائلة",tag:"الرمز",category:"الفئة"
+    },
+    en:{
+      title:"Industrial Technical Catalogue",sub:"Search by name, abbreviation, ISA tag, manufacturer, model, number or alias.",
+      placeholder:"Example: Rosemount 3051, PT, B7M, Proximity M155",
+      result:"results",open:"Open technical record",back:"Back to results",aliases:"Aliases & abbreviations",models:"Known product families / models",principle:"Principle",components:"Main components",inspection:"Inspection & verification",faults:"Common symptoms / causes",safety:"Safety boundary",refs:"Official references",photos:"Images for this type / model",photosNote:"A verified manufacturer photo is not stored for every model in the app yet. Open image search for the exact model and confirm the nameplate and physical variant before relying on a picture.",orderCode:"Order code / Part number",orderNote:"The complete order code changes with material, range, connection and approval options. Do not infer it from a family name; match the nameplate or official configurator and manual.",noResults:"No matching records. Try a tag, model number or English name.",catalogue:"Expanded catalogue",base:"Core catalogue",specialist:"Specialist catalogue",searchWeb:"Search manuals and references",searchImages:"Search model images",photoTitle:"Photo-assisted nameplate lookup",photoHint:"Take or choose a nameplate photo. It stays on your device; this release does not upload it or perform automatic visual recognition.",choosePhoto:"Take / choose photo",lens:"Open Google Lens manually",textLabel:"Type text visible on the nameplate",textPlaceholder:"Manufacturer, Model, Serial, Order code...",searchText:"Search text",noPhoto:"No photo selected",clear:"Clear",records:"records",disclaimer:"Identification and family names are for initial indexing. Wiring, setup, calibration and testing must follow the exact model manual, project drawings and site procedures.",
+      manufacturer:"Manufacturer / family",tag:"Tag",category:"Category"
+    }
+  };
+  const tr = (key) => copy[lang()][key] || key;
+  const esc = (value) => String(value ?? "").replace(/[&<>"']/g, ch => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[ch]);
+  const textValue = (v) => typeof v === "string" ? v : (v && typeof v === "object" ? (v[lang()] || v.en || v.ar || "") : "");
+  const normalize = (value) => String(value ?? "")
+    .normalize("NFKD")
+    .toLocaleLowerCase()
+    .replace(/[\u064B-\u065F\u0670]/g,"")
+    .replace(/[^\p{L}\p{N}]+/gu," ")
+    .trim();
+
+  function buildIndex() {
+    const result = [];
+    const add = (record) => { if (record && record.id && !result.some(x=>x.id===record.id)) result.push(record); };
+    (window.InstrumentationProfessionalCatalogue || []).forEach(add);
+    (window.InstrumentationBaseCatalogue || []).forEach(x => add({
+      id:"base-"+x.tag, category:x.cat || "automation", tag:x.tag,
+      name:{en:x.name,ar:x.ar}, aliases:[x.tag,x.name,x.ar],
+      models:[], principle:textValue(x.principle), components:"",
+      inspection:textValue(x.checks), faults:"", safety:textValue(x.notes),
+      references:[], origin:"base"
+    }));
+    (window.InstrumentationExtendedCatalogue || []).forEach(x => add({
+      id:"specialist-"+x.tag, category:"automation", tag:x.tag,
+      name:{en:x.en,ar:x.ar}, aliases:[x.tag,x.en,x.ar],
+      models:[], principle:lang()==="ar"?x.principleAr:x.principleEn,
+      components:"", inspection:lang()==="ar"?x.checkAr:x.checkEn,
+      faults:"", safety:lang()==="ar"?x.limitAr:x.limitEn,
+      references:[], origin:"specialist"
+    }));
+    return result;
+  }
+
+  function scoreRecord(record, query) {
+    const q=normalize(query);
+    if(!q) return 0;
+    const tokens=q.split(" ").filter(Boolean);
+    const fields=[
+      normalize(record.tag),
+      normalize(record.name?.ar), normalize(record.name?.en),
+      normalize((record.aliases||[]).join(" ")),
+      normalize([...(record.models||[]),...(record.modelCodes||[]),...(record.manufacturers||[]),...(record.partNumbers||[]),...(record.orderCodes||[])].join(" ")),
+      normalize([record.principle,record.components,record.inspection,record.faults,record.safety].join(" "))
+    ];
+    if(fields.some(f=>f===q)) return 100;
+    let score=0;
+    for(const token of tokens){
+      if(fields[0].split(" ").some(x=>x===token)) score+=14;
+      else if(fields[1].includes(token)||fields[2].includes(token)) score+=10;
+      else if(fields[3].includes(token)) score+=9;
+      else if(fields[4].includes(token)) score+=11;
+      else if(fields[5].includes(token)) score+=2;
+      else return 0;
+    }
+    if(fields[0].startsWith(q)) score+=12;
+    if(fields[4].startsWith(q)) score+=10;
+    return score;
+  }
+
+  window.InstrumentationCatalogueSearch = {normalize, scoreRecord};
+  const state={query:"",category:"all",selected:null,records:[]};
+  function searchRecords(query, category) {
+    return state.records.map(record=>({record,score:scoreRecord(record,query)}))
+      .filter(x=>x.score>0 && (category==="all" || x.record.category===category))
+      .sort((a,b)=>b.score-a.score || String(a.record.name?.en).localeCompare(String(b.record.name?.en)))
+      .map(x=>x.record);
+  }
+  function displayName(r){return textValue(r.name);}
+  function cardHtml(r, compact=false) {
+    const models=(r.models||[]).slice(0,3).join(" · ");
+    let html='<button type="button" class="pro-result-card" data-pro-record="'+esc(r.id)+'">';
+    html+='<span class="pro-result-top"><b>'+esc(r.tag||"—")+'</b><small>'+esc(categoryNames[r.category]?.[lang()]||r.category||"")+'</small></span>';
+    html+='<strong>'+esc(displayName(r))+'</strong>';
+    html+='<span class="pro-result-model">'+esc(models || (r.origin==="base"?tr("base"):r.origin==="specialist"?tr("specialist"):""))+'</span>';
+    if(!compact)html+='<span class="pro-result-action">'+esc(tr("open"))+' ›</span>';
+    return html+'</button>';
+  }
+
+  function renderResults(queryInput, categoryInput, host, countHost) {
+    if(!host) return [];
+    const q=String(queryInput||"").trim();
+    const rows=q.length<2 && categoryInput==="all" ? [] : searchRecords(q,categoryInput);
+    const subset=rows.slice(0,80);
+    host.innerHTML=subset.map(r=>cardHtml(r,true)).join("") ||
+      (q.length>=2 ? '<p class="pro-empty">'+esc(tr("noResults"))+'</p>' : "");
+    if(countHost) countHost.textContent=String(rows.length)+" "+tr("result");
+    return rows;
+  }
+
+  function openRecord(id, returnToSearch=true) {
+    const r=state.records.find(x=>x.id===id);
+    if(!r) return;
+    state.selected=id;
+    const panel=$("professionalDetail");
+    if(!panel) return;
+    const models=(r.models||[]);
+    const refs=(r.references||[]);
+    const manufacturerSearch=encodeURIComponent([displayName(r),...models].join(" "));
+    const imageSearch=encodeURIComponent([displayName(r),...models,"industrial instrument product photo"].join(" "));
+    const imagesUrl="https://www.google.com/search?tbm=isch&q="+imageSearch;
+    const webUrl="https://www.google.com/search?q="+manufacturerSearch+" datasheet manual wiring diagram";
+    const category=categoryNames[r.category]?.[lang()]||r.category;
+    let html='<div class="pro-detail-heading"><div><small>'+esc(category)+' · '+esc(tr("tag"))+': '+esc(r.tag||"—")+'</small><h3>'+esc(displayName(r))+'</h3></div><button type="button" class="ghost" id="proBack">'+esc(tr("back"))+'</button></div>';
+    html+='<div class="pro-detail-models"><b>'+esc(tr("models"))+'</b><p>'+esc(models.join(" · ")||"—")+'</p></div>';
+    html+='<div class="pro-detail-grid">';
+    if(r.principle)html+='<article><h4>'+esc(tr("principle"))+'</h4><p>'+esc(r.principle)+'</p></article>';
+    if(r.components)html+='<article><h4>'+esc(tr("components"))+'</h4><p>'+esc(r.components)+'</p></article>';
+    if(r.inspection)html+='<article><h4>'+esc(tr("inspection"))+'</h4><p>'+esc(r.inspection)+'</p></article>';
+    if(r.faults)html+='<article><h4>'+esc(tr("faults"))+'</h4><p>'+esc(r.faults)+'</p></article>';
+    if(r.safety)html+='<article class="pro-safety"><h4>'+esc(tr("safety"))+'</h4><p>'+esc(r.safety)+'</p></article>';
+    html+='</div>';
+    html+='<div class="pro-photo-block"><div><h4>'+esc(tr("photos"))+'</h4><p>'+esc(tr("photosNote"))+'</p></div><a class="pro-action-link" href="'+imagesUrl+'" target="_blank" rel="noopener noreferrer">'+esc(tr("searchImages"))+'</a></div>';
+    html+='<div class="pro-order-note"><b>'+esc(tr("orderCode"))+'</b><p>'+esc(tr("orderNote"))+'</p></div>';
+    html+='<div class="pro-reference-list"><h4>'+esc(tr("refs"))+'</h4>';
+    html+=refs.length?refs.map(ref=>'<a href="'+esc(ref.url)+'" target="_blank" rel="noopener noreferrer">'+esc(ref.label||ref.url)+' ↗</a>').join(""):'<p>'+esc(tr("searchWeb"))+'</p>';
+    html+='<a href="'+webUrl+'" target="_blank" rel="noopener noreferrer">'+esc(tr("searchWeb"))+' ↗</a></div>';
+    html+='<p class="pro-disclaimer">'+esc(tr("disclaimer"))+'</p>';
+    panel.classList.remove("hidden");
+    panel.innerHTML=html;
+    $("proBack")?.addEventListener("click",()=>{
+      panel.classList.add("hidden");
+      if(returnToSearch)$("professionalResults")?.scrollIntoView({behavior:"smooth",block:"start"});
+    });
+    panel.scrollIntoView({behavior:"smooth",block:"start"});
+  }
+
+  function bindResultClicks(host) {
+    host?.addEventListener("click",event=>{
+      const button=event.target.closest("[data-pro-record]");
+      if(button)openRecord(button.dataset.proRecord);
+    });
+  }
+
+  function runCatalogueSearch() {
+    state.query=$("professionalSearch")?.value||"";
+    state.category=$("professionalCategory")?.value||"all";
+    renderResults(state.query,state.category,$("professionalResults"),$("professionalCount"));
+    $("professionalDetail")?.classList.add("hidden");
+  }
+
+  function bindPhotoLookup() {
+    const file=$("devicePhoto");
+    const preview=$("devicePhotoPreview");
+    let objectUrl=null;
+    file?.addEventListener("change",()=>{
+      const image=file.files?.[0];
+      if(objectUrl){URL.revokeObjectURL(objectUrl);objectUrl=null;}
+      if(!image){preview?.classList.add("hidden");return;}
+      if(!image.type.startsWith("image/")){file.value="";return;}
+      objectUrl=URL.createObjectURL(image);
+      preview.src=objectUrl;
+      preview.classList.remove("hidden");
+      $("photoStatus").textContent=image.name;
+    });
+    $("openLens")?.addEventListener("click",()=>{
+      window.open("https://lens.google.com/","_blank","noopener,noreferrer");
+    });
+    $("photoTextSearch")?.addEventListener("click",()=>{
+      const q=$("photoText")?.value.trim();
+      if(!q)return;
+      $("professionalSearch").value=q;
+      if($("professionalCategory"))$("professionalCategory").value="all";
+      runCatalogueSearch();
+      document.querySelector('#nav [data-tab="catalogue"]')?.click();
+      $("professionalSearch")?.focus();
+    });
+    $("clearPhoto")?.addEventListener("click",()=>{
+      if(file)file.value="";
+      if(objectUrl)URL.revokeObjectURL(objectUrl);
+      objectUrl=null;
+      preview?.classList.add("hidden");
+      $("photoStatus").textContent=tr("noPhoto");
+      if($("photoText"))$("photoText").value="";
+    });
+  }
+
+  function setLanguage() {
+    document.querySelectorAll("[data-pro-i18n]").forEach(el=>{
+      el.textContent=tr(el.dataset.proI18n);
+    });
+    const q=$("professionalSearch");
+    if(q)q.placeholder=tr("placeholder");
+    if($("photoText"))$("photoText").placeholder=tr("textPlaceholder");
+    const imageLabel=$("devicePhotoLabel");
+    if(imageLabel)imageLabel.textContent=tr("choosePhoto");
+    const select=$("professionalCategory");
+    const selected=select?.value||"all";
+    if(select)select.innerHTML=Object.entries(categoryNames).map(([key,label])=>'<option value="'+key+'">'+esc(label[lang()])+'</option>').join("");
+    if(select)select.value=selected;
+    if(state.selected)openRecord(state.selected,false);
+    runCatalogueSearch();
+  }
+
+  function init() {
+    state.records=buildIndex();
+    const categorySelect=$("professionalCategory");
+    if(categorySelect){
+      categorySelect.innerHTML=Object.entries(categoryNames).map(([key,label])=>
+        '<option value="'+key+'">'+esc(label[lang()])+'</option>').join("");
+    }
+    bindResultClicks($("professionalResults"));
+    $("professionalSearch")?.addEventListener("input",runCatalogueSearch);
+    $("professionalCategory")?.addEventListener("change",runCatalogueSearch);
+    $("professionalClear")?.addEventListener("click",()=>{
+      $("professionalSearch").value="";
+      $("professionalCategory").value="all";
+      runCatalogueSearch();
+    });
+    const mainSearch=$("search");
+    mainSearch?.addEventListener("input",()=>{
+      const query=mainSearch.value.trim();
+      renderResults(query,"all",$("unifiedSearchResults"),$("unifiedSearchCount"));
+      $("unifiedSearchResults")?.classList.toggle("hidden",query.length<2);
+    });
+    $("unifiedSearchResults")?.addEventListener("click",event=>{
+      const button=event.target.closest("[data-pro-record]");
+      if(!button)return;
+      document.querySelector('#nav [data-tab="catalogue"]')?.click();
+      $("professionalSearch").value=mainSearch?.value||"";
+      runCatalogueSearch();
+      openRecord(button.dataset.proRecord);
+    });
+    bindPhotoLookup();
+    document.querySelectorAll('#nav button,[data-go]').forEach(button=>{
+      button.addEventListener("click",()=>{
+        const target=button.dataset.tab||button.dataset.go;
+        if(target==="catalogue")runCatalogueSearch();
+      });
+    });
+    $("langToggle")?.addEventListener("click",()=>setTimeout(setLanguage,0));
+    const searchCount=$("professionalCatalogueSize");
+    if(searchCount)searchCount.textContent=String(state.records.length);
+    runCatalogueSearch();
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);
+  else init();
+})();

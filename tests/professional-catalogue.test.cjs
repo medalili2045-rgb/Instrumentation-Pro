@@ -1,0 +1,78 @@
+"use strict";
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const vm = require("node:vm");
+const path = require("node:path");
+
+const sandbox = {
+  window: {},
+  document: { readyState: "loading", addEventListener() {} },
+  console
+};
+vm.createContext(sandbox);
+vm.runInContext(
+  fs.readFileSync(path.join(__dirname, "../professional-catalogue-data.js"), "utf8"),
+  sandbox,
+  { filename: "professional-catalogue-data.js" }
+);
+vm.runInContext(
+  fs.readFileSync(path.join(__dirname, "../professional-catalogue.js"), "utf8"),
+  sandbox,
+  { filename: "professional-catalogue.js" }
+);
+const records = sandbox.window.InstrumentationProfessionalCatalogue;
+const search = sandbox.window.InstrumentationCatalogueSearch;
+
+test("expanded catalogue has broad industrial coverage", () => {
+  assert.ok(records.length >= 80, "catalogue should contain at least 80 records");
+  for (const category of ["pressure","temperature","level","flow","analysis","switches","valves","piping","mechanical","bolting","automation"]) {
+    assert.ok(records.some(record => record.category === category), "missing category: " + category);
+  }
+});
+
+test("every catalogue record has a stable unique identifier and core fields", () => {
+  const ids = records.map(record => record.id);
+  assert.equal(new Set(ids).size, ids.length, "duplicate record ids found");
+  for (const record of records) {
+    assert.ok(record.category && record.tag, "record needs a category and tag: " + record.id);
+    assert.ok(record.name && record.name.en && record.name.ar, "record needs bilingual names: " + record.id);
+    assert.ok(Array.isArray(record.aliases), "record needs searchable aliases: " + record.id);
+    assert.ok(Array.isArray(record.models), "record needs a model-family array: " + record.id);
+    assert.ok(Array.isArray(record.manufacturers) && Array.isArray(record.modelCodes), "record needs manufacturer/model index fields: " + record.id);
+    assert.ok(Array.isArray(record.partNumbers) && Array.isArray(record.orderCodes), "record needs explicit code lookup fields: " + record.id);
+    assert.ok(record.principle && record.components && record.inspection && record.faults && record.safety,
+      "record needs technical and safety content: " + record.id);
+    for (const ref of record.references) {
+      assert.match(ref.url, /^https:\/\//, "reference must use HTTPS: " + record.id);
+    }
+  }
+});
+
+test("search matches product families, model identifiers, aliases and equipment grades", () => {
+  const byId = id => records.find(record => record.id === id);
+  assert.ok(search.scoreRecord(byId("pressure-pt"), "3051") > 0, "Rosemount 3051 model family must be searchable");
+  assert.ok(search.scoreRecord(byId("pressure-pt"), "Emerson") > 0, "manufacturer must be searchable");
+  assert.ok(search.scoreRecord(byId("switches-pickup"), "M155") > 0, "Dynalco M155 must be searchable");
+  assert.ok(search.scoreRecord(byId("bolting-stud-b7m"), "B7M") > 0, "B7M grade must be searchable");
+  assert.ok(search.scoreRecord(byId("valves-pos"), "DVC6200") > 0, "Fisher DVC6200 must be searchable");
+  assert.ok(search.scoreRecord(byId("flow-ft-mag"), "magmeter") > 0, "magmeter alias must be searchable");
+  assert.ok(search.scoreRecord(byId("pressure-psh-psl"), "PSH") > 0, "ISA/function tag must be searchable");
+});
+
+test("pressure and fastener records carry manufacturer or standards references", () => {
+  const pressure = records.find(record => record.id === "pressure-pt");
+  const bolt = records.find(record => record.id === "bolting-stud-b7");
+  const nut = records.find(record => record.id === "bolting-nut-2h");
+  assert.ok(pressure.references.some(ref => ref.url.includes("emerson.com")));
+  assert.ok(pressure.references.some(ref => ref.url.includes("siemens.com")));
+  assert.ok(bolt.references.some(ref => ref.url.includes("astm.org")));
+  assert.ok(nut.references.some(ref => ref.url.includes("astm.org")));
+});
+
+test("catalogue keeps exact order-code selection explicit instead of inventing full order codes", () => {
+  for (const record of records) {
+    assert.deepEqual(Array.from(record.orderCodes), [], "unverified full order codes must stay empty: " + record.id);
+    assert.deepEqual(Array.from(record.partNumbers), [], "unverified part numbers must stay empty: " + record.id);
+  }
+});
