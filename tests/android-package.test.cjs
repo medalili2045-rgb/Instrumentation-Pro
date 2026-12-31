@@ -24,7 +24,7 @@ test("Android web bundle copies the complete existing technical application", ()
 test("Android workflow builds a debug APK without repository secrets or billing setup", () => {
   const workflow = fs.readFileSync(path.join(__dirname, "../.github/workflows/android-apk.yml"), "utf8");
   assert.match(workflow, /node-version:\s*24/);
-  assert.match(workflow, /setup-java@v4/);
+  assert.match(workflow, /setup-java@v5/);
   assert.match(workflow, /assembleDebug/);
   assert.match(workflow, /app-debug\.apk/);
   assert.match(workflow, /upload-artifact@v4/);
