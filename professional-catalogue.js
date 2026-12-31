@@ -72,7 +72,7 @@
       normalize(record.tag),
       normalize(record.name?.ar), normalize(record.name?.en),
       normalize((record.aliases||[]).join(" ")),
-      normalize((record.models||[]).join(" ")),
+      normalize([...(record.models||[]),...(record.modelCodes||[]),...(record.manufacturers||[]),...(record.partNumbers||[]),...(record.orderCodes||[])].join(" ")),
       normalize([record.principle,record.components,record.inspection,record.faults,record.safety].join(" "))
     ];
     if(fields.some(f=>f===q)) return 100;
@@ -192,6 +192,7 @@
       const q=$("photoText")?.value.trim();
       if(!q)return;
       $("professionalSearch").value=q;
+      if($("professionalCategory"))$("professionalCategory").value="all";
       runCatalogueSearch();
       document.querySelector('#nav [data-tab="catalogue"]')?.click();
       $("professionalSearch")?.focus();
@@ -207,15 +208,18 @@
   }
 
   function setLanguage() {
-    const section=$("catalogue");
-    if(!section)return;
-    section.querySelectorAll("[data-pro-i18n]").forEach(el=>{
+    document.querySelectorAll("[data-pro-i18n]").forEach(el=>{
       el.textContent=tr(el.dataset.proI18n);
     });
     const q=$("professionalSearch");
     if(q)q.placeholder=tr("placeholder");
+    if($("photoText"))$("photoText").placeholder=tr("textPlaceholder");
     const imageLabel=$("devicePhotoLabel");
     if(imageLabel)imageLabel.textContent=tr("choosePhoto");
+    const select=$("professionalCategory");
+    const selected=select?.value||"all";
+    if(select)select.innerHTML=Object.entries(categoryNames).map(([key,label])=>'<option value="'+key+'">'+esc(label[lang()])+'</option>').join("");
+    if(select)select.value=selected;
     if(state.selected)openRecord(state.selected,false);
     runCatalogueSearch();
   }
