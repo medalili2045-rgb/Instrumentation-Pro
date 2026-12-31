@@ -1,0 +1,42 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const guides = require("../field-guides.js");
+
+test("field guide library contains the expected practical topics", () => {
+  const ids = new Set(guides.map(guide => guide.id));
+  for (const id of ["loop-check", "dp-impulse-lines", "control-valve", "temperature-sensors", "hart-commissioning", "gas-detection", "analyzer-sampling", "sis-proof-testing"]) {
+    assert.ok(ids.has(id), "missing guide: " + id);
+  }
+});
+
+test("every field guide has complete bilingual content and sourced references", () => {
+  assert.ok(guides.length >= 8);
+  for (const guide of guides) {
+    assert.match(guide.id, /^[a-z0-9-]+$/);
+    for (const key of ["ar", "en"]) {
+      assert.equal(typeof guide.title[key], "string");
+      assert.ok(guide.title[key].trim().length >= 8);
+      assert.equal(typeof guide.summary[key], "string");
+      assert.ok(guide.summary[key].trim().length >= 20);
+      assert.equal(typeof guide.warning[key], "string");
+      assert.ok(guide.warning[key].trim().length >= 20);
+    }
+    assert.ok(Array.isArray(guide.sections) && guide.sections.length >= 3);
+    for (const section of guide.sections) {
+      for (const key of ["ar", "en"]) {
+        assert.ok(section.heading[key] && section.heading[key].trim().length >= 3);
+        assert.ok(Array.isArray(section.points[key]) && section.points[key].length >= 2);
+        assert.ok(section.points[key].every(point => typeof point === "string" && point.trim().length >= 12));
+      }
+    }
+    assert.ok(Array.isArray(guide.sources) && guide.sources.length >= 1);
+    assert.ok(guide.sources.every(source => /^https:\/\//.test(source.url) && source.title));
+  }
+});
+
+test("field guide content marks safety functions and live-process boundaries", () => {
+  const safety = guides.find(guide => guide.id === "sis-proof-testing");
+  const loop = guides.find(guide => guide.id === "loop-check");
+  assert.ok(safety.warning.ar.includes("تجاوز") || safety.warning.ar.includes("تعطيل"));
+  assert.ok(loop.warning.ar.includes("حياة") || loop.warning.ar.includes("حية"));
+});
