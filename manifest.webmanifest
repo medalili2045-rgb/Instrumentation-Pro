@@ -1,0 +1,10 @@
+{
+  "name": "Instrumentation Pro",
+  "short_name": "Instr Pro",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#08111b",
+  "theme_color": "#08111b",
+  "lang": "ar",
+  "dir": "rtl"
+}
