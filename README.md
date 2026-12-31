@@ -1,9 +1,22 @@
 # Instrumentation Pro
 
-**Current release: v1.6.0 (candidate) — 2027-01-01**
+**Current release: v1.7.0 — 2027-01-01**
 
 
 A free, bilingual Arabic-English Progressive Web App (PWA) for industrial instrumentation, measurement and process control.
+
+## Release v1.7.0 — expanded industrial catalogue (2027-01-01)
+
+- Added a 127-record technical catalogue across 11 categories: pressure, temperature, level, flow, analysis/gas detection, switches and sensors, valves and actuators, piping and flanges, mechanical equipment, bolting/fasteners, and automation/electrical equipment.
+- Added a unified searchable index for English/Arabic names, abbreviations, ISA/function tags, aliases, manufacturer names and known model families. Search examples include Rosemount 3051, Dynalco M155, Fisher DVC6200, Siemens SIPART PS2, ASTM B7/B7M and A194 2H.
+- Added dedicated technical record views with operating principle, principal components, inspection checks, common fault signatures and safety boundaries.
+- Added sourced photos for selected record families: manufacturer image for Rosemount 3051 and attributed Wikimedia Commons application photos for pressure, DP flow, control-valve/positioner and vessel-level examples. Generic installation images are explicitly not represented as exact model photographs.
+- Added local nameplate-photo preview and manual Google Lens handoff. The app does not upload the picture or run automatic OCR/visual recognition.
+- Full part/order codes remain blank unless verified from a specific nameplate, manufacturer configurator or exact datasheet. Model-family examples are not complete ordering codes.
+- External manuals, image links and online image search require internet; the app shell and local content are cached after the first successful HTTPS visit. External photographs are not guaranteed offline.
+- Technical detailed notes in the newly expanded catalogue are currently primarily English; Arabic names, UI and the pre-existing bilingual library/guides remain available.
+- This remains an educational reference, not an approved work instruction. Always verify model-specific wiring, configuration, calibration, materials, pressure/temperature ratings, hazardous-area certification and bolting requirements against exact manufacturer documents, approved drawings and site procedures.
+
 
 ## Included in v1.2
 - Calibration verification worksheet with five test points, user-entered tolerance and as-found error calculation; no automatic trim or adjustment.
