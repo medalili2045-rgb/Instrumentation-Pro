@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Instrumentation Pro</title>
+  <desc id="desc">Industrial instrument gauge and signal line</desc>
+  <defs>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#54e0d0"/>
+      <stop offset="1" stop-color="#42a5ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="#07111b"/>
+  <rect x="22" y="22" width="468" height="468" rx="96" fill="none" stroke="#1d3a4d" stroke-width="10"/>
+  <circle cx="256" cy="218" r="126" fill="#0d1d2a" stroke="url(#accent)" stroke-width="18"/>
+  <path d="M170 250a91 91 0 0 1 172 0" fill="none" stroke="#8aa9bd" stroke-width="14" stroke-linecap="round"/>
+  <path d="M256 218l67-62" stroke="#f2fbff" stroke-width="16" stroke-linecap="round"/>
+  <circle cx="256" cy="218" r="17" fill="url(#accent)"/>
+  <path d="M256 344v42m-74 0h148" stroke="url(#accent)" stroke-width="18" stroke-linecap="round"/>
+  <path d="M118 414h82l28-24 34 0 25 24h107" fill="none" stroke="#42a5ff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="118" cy="414" r="9" fill="#54e0d0"/>
+  <circle cx="394" cy="414" r="9" fill="#54e0d0"/>
+</svg>
