@@ -28,8 +28,10 @@
     const host=byId("visualLibrary");
     if(!host || byId("engineeringModels")) return;
     const lang=document.documentElement.lang==="en"?"en":"ar";
+    const reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
     const block=document.createElement("section");
-    block.id="engineeringModels"; block.className="engineering-model-library";
+    block.id="engineeringModels";
+    if (reduceMotion) block.classList.add("reduced-motion"); block.className="engineering-model-library";
     block.innerHTML='<div class="visual-block"><h3>'+ (lang==="ar"?"نماذج ثلاثية الأبعاد تعليمية — Exploded / Cutaway":"3D-style educational models — Exploded / Cutaway") +'</h3><p class="model-disclaimer">'+(lang==="ar"?"رسومات هندسية أصلية بمنظور شبه ثلاثي الأبعاد. ليست ملفات CAD أو رسومات تصنيع، وليست خاصة بمصنّع أو موديل محدد، ولا تُستخدم للتوصيل أو المعايرة أو التشغيل.":"Original pseudo-3D engineering schematics. Not CAD/manufacturing drawings, not manufacturer/model-specific, and not for wiring, calibration or operation.")+'</p><div class="engineering-grid">'+models.map(m=>'<article class="engineering-model" data-model="'+m.id+'"><h4>'+m.title[lang]+'</h4><div class="engineering-model-stage">'+m.svg+'</div><p>'+m.concept[lang]+'</p><button type="button" class="model-toggle" data-model-toggle="'+m.id+'" aria-pressed="true">'+(lang==="ar"?"إيقاف الحركة التوضيحية":"Pause visual motion")+'</button></article>').join("")+'</div></div>';
     host.appendChild(block);
     block.querySelectorAll("[data-model-toggle]").forEach(button=>{
