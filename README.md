@@ -1,6 +1,6 @@
 # Instrumentation Pro
 
-**Current release: v1.2 — 2026-12-31**
+**Current release: v1.4 — 2026-12-31**
 
 
 A free, bilingual Arabic-English Progressive Web App (PWA) for industrial instrumentation, measurement and process control.
@@ -80,3 +80,20 @@ The current automated suite contains 17 Node.js tests. It does not yet constitut
 
 - Pt100/Pt1000 resistance uses the Callendar–Van Dusen coefficients published in WIKA technical information over the calculator's stated -200 to +600 °C range; sensor operating limits depend on the actual element and assembly.
 - The valve coefficient tool is a simplified single-phase, non-flashing, non-cavitating liquid estimate using Q in m³/h, ΔP in bar and specific gravity. It is not a full IEC 60534 / ISA-75 sizing calculation and must not be used for gas, steam or final valve selection.
+
+
+## Field playbooks update — v1.4
+
+Added a separate, searchable bilingual field-guide library with eight researched topics:
+- End-to-end loop checks: drawings, point-to-point verification, I/O scaling, alarm checks and records.
+- DP transmitters, impulse lines and three-/five-valve manifolds.
+- Control valves, actuators, positioners, air supply, command-versus-travel diagnostics and stroke-test boundaries.
+- RTD and thermocouple wiring, lead compensation, polarity and safe measurement checks.
+- HART commissioning: configuration, ranging, sensor trim, analogue-output trim and loop testing.
+- Fixed gas/flame detection: bump testing versus calibration, detector placement principles and alarm-path checks.
+- Process analyzers and sample-conditioning systems.
+- SIS/ESD lifecycle concepts, SIF/SRS, proof testing and bypass management.
+
+Each guide is bilingual and links to manufacturer, ISA, IEC or FieldComm Group references. The new guide library is included in the PWA offline asset list (cache v3.2.2). Automated tests check topic coverage, bilingual completeness, source URLs and safety-boundary wording.
+
+These are general educational playbooks, not model-specific work instructions. No universal manifold valve sequence, gas-detector test interval, SIS proof-test interval, valve fail action or hazardous-area wiring rule is prescribed. Use the exact model manual, approved drawings, SRS/Cause & Effect, site permits and qualified supervision.
