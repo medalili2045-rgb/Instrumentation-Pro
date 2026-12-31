@@ -73,5 +73,6 @@ jobs:
           }
           if (!html.includes('src="field-guides.js"') || !html.includes('id="fieldGuideList"')) {
             throw new Error('Field guide library is not wired into index.html');
-          }\n          console.log('Manifest and offline assets validation passed.');
+          }
+          console.log('Manifest and offline assets validation passed.');
           NODE
