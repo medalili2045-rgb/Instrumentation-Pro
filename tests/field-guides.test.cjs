@@ -38,5 +38,5 @@ test("field guide content marks safety functions and live-process boundaries", (
   const safety = guides.find(guide => guide.id === "sis-proof-testing");
   const loop = guides.find(guide => guide.id === "loop-check");
   assert.ok(safety.warning.ar.includes("تجاوز") || safety.warning.ar.includes("تعطيل"));
-  assert.ok(loop.warning.ar.includes("حياة") || loop.warning.ar.includes("حية"));
+  assert.ok(loop.warning.ar.includes("مضغوط"));
 });
