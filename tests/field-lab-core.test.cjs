@@ -56,3 +56,14 @@ test("rejects blank numeric input rather than treating it as zero", () => {
   assert.throws(() => core.fromMilliamp("", 0, 100), /current/i);
   assert.throws(() => core.loopVoltageBudget({supplyV:"",currentMa:20,totalLoadOhms:500,minDeviceV:12}), /finite/i);
 });
+
+test("searches bilingual instrument catalogue by tag, Arabic or English name", () => {
+  const items = [
+    {tag:"GWR", en:"Guided Wave Radar", ar:"رادار الموجة الموجهة"},
+    {tag:"PH", en:"pH Analyzer", ar:"محلل الأس الهيدروجيني"}
+  ];
+  assert.equal(core.filterCatalogue(items, "guided").length, 1);
+  assert.equal(core.filterCatalogue(items, "رادار").length, 1);
+  assert.equal(core.filterCatalogue(items, "ph").length, 1);
+  assert.equal(core.filterCatalogue(items, "").length, 2);
+});
