@@ -1,0 +1,21 @@
+{
+  "name": "instrumentation-pro",
+  "version": "1.6.0",
+  "private": true,
+  "description": "Bilingual industrial instrumentation and process-control field reference",
+  "scripts": {
+    "build:android:web": "node scripts/prepare-android-web.mjs",
+    "android:sync": "npm run build:android:web && cap sync android",
+    "android:debug": "npm run build:android:web && cap sync android && cd android && ./gradlew assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/android": "9.2.1",
+    "@capacitor/core": "9.2.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "9.2.1"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}
