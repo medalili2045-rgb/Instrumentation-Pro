@@ -90,6 +90,7 @@
     return score;
   }
 
+  window.InstrumentationCatalogueSearch = {normalize, scoreRecord};
   const state={query:"",category:"all",selected:null,records:[]};
   function searchRecords(query, category) {
     return state.records.map(record=>({record,score:scoreRecord(record,query)}))
