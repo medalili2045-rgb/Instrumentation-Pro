@@ -17,6 +17,15 @@
       why2:"3.6 mA قد تكون حالة fault indication في بعض التهيئات، لكنها ليست قاعدة مطلقة. راجع NAMUR/configuration ودليل الموديل وافحص التغذية والحلقة بأمان.",
       why3:"التذبذب قد يأتي من التوصيلات أو التأريض أو خطوط النبض أو العملية أو الإعدادات. اجمع الأدلة واعزل السبب قبل تغيير damping.",
       why4:"فرّق بين الإشارة والهواء والـ positioner والـ actuator والاحتكاك. لا تتجاوز interlocks ولا تحرك الصمام دون إذن.",
+      s5:"قراءة LT بنظام DP في خزان مغلق أصبحت مختلفة بعد تغيير بيانات العملية؛ ما أول تحقق؟",s6:"عداد FT عبر Orifice يعطي تدفقاً مرتفعاً بعد تعديل إعدادات PLC.",s7:"في Loop Check، خرج المرسل 12 mA بينما DCS يعرض 75% من المجال.",s8:"صمام التحكم لا يصل إلى الوضع المطلوب، وضغط هواء الأجهزة يهبط عند الحركة.",
+      o5:["نفّذ Zero Trim فوراً","راجع كثافة السائل وWet/Dry Leg وLRV/URV وتصميم توصيل DP","غيّر خرج 4 mA إلى قيمة أقل"],
+      o6:["تحقق من تطبيق Square Root مرة واحدة فقط ثم راجع Scaling ومدى DP","بدّل Orifice دون فحص","ارفع damping مباشرة"],
+      o7:["تحقق من نوع AI والمدى والـ scaling وقِس الإشارة عند أطراف القناة","نفّذ Sensor Trim فوراً","استبدل المرسل مباشرة"],
+      o8:["تحقق من ضغط وجودة Instrument Air والمرشح والمنظم والتسرب وفق التصريح والمواصفة","ارفع ضغط المنظم عشوائياً","عطّل limit switches"],
+      why5:"تغير الكثافة أو تركيب wet/dry leg أو إعدادات LRV/URV قد يغيّر علاقة DP بالمستوى. قارن بيانات العملية والتوصيل والتهيئة بالوثائق قبل أي trim.",
+      why6:"في DP flow يجب تطبيق الجذر التربيعي مرة واحدة فقط. تحقق من مكانه في المرسل أو DCS/PLC، ومن scaling ومدى DP قبل تغيير الجهاز.",
+      why7:"12 mA تمثل 50% من المجال الخطي 4–20 mA. افحص إعداد قناة AI والـ scaling والتوصيلات وقياس الأطراف قبل تعديل المرسل.",
+      why8:"هبوط ضغط الهواء أثناء الحركة قد يشير إلى تغذية غير كافية أو انسداد/مرشح أو منظم أو تسرب. لا ترفع الضغط عشوائياً ولا تحرك الصمام دون تصريح.",
       caution:"كل السيناريوهات تدريبية. لا تنفذ اختباراً أو تغييراً على عملية حية دون تصريح وعزل وإشراف مؤهل."
     },
     en:{
@@ -31,6 +40,15 @@
       why2:"3.6 mA can be a fault indication in some configurations, but it is not universal. Check NAMUR/configuration, exact manual, supply and loop safely.",
       why3:"Fluctuation may originate in wiring, grounding, impulse lines, process conditions or configuration. Gather evidence before changing damping.",
       why4:"Separate signal, air, positioner, actuator and friction causes. Never bypass interlocks or move a valve without authorization.",
+      s5:"DP level transmitter on a closed tank now reads differently after a process-data change. What should be checked first?",s6:"An orifice DP flowmeter indicates excessive flow after PLC configuration was changed.",s7:"During a loop check, the transmitter output is 12 mA but the DCS shows 75% of range.",s8:"A control valve cannot reach the requested position and instrument-air pressure falls during movement.",
+      o5:["Perform zero trim immediately","Verify liquid density, wet/dry-leg arrangement, LRV/URV and the approved DP installation design","Change the 4 mA output to a lower value"],
+      o6:["Verify square root is applied only once, then check scaling and DP range","Replace the orifice without inspection","Increase damping immediately"],
+      o7:["Verify AI signal type, range and scaling, then measure at the channel terminals","Perform sensor trim immediately","Replace the transmitter immediately"],
+      o8:["Check instrument-air pressure/quality, filter, regulator and leaks under the approved permit and specification","Raise regulator pressure blindly","Disable limit switches"],
+      why5:"Density, wet/dry-leg arrangement or LRV/URV configuration changes the DP-to-level relationship. Compare process data and installation design before any trim.",
+      why6:"DP flow requires square-root extraction only once. Verify whether it is performed in the transmitter or PLC/DCS and check the DP range before changing hardware.",
+      why7:"12 mA is 50% of a linear 4–20 mA range. Check AI channel type, scaling, wiring and terminal measurement before adjusting the transmitter.",
+      why8:"Air pressure falling during movement can indicate inadequate supply, restriction, filter/regulator problems or leakage. Never increase pressure blindly or stroke a valve without authorisation.",
       caution:"All cases are educational. Never test or change a live process without permit, isolation and qualified supervision."
     }
   };
@@ -67,7 +85,11 @@
     {q:"s1",opts:"o1",correct:1,why:"why1"},
     {q:"s2",opts:"o2",correct:0,why:"why2"},
     {q:"s3",opts:"o3",correct:0,why:"why3"},
-    {q:"s4",opts:"o4",correct:0,why:"why4"}
+    {q:"s4",opts:"o4",correct:0,why:"why4"},
+    {q:"s5",opts:"o5",correct:1,why:"why5"},
+    {q:"s6",opts:"o6",correct:0,why:"why6"},
+    {q:"s7",opts:"o7",correct:0,why:"why7"},
+    {q:"s8",opts:"o8",correct:0,why:"why8"}
   ];
   let caseIndex=0;
   function renderCase(){
