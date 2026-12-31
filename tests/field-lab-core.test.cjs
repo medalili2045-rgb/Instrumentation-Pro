@@ -50,3 +50,9 @@ test("calculates loop voltage budget including cable and device minimum", () => 
   assert.equal(r.availableDeviceV, 14);
   assert.equal(r.sufficient, true);
 });
+
+
+test("rejects blank numeric input rather than treating it as zero", () => {
+  assert.throws(() => core.fromMilliamp("", 0, 100), /current/i);
+  assert.throws(() => core.loopVoltageBudget({supplyV:"",currentMa:20,totalLoadOhms:500,minDeviceV:12}), /finite/i);
+});
