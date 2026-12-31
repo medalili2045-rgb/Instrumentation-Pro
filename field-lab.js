@@ -39,7 +39,8 @@
     const form=$("calLabForm"),out=$("calLabResult");
     if(!form||form.dataset.ready)return;form.dataset.ready="1";
     const updateExpectedPreview=()=>{try{const pts=core.calibrationPoints(Number($("labLrv").value),Number($("labUrv").value));document.querySelectorAll(".expected-value").forEach((el,i)=>el.textContent=pts[i].expectedValue.toFixed(4));}catch(_){document.querySelectorAll(".expected-value").forEach(el=>el.textContent="—")}};
-    ["labLrv","labUrv"].forEach(id=>$(id).addEventListener("input",updateExpectedPreview));updateExpectedPreview();\n    form.addEventListener("submit",e=>{
+    ["labLrv","labUrv"].forEach(id=>$(id).addEventListener("input",updateExpectedPreview));updateExpectedPreview();
+    form.addEventListener("submit",e=>{
       e.preventDefault();
       try{
         const lrv=Number($("labLrv").value),urv=Number($("labUrv").value),tol=$("labTolerance").value;
