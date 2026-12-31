@@ -39,6 +39,8 @@ test("every catalogue record has a stable unique identifier and core fields", ()
     assert.ok(record.name && record.name.en && record.name.ar, "record needs bilingual names: " + record.id);
     assert.ok(Array.isArray(record.aliases), "record needs searchable aliases: " + record.id);
     assert.ok(Array.isArray(record.models), "record needs a model-family array: " + record.id);
+    assert.ok(Array.isArray(record.manufacturers) && Array.isArray(record.modelCodes), "record needs manufacturer/model index fields: " + record.id);
+    assert.ok(Array.isArray(record.partNumbers) && Array.isArray(record.orderCodes), "record needs explicit code lookup fields: " + record.id);
     assert.ok(record.principle && record.components && record.inspection && record.faults && record.safety,
       "record needs technical and safety content: " + record.id);
     for (const ref of record.references) {
@@ -50,6 +52,7 @@ test("every catalogue record has a stable unique identifier and core fields", ()
 test("search matches product families, model identifiers, aliases and equipment grades", () => {
   const byId = id => records.find(record => record.id === id);
   assert.ok(search.scoreRecord(byId("pressure-pt"), "3051") > 0, "Rosemount 3051 model family must be searchable");
+  assert.ok(search.scoreRecord(byId("pressure-pt"), "Emerson") > 0, "manufacturer must be searchable");
   assert.ok(search.scoreRecord(byId("switches-pickup"), "M155") > 0, "Dynalco M155 must be searchable");
   assert.ok(search.scoreRecord(byId("bolting-stud-b7m"), "B7M") > 0, "B7M grade must be searchable");
   assert.ok(search.scoreRecord(byId("valves-pos"), "DVC6200") > 0, "Fisher DVC6200 must be searchable");
@@ -69,6 +72,7 @@ test("pressure and fastener records carry manufacturer or standards references",
 
 test("catalogue keeps exact order-code selection explicit instead of inventing full order codes", () => {
   for (const record of records) {
-    assert.ok(!("orderCode" in record), "do not invent a full order code: " + record.id);
+    assert.deepEqual(Array.from(record.orderCodes), [], "unverified full order codes must stay empty: " + record.id);
+    assert.deepEqual(Array.from(record.partNumbers), [], "unverified part numbers must stay empty: " + record.id);
   }
 });
