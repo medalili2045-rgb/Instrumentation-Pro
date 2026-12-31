@@ -46,9 +46,9 @@
     const result = [];
     const add = (record) => {
       if (!record || !record.id) return;
-      const identity = normalize([record.tag,record.name?.en,record.name?.ar].join("|"));
+      const identity = normalize([record.tag,record.name?.en].join("|"));
       if (result.some(existing => existing.id===record.id ||
-        normalize([existing.tag,existing.name?.en,existing.name?.ar].join("|"))===identity)) return;
+        normalize([existing.tag,existing.name?.en].join("|"))===identity)) return;
       result.push(record);
     };
     (window.InstrumentationProfessionalCatalogue || []).forEach(add);
