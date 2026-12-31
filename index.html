@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1420"><link rel="manifest" href="manifest.webmanifest">
+<title>Instrumentation Pro</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header><div class="brand"><div class="logo">IP</div><div><h1>Instrumentation Pro</h1><small>المرجع التقني للقياس والتحكم الصناعي</small></div></div><span class="online">● مرجع تقني</span></header>
+<main>
+<section class="hero"><p class="eyebrow">INDUSTRIAL INSTRUMENTATION</p><h2>كل ما تحتاجه في<br><em>عالم الأجهزة والتحكم</em></h2><p>تعلم، احسب، افحص، وشخّص الأعطال من مكان واحد.</p><div class="search"><span>⌕</span><input id="search" placeholder="ابحث عن جهاز أو رمز أو مصطلح..."></div></section>
+<nav id="nav"><button class="active" data-tab="home">الرئيسية</button><button data-tab="devices">الأجهزة</button><button data-tab="calc">الحاسبات</button><button data-tab="pid">P&ID</button><button data-tab="faults">الأعطال</button><button data-tab="training">التدريب</button></nav>
+<section id="home" class="view active"><div class="section-head"><div><small>مركز المعرفة</small><h2>استكشف المرجع</h2></div><span class="tag">نسخة تجريبية</span></div><div class="tiles">
+<article class="tile" data-go="devices"><b>01</b><div class="ico">◉</div><h3>الأجهزة والحساسات</h3><p>مبدأ العمل، الاستخدام، الإشارة والفحص.</p></article>
+<article class="tile" data-go="calc"><b>02</b><div class="ico">∑</div><h3>الحاسبات الهندسية</h3><p>4–20 mA وتحويل النسبة إلى قيمة.</p></article>
+<article class="tile" data-go="pid"><b>03</b><div class="ico">⌗</div><h3>رموز P&ID</h3><p>اختصارات الأجهزة وحلقات التحكم.</p></article>
+<article class="tile" data-go="faults"><b>04</b><div class="ico">⚙</div><h3>تشخيص الأعطال</h3><p>أعراض، أسباب، وفحوصات أولية آمنة.</p></article>
+</div><div class="notice"><strong>تنبيه سلامة</strong><p>المعلومات تعليمية. لا تفصل أو تعاير جهازاً على خط حيّ دون تصريح عمل وإجراءات العزل LOTO وإشراف مؤهل.</p></div></section>
+<section id="devices" class="view"><div class="section-head"><div><small>LIBRARY</small><h2>مكتبة الأجهزة</h2></div><span id="count" class="tag"></span></div><div id="deviceList" class="device-list"></div><div id="detail" class="detail hidden"></div></section>
+<section id="calc" class="view"><div class="section-head"><div><small>ENGINEERING TOOLS</small><h2>حاسبة 4–20 mA</h2></div></div><div class="panel"><div class="fields"><label>قيمة البداية LRV<input id="lrv" type="number" value="0"></label><label>قيمة النهاية URV<input id="urv" type="number" value="100"></label><label>التيار mA<input id="ma" type="number" value="12" step=".01"></label></div><div class="result"><small>القيمة المحسوبة</small><strong id="eng">50.00</strong><span id="pct">50.00% من المجال</span></div><p class="formula">القيمة = LRV + ((mA − 4) ÷ 16) × (URV − LRV)</p><p class="muted">الحساب يفترض مجالاً خطياً وإشارة سليمة ضمن 4–20 mA.</p></div></section>
+<section id="pid" class="view"><div class="section-head"><div><small>ISA TAGS</small><h2>رموز وتعريفات P&ID</h2></div></div><div class="table" id="pidTable"></div></section>
+<section id="faults" class="view"><div class="section-head"><div><small>FIELD GUIDE</small><h2>دليل الأعطال الأولي</h2></div></div><div id="faultList" class="stack"></div></section>
+<section id="training" class="view"><div class="section-head"><div><small>KNOWLEDGE CHECK</small><h2>اختبر معلوماتك</h2></div></div><div class="panel" id="quiz"></div></section>
+<footer>Instrumentation Pro <span>نسخة معاينة أولية · المحتوى قابل للمراجعة والتوسعة</span></footer>
+</main><script src="app.js"></script>
+</body></html>
