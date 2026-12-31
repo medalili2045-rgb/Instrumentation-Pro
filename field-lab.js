@@ -6,7 +6,7 @@
   const lang=()=>document.documentElement.lang==="en"?"en":"ar";
   const copy={
     ar:{
-      cal:"مختبر المعايرة",intro:"ورقة تحقق تعليمية لخمس نقاط. أدخل قراءات As-found وحدود السماحية المعتمدة من مواصفة الجهاز/الموقع. لا يقوم المختبر بتعديل الجهاز.",
+      cal:"مختبر المعايرة",navCal:"المعايرة والمختبر",intro:"ورقة تحقق تعليمية لخمس نقاط. أدخل قراءات As-found وحدود السماحية المعتمدة من مواصفة الجهاز/الموقع. لا يقوم المختبر بتعديل الجهاز.",
       lrv:"LRV",urv:"URV",tol:"السماحية (% من Span)",observed:"قراءة المرجع/الجهاز",expected:"القيمة المتوقعة",ma:"mA المتوقع",error:"الخطأ (% من Span)",result:"النتيجة",run:"احسب التحقق",need:"أدخل القراءات الخمس والسماحية المعتمدة أولاً.",pass:"ضمن السماحية المدخلة",fail:"خارج السماحية المدخلة",notPass:"غير محسوم — أكمل البيانات",worksheet:"سجل As-found فقط. لا تغيّر Zero/Span أو Trim بناءً على هذه النتيجة وحدها.",
       loop:"ميزانية جهد حلقة 4–20 mA",supply:"جهد التغذية (V)",current:"التيار (mA)",load:"مجموع الحمل (Ω)",minimum:"أقل جهد مطلوب عند الجهاز (V)",calc:"احسب",available:"الجهد المتاح للجهاز",drop:"هبوط الجهد على الحمل",margin:"هامش الجهد",enough:"الميزانية الحسابية كافية",notEnough:"الميزانية الحسابية غير كافية",loopNote:"حساب مبسط DC. أضف مقاومة الكابل والحواجز وAI/HART وأي أحمال أخرى، ثم قارن بحدود دليل الموديل. لا تفصل الأسلاك أثناء التشغيل.",
       diagram:"مخطط حلقة مبسط — 2-wire",diagramNote:"رسم تعليمي مفاهيمي؛ تحقق من القطبية وطريقة توصيل AI ومقاومته من مخطط المشروع ودليل الجهاز.",
@@ -20,7 +20,7 @@
       caution:"كل السيناريوهات تدريبية. لا تنفذ اختباراً أو تغييراً على عملية حية دون تصريح وعزل وإشراف مؤهل."
     },
     en:{
-      cal:"Calibration lab",intro:"Educational five-point verification worksheet. Enter as-found readings and the approved tolerance from the instrument/site specification. This lab never adjusts an instrument.",
+      cal:"Calibration lab",navCal:"Calibration lab",intro:"Educational five-point verification worksheet. Enter as-found readings and the approved tolerance from the instrument/site specification. This lab never adjusts an instrument.",
       lrv:"LRV",urv:"URV",tol:"Tolerance (% of span)",observed:"Observed reading",expected:"Expected value",ma:"Expected mA",error:"Error (% of span)",result:"Result",run:"Evaluate verification",need:"Enter all five readings and the approved tolerance first.",pass:"Within entered tolerance",fail:"Outside entered tolerance",notPass:"Undetermined — complete the data",worksheet:"Record as-found only. Do not change zero/span or trim based on this result alone.",
       loop:"4–20 mA loop voltage budget",supply:"Supply voltage (V)",current:"Current (mA)",load:"Total load (Ω)",minimum:"Minimum device terminal voltage (V)",calc:"Calculate",available:"Voltage available at device",drop:"Load voltage drop",margin:"Voltage margin",enough:"Calculated budget is sufficient",notEnough:"Calculated budget is insufficient",loopNote:"Simplified DC calculation. Include cable, barriers, AI/HART and all other loads, then compare with the exact model manual. Never disconnect live wiring.",
       diagram:"Simplified 2-wire loop diagram",diagramNote:"Conceptual training diagram only. Verify polarity, AI wiring and input resistance against project drawings and the instrument manual.",
@@ -38,7 +38,7 @@
   function initCalibration(){
     const form=$("calLabForm"),out=$("calLabResult");
     if(!form||form.dataset.ready)return;form.dataset.ready="1";
-    form.addEventListener("submit",e=>{
+    const updateExpectedPreview=()=>{try{const pts=core.calibrationPoints(Number($("labLrv").value),Number($("labUrv").value));document.querySelectorAll(".expected-value").forEach((el,i)=>el.textContent=pts[i].expectedValue.toFixed(4));}catch(_){document.querySelectorAll(".expected-value").forEach(el=>el.textContent="—")}};\n    ["labLrv","labUrv"].forEach(id=>$(id).addEventListener("input",updateExpectedPreview));updateExpectedPreview();\n    form.addEventListener("submit",e=>{
       e.preventDefault();
       try{
         const lrv=Number($("labLrv").value),urv=Number($("labUrv").value),tol=$("labTolerance").value;
