@@ -58,5 +58,76 @@
     const availableDeviceV=Number(supplyV)-loadDropV;
     return {loadDropV,availableDeviceV,marginV:availableDeviceV-Number(minDeviceV),sufficient:availableDeviceV>=Number(minDeviceV)};
   }
-  return {fromMilliamp,calibrationPoints,evaluateCalibration,dpLevelMeters,flowPercentFromDp,loopVoltageBudget,filterCatalogue};
+
+  function temperatureConvert(value,fromUnit,toUnit){
+    if(!finite(value)) throw new TypeError("Temperature must be finite");
+    const unit=unit=>String(unit||"").toUpperCase();
+    const from=unit(fromUnit),to=unit(toUnit);
+    if(!["C","F","K"].includes(from)||!["C","F","K"].includes(to))
+      throw new TypeError("Temperature units must be C, F or K");
+    let c=Number(value);
+    if(from==="F") c=(Number(value)-32)*5/9;
+    if(from==="K") c=Number(value)-273.15;
+    if(c < -273.15) throw new RangeError("Temperature is below absolute zero");
+    if(to==="C") return c;
+    if(to==="F") return c*9/5+32;
+    return c+273.15;
+  }
+  // IEC 60751 Callendar–Van Dusen form as published in WIKA technical information.
+  // The equation is used here over -200 to +600 °C; sensor construction and accuracy limits remain model-specific.
+  function ptResistance(tempC,r0=100){
+    if(!finite(tempC)||!finite(r0)||Number(r0)<=0)
+      throw new RangeError("Temperature and a positive R0 are required");
+    const t=Number(tempC),R0=Number(r0);
+    if(t < -200 || t > 600) throw new RangeError("CVD calculator range is -200 to 600 °C");
+    const A=3.9083e-3,B=-5.775e-7,C=-4.183e-12;
+    const factor=t<0
+      ? 1+A*t+B*t*t+C*(t-100)*t*t*t
+      : 1+A*t+B*t*t;
+    return R0*factor;
+  }
+  function ptTemperature(resistanceOhms,r0=100,minTemp=-200,maxTemp=600){
+    if(!finite(resistanceOhms)||!finite(r0)||Number(resistanceOhms)<=0||Number(r0)<=0)
+      throw new RangeError("Resistance and R0 must be positive finite values");
+    if(!finite(minTemp)||!finite(maxTemp)||Number(minTemp)>=Number(maxTemp))
+      throw new RangeError("A valid temperature search range is required");
+    const target=Number(resistanceOhms),R0=Number(r0),loLimit=Number(minTemp),hiLimit=Number(maxTemp);
+    const lowR=ptResistance(loLimit,R0),highR=ptResistance(hiLimit,R0);
+    if(target<lowR||target>highR) throw new RangeError("Resistance is outside the selected CVD temperature range");
+    let lo=loLimit,hi=hiLimit;
+    for(let i=0;i<100;i++){
+      const mid=(lo+hi)/2,rm=ptResistance(mid,R0);
+      if(rm<target) lo=mid; else hi=mid;
+    }
+    return (lo+hi)/2;
+  }
+  function instrumentRange(lrv,urv){
+    validSpan(lrv,urv);
+    const lower=Number(lrv),upper=Number(urv);
+    return {lrv:lower,urv:upper,span:upper-lower,absoluteSpan:Math.abs(upper-lower)};
+  }
+  function analogSignalToValue(signalValue,lrv,urv,signalLow,signalHigh){
+    validSpan(lrv,urv);
+    if(![signalValue,signalLow,signalHigh].every(finite)||Number(signalLow)===Number(signalHigh))
+      throw new RangeError("Signal and distinct finite signal limits are required");
+    const percent=(Number(signalValue)-Number(signalLow))/(Number(signalHigh)-Number(signalLow))*100;
+    return {pv:Number(lrv)+(percent/100)*(Number(urv)-Number(lrv)),percent};
+  }
+  function measurementError(referenceValue,indicatedValue,span){
+    if(![referenceValue,indicatedValue,span].every(finite)||Number(span)===0)
+      throw new RangeError("Reference, indication and a non-zero span are required");
+    const error=Number(indicatedValue)-Number(referenceValue);
+    const errorPercentSpan=error/Math.abs(Number(span))*100;
+    const errorPercentReading=Number(referenceValue)===0?null:error/Math.abs(Number(referenceValue))*100;
+    return {error,absoluteError:Math.abs(error),errorPercentSpan,errorPercentReading};
+  }
+  // Simplified single-phase, non-flashing, non-cavitating liquid relation. Not a full IEC/ISA sizing calculation.
+  function valveLiquidCoefficient(flowM3h,deltaPBar,specificGravity){
+    if(![flowM3h,deltaPBar,specificGravity].every(finite)||Number(flowM3h)<0||Number(deltaPBar)<=0||Number(specificGravity)<=0)
+      throw new RangeError("Flow must be non-negative; pressure drop and specific gravity must be positive");
+    const kv=Number(flowM3h)*Math.sqrt(Number(specificGravity)/Number(deltaPBar));
+    return {kv,cvUS:kv*1.156099};
+  }
+
+  return {fromMilliamp,calibrationPoints,evaluateCalibration,dpLevelMeters,flowPercentFromDp,loopVoltageBudget,filterCatalogue,temperatureConvert,ptResistance,ptTemperature,instrumentRange,analogSignalToValue,measurementError,valveLiquidCoefficient};
 });

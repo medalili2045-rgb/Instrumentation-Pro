@@ -50,3 +50,15 @@ This is an educational reference, not a certified calibration system, engineerin
 
 ## License and standards
 No proprietary standard text or commercial manual content is reproduced. Follow the licensing terms of external standards and manuals.
+
+
+## Advanced engineering calculators (v1.3)
+
+The existing application has been extended in-place with:
+- Celsius / Fahrenheit / Kelvin conversion.
+- Pt100 / Pt1000 resistance-temperature calculations using the Callendar–Van Dusen form and stated -200 to +600 °C calculator bounds.
+- Generic linear analogue scaling (including 4–20 mA and 0–10 V), range/span reporting, and measurement error as % of span / % of reading.
+- A simplified single-phase liquid valve coefficient estimate (Kv and US Cv), explicitly not a substitute for full ISA/IEC valve sizing.
+- Additional bilingual specialist reference entries for PLC, DCS, SCADA, HART, Modbus, FOUNDATION Fieldbus, instrument air and SIS/ESD.
+
+The PWA service-worker cache is versioned to v3.1.0 and includes the new calculator script. Automated tests cover the engineering calculation functions and catalogue structure. Safety: calculator outputs are educational estimates; verify exact model data, process conditions, approved drawings, site permits and qualified engineering review before field decisions.
