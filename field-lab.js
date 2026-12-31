@@ -6,7 +6,7 @@
   const lang=()=>document.documentElement.lang==="en"?"en":"ar";
   const copy={
     ar:{
-      cal:"مختبر المعايرة",navCal:"المعايرة والمختبر",intro:"ورقة تحقق تعليمية لخمس نقاط. أدخل قراءات As-found وحدود السماحية المعتمدة من مواصفة الجهاز/الموقع. لا يقوم المختبر بتعديل الجهاز.",
+      cal:"مختبر المعايرة",principle:"المبدأ",use:"الاستخدام",checks:"نقاط الفحص",limit:"القيود والتنبيهات",navCal:"المعايرة والمختبر",intro:"ورقة تحقق تعليمية لخمس نقاط. أدخل قراءات As-found وحدود السماحية المعتمدة من مواصفة الجهاز/الموقع. لا يقوم المختبر بتعديل الجهاز.",
       lrv:"LRV",urv:"URV",tol:"السماحية (% من Span)",observed:"قراءة المرجع/الجهاز",expected:"القيمة المتوقعة",ma:"mA المتوقع",error:"الخطأ (% من Span)",result:"النتيجة",run:"احسب التحقق",need:"أدخل القراءات الخمس والسماحية المعتمدة أولاً.",pass:"ضمن السماحية المدخلة",fail:"خارج السماحية المدخلة",notPass:"غير محسوم — أكمل البيانات",worksheet:"سجل As-found فقط. لا تغيّر Zero/Span أو Trim بناءً على هذه النتيجة وحدها.",
       loop:"ميزانية جهد حلقة 4–20 mA",supply:"جهد التغذية (V)",current:"التيار (mA)",load:"مجموع الحمل (Ω)",minimum:"أقل جهد مطلوب عند الجهاز (V)",calc:"احسب",available:"الجهد المتاح للجهاز",drop:"هبوط الجهد على الحمل",margin:"هامش الجهد",enough:"الميزانية الحسابية كافية",notEnough:"الميزانية الحسابية غير كافية",loopNote:"حساب مبسط DC. أضف مقاومة الكابل والحواجز وAI/HART وأي أحمال أخرى، ثم قارن بحدود دليل الموديل. لا تفصل الأسلاك أثناء التشغيل.",
       diagram:"مخطط حلقة مبسط — 2-wire",diagramNote:"رسم تعليمي مفاهيمي؛ تحقق من القطبية وطريقة توصيل AI ومقاومته من مخطط المشروع ودليل الجهاز.",
@@ -20,7 +20,7 @@
       caution:"كل السيناريوهات تدريبية. لا تنفذ اختباراً أو تغييراً على عملية حية دون تصريح وعزل وإشراف مؤهل."
     },
     en:{
-      cal:"Calibration lab",navCal:"Calibration lab",intro:"Educational five-point verification worksheet. Enter as-found readings and the approved tolerance from the instrument/site specification. This lab never adjusts an instrument.",
+      cal:"Calibration lab",principle:"Principle",use:"Typical use",checks:"Inspection points",limit:"Limitations / cautions",navCal:"Calibration lab",intro:"Educational five-point verification worksheet. Enter as-found readings and the approved tolerance from the instrument/site specification. This lab never adjusts an instrument.",
       lrv:"LRV",urv:"URV",tol:"Tolerance (% of span)",observed:"Observed reading",expected:"Expected value",ma:"Expected mA",error:"Error (% of span)",result:"Result",run:"Evaluate verification",need:"Enter all five readings and the approved tolerance first.",pass:"Within entered tolerance",fail:"Outside entered tolerance",notPass:"Undetermined — complete the data",worksheet:"Record as-found only. Do not change zero/span or trim based on this result alone.",
       loop:"4–20 mA loop voltage budget",supply:"Supply voltage (V)",current:"Current (mA)",load:"Total load (Ω)",minimum:"Minimum device terminal voltage (V)",calc:"Calculate",available:"Voltage available at device",drop:"Load voltage drop",margin:"Voltage margin",enough:"Calculated budget is sufficient",notEnough:"Calculated budget is insufficient",loopNote:"Simplified DC calculation. Include cable, barriers, AI/HART and all other loads, then compare with the exact model manual. Never disconnect live wiring.",
       diagram:"Simplified 2-wire loop diagram",diagramNote:"Conceptual training diagram only. Verify polarity, AI wiring and input resistance against project drawings and the instrument manual.",
@@ -79,7 +79,18 @@
     $("scenarioCheck").addEventListener("click",()=>{$("scenarioFeedback").textContent=(selected===c.correct?"✓ ":"✕ ")+t(c.why);});
     $("scenarioNext").addEventListener("click",()=>{caseIndex=(caseIndex+1)%cases.length;renderCase()});
   }
-  function refresh(){initCalibration();initLoop();renderCase();document.querySelectorAll("[data-lab-text]").forEach(el=>el.textContent=t(el.dataset.labText));}
+
+  function initCatalogue(){
+    const search=$("extendedSearch"),list=$("extendedDeviceList");
+    if(!search||!list)return;
+    const render=()=>{
+      const items=core.filterCatalogue(window.InstrumentationExtendedCatalogue||[],search.value);
+      list.innerHTML=items.map(x=>'<article class="extended-instrument"><small>'+x.tag+'</small><h4>'+x[lang()]+'</h4><p><b>'+t("principle")+':</b> '+(lang()==="ar"?x.principleAr:x.principleEn)+'</p><p><b>'+t("use")+':</b> '+(lang()==="ar"?x.useAr:x.useEn)+'</p><p><b>'+t("checks")+':</b> '+(lang()==="ar"?x.checkAr:x.checkEn)+'</p><p class="warning"><b>'+t("limit")+':</b> '+(lang()==="ar"?x.limitAr:x.limitEn)+'</p></article>').join("")||'<p class="muted">—</p>';
+    };
+    if(!search.dataset.ready){search.addEventListener("input",render);search.dataset.ready="1";}
+    render();
+  }
+  function refresh(){initCalibration();initLoop();renderCase();initCatalogue();document.querySelectorAll("[data-lab-text]").forEach(el=>el.textContent=t(el.dataset.labText));}
   document.addEventListener("DOMContentLoaded",refresh);
   $("langToggle")?.addEventListener("click",()=>setTimeout(refresh,0));
   refresh();
