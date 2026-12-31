@@ -70,6 +70,20 @@ test("pressure and fastener records carry manufacturer or standards references",
   assert.ok(nut.references.some(ref => ref.url.includes("astm.org")));
 });
 
+test("selected catalogue photos include source, caption and attribution", () => {
+  const pressure=records.find(record=>record.id==="pressure-pt");
+  const valve=records.find(record=>record.id==="valves-pos");
+  const radar=records.find(record=>record.id==="level-lt-radar");
+  assert.ok(pressure.photos.some(photo=>photo.kind==="manufacturer" && photo.sourceUrl.includes("emerson.com")));
+  for (const record of [pressure,valve,radar]) {
+    assert.ok(record.photos.length>0, "expected a documented image for "+record.id);
+    for (const photo of record.photos) {
+      assert.match(photo.url,/^https:\/\//);
+      assert.ok(photo.alt && photo.caption && photo.source && photo.sourceUrl && photo.license);
+    }
+  }
+});
+
 test("catalogue keeps exact order-code selection explicit instead of inventing full order codes", () => {
   for (const record of records) {
     assert.deepEqual(Array.from(record.orderCodes), [], "unverified full order codes must stay empty: " + record.id);
