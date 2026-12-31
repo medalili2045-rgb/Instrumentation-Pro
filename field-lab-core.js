@@ -32,7 +32,7 @@
     const rows=points.map((point,index)=>{
       const observedValue=Number(observedValues[index]);
       const error=observedValue-point.expectedValue;
-      const errorPercentSpan=error/span*100;
+      const errorPercentSpan=Number((error/span*100).toFixed(6));
       return {...point,observedValue,error,errorPercentSpan,pass:Math.abs(errorPercentSpan)<=Number(tolerancePercent)};
     });
     return {pass:rows.every(row=>row.pass),tolerancePercent:Number(tolerancePercent),rows};
