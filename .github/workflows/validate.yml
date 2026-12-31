@@ -21,7 +21,8 @@ jobs:
           node --check field-lab-core.js
           node --check field-lab.js
           node --check extended-instruments.js
-          node --check advanced-calculators.js\n          node --check field-guides.js
+          node --check advanced-calculators.js
+          node --check field-guides.js
           node --check sw.js
       - name: Run calculation tests
         run: node --test tests/*.test.cjs
