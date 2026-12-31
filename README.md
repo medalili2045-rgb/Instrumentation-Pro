@@ -6,6 +6,7 @@ A free, bilingual Arabic-English Progressive Web App (PWA) for industrial instru
 - Calibration verification worksheet with five test points, user-entered tolerance and as-found error calculation; no automatic trim or adjustment.
 - 4–20 mA loop voltage budget including total load and minimum transmitter terminal voltage.
 - Conceptual two-wire loop diagram, bilingual model-family field notes and four guided troubleshooting scenarios.
+- Searchable bilingual specialist catalogue with 20 additional instrument types covering switches, level technologies, primary flow elements, flowmeters, analyzers, fire & gas, vibration, speed probes and solenoids.
 - Added automated Node.js tests for calibration calculations, range validation, hydrostatic level, DP square-root flow and loop voltage budget.
 
 ## Included in v1.1
