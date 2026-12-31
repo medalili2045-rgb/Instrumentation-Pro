@@ -83,6 +83,12 @@
     const storage = (() => { try { return doc.defaultView && doc.defaultView.localStorage; } catch (_) { return null; } })();
     const observer = createObserver(storage);
     const byId = id => doc.getElementById(id);
+    const applyTranslations = () => {
+      const language = doc.documentElement.lang === "en" ? "en" : "ar";
+      doc.querySelectorAll("[data-observer-ar][data-observer-en]").forEach(element => {
+        element.textContent = element.getAttribute("data-observer-" + language);
+      });
+    };
     const refresh = () => {
       const toggle = byId("vayronObserverConsent");
       const status = byId("vayronObserverStatus");
@@ -137,6 +143,9 @@
       } else if (action === "clear") { observer.clear(); refresh(); }
     });
     if (doc.defaultView) doc.defaultView.addEventListener("storage", refresh);
+    const languageObserver = new MutationObserver(() => { applyTranslations(); refresh(); });
+    languageObserver.observe(doc.documentElement, { attributes:true, attributeFilter:["lang"] });
+    applyTranslations();
     refresh();
   }
   return { FORMAT, STORAGE_KEY, createObserver, mount };
