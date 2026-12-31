@@ -84,7 +84,7 @@ The current automated suite contains 17 Node.js tests. It does not yet constitut
 
 ## Field playbooks update — v1.4
 
-Added a separate, searchable bilingual field-guide library with eight researched topics:
+Added a separate, searchable bilingual field-guide library with eleven researched topics:
 - End-to-end loop checks: drawings, point-to-point verification, I/O scaling, alarm checks and records.
 - DP transmitters, impulse lines and three-/five-valve manifolds.
 - Control valves, actuators, positioners, air supply, command-versus-travel diagnostics and stroke-test boundaries.
@@ -93,6 +93,9 @@ Added a separate, searchable bilingual field-guide library with eight researched
 - Fixed gas/flame detection: bump testing versus calibration, detector placement principles and alarm-path checks.
 - Process analyzers and sample-conditioning systems.
 - SIS/ESD lifecycle concepts, SIF/SRS, proof testing and bypass management.
+- PLC/DCS analog I/O wiring, channel modes, raw/scaled values and module diagnostics.
+- Hazardous-area Ex markings, intrinsic safety barriers/isolators, certificate and control-drawing checks.
+- Instrument-air generation, drying/filtration, ISO 8573-1 quality classes and actuator-side troubleshooting.
 
 Each guide is bilingual and links to manufacturer, ISA, IEC or FieldComm Group references. The new guide library is included in the PWA offline asset list (cache v3.2.2). Automated tests check topic coverage, bilingual completeness, source URLs and safety-boundary wording.
 
