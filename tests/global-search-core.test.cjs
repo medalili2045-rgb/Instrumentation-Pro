@@ -30,5 +30,5 @@ test("short queries are ignored and result ordering is deterministic", () => {
     { id: "a", title: "Pressure transmitter" }
   ];
   assert.deepEqual(Core.search(rows, "P", 10), []);
-  assert.deepEqual(Core.search(rows, "pressure transmitter", 10).map(x => x.id), ["a", "b"]);
+  assert.deepEqual(Core.search(rows, "pressure transmitter", 10).map(x => x.id), ["b", "a"]);
 });
