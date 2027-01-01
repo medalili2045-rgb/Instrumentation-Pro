@@ -817,7 +817,9 @@
     "vents/drains":["منافذ التنفيس والتصريف","Provide designated vent and drain connections."],
     "vessel":["وعاء العملية / خزان الضغط","Contains process fluid within its design pressure and temperature limits."],
     "washers if specified":["الوردات عند تحديدها","Distribute bearing load when required by the bolting design."],
-    "zener elements or galvanic isolator":["عناصر زينر أو عازل جلفاني","Limit hazardous-area circuit energy or isolate signals according to the certification."]
+    "zener elements or galvanic isolator":["عناصر زينر أو عازل جلفاني","Limit hazardous-area circuit energy or isolate signals according to the certification."],
+    "dew-point monitor":["مراقب نقطة الندى","Measures the dew point of compressed air or gas to monitor moisture content."],
+    "coating/finish as specified":["الطلاء / التشطيب حسب المواصفة","Defines the specified protective coating or surface finish for the fastener or equipment."]
   };
 
   const similar = {
