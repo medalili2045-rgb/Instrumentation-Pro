@@ -7,12 +7,12 @@ const path = require("node:path");
 
 const sandbox = {
   window: {},
-  document: { documentElement: { lang: "ar" } },
+  document: { documentElement: { lang: "ar" }, getElementById(){ return null; } },
   console
 };
 vm.createContext(sandbox);
 
-for (const file of ["professional-catalogue-data.js", "professional-enrichment.js"]) {
+for (const file of ["engineering-visuals.js", "professional-catalogue-data.js", "professional-enrichment.js"]) {
   vm.runInContext(
     fs.readFileSync(path.join(__dirname, "..", file), "utf8"),
     sandbox,
@@ -37,6 +37,23 @@ test("every catalogue record receives a labelled SVG identification drawing", ()
     assert.match(record.symbolSvg, /^<svg /, "missing symbol/reference: " + record.id);
     assert.ok(record.detailedParts.length > 0, "missing component list: " + record.id);
     assert.ok(record.recordCompleteness.partsTotal > 0, "missing completeness metadata: " + record.id);
+  }
+});
+
+
+test("priority instrument records reuse detailed engineering cutaway drawings", () => {
+  const expected = [
+    ["pressure-pt","pressure-cutaway"],
+    ["valves-fcv","control-valve-cutaway"],
+    ["valves-pos","control-valve-cutaway"],
+    ["flow-ft-mag","mag-flowmeter"],
+    ["level-lt-radar","radar-level-tank"]
+  ];
+  for (const [recordId, modelId] of expected) {
+    const record=byId(recordId);
+    assert.ok(record.drawingSvg.includes("role="), "missing accessible cutaway SVG: "+recordId);
+    assert.equal(record.drawingSource,"original-engineering-cutaway");
+    assert.ok(record.drawingConcept?.ar && record.drawingConcept?.en);
   }
 });
 
