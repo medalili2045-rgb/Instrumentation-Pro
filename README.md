@@ -145,3 +145,12 @@ These are general educational playbooks, not model-specific work instructions. N
 
 - Field-guide detail stays in the selected language when the app language changes while its dialog is open.
 - Core-device and specialist-catalogue dialogs now label the shared window with the selected record name instead of a generic title.
+
+
+## Release follow-up — v1.9.0 reviewed Arabic technical layer
+
+- Added an Arabic technical-enrichment layer for 20 priority records across pressure, temperature, level, flow, gas detection, proximity sensors, control valves/positioners, bolting, flanged joints and PLC/DCS/HART.
+- Arabic fields cover operating principle, main components, practical inspection, common fault patterns and safety boundaries while preserving the existing English source fields and model-family references.
+- In Arabic mode, records not yet translated are explicitly marked as showing the original English text instead of silently presenting English as Arabic.
+- Added the layer to the PWA cache, offline asset validation and Android web bundle; cache key is now instr-pro-v3.11.0.
+- This is a first priority bilingual batch, not a claim that all 127 records are fully translated or manufacturer-specific. Model ratings, terminal assignments and exact procedures remain subject to exact datasheets and approved project documents.
