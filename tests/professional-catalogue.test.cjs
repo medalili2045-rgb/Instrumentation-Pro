@@ -224,5 +224,5 @@ test("manufacturer source links include verified model/product manuals and exact
   ]) {
     assert.ok(byId(id).manufacturerPages.some(page=>page[1].includes(fragment)),"missing official manufacturer link for "+id);
   }
-  for(const record of records) for(const page of record.manufacturerPages||[]) assert.match(page[1],/^https:\/\/\//);
+  for(const record of records) for(const page of record.manufacturerPages||[]) assert.ok(page[1].startsWith("https://"),"manufacturer URL must use HTTPS");
 });
