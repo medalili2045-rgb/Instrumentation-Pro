@@ -41,6 +41,18 @@ test("every catalogue record receives a labelled SVG identification drawing", ()
 });
 
 
+test("all 127 catalogue records have Arabic-English component labels", () => {
+  assert.equal(records.length,127);
+  const missing=[];
+  for(const record of records){
+    assert.ok(record.detailedParts.length>0,"empty component list: "+record.id);
+    for(const part of record.detailedParts){
+      if(!part.ar || !part.en) missing.push(record.id+" / "+part.en);
+    }
+  }
+  assert.deepEqual(missing,[]);
+});
+
 test("priority instrument records reuse detailed engineering cutaway drawings", () => {
   const expected = [
     ["pressure-pt","pressure-cutaway"],
