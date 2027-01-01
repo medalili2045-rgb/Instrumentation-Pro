@@ -748,7 +748,18 @@
     r.relatedIds=[...new Set([...curatedRelated,...sameCategory])].slice(0,6);
     r.relatedSource=curatedRelated.length?"curated-similarity":"same-category";
     r.comparisonNote=comparisonNotes[r.id]||null;
-    r.drawingSvg=drawingSvg(r);
+    const detailedDrawingIds={
+      "pressure-pt":"pressure-cutaway",
+      "valves-fcv":"control-valve-cutaway",
+      "valves-pos":"control-valve-cutaway",
+      "flow-ft-mag":"mag-flowmeter",
+      "level-lt-radar":"radar-level-tank"
+    };
+    const sourceDrawingId=detailedDrawingIds[r.id];
+    const sourceDrawing=(window.InstrumentationEngineeringModels||[]).find(model=>model.id===sourceDrawingId);
+    r.drawingSvg=sourceDrawing?.svg||drawingSvg(r);
+    r.drawingConcept=sourceDrawing?.concept||null;
+    r.drawingSource=sourceDrawing?"original-engineering-cutaway":"generated-category-schematic";
     r.symbolSvg=symbolSvg(r);
     r.symbolIsIsaBubble=["pressure","temperature","level","flow","analysis","switches"].includes(r.category);
     r.manufacturerPages=manufacturerPages[r.id]||[];
