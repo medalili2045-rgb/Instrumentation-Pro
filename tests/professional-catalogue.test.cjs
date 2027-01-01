@@ -247,3 +247,18 @@ test("official manufacturer product photos are labelled and traceable to their p
     assert.ok(photo.source && photo.sourceUrl && photo.caption && photo.license);
   }
 });
+
+
+test("manufacturer image metadata is kept in photo galleries, not rendered as device components", () => {
+  vm.runInContext(
+    fs.readFileSync(path.join(__dirname, "../professional-enrichment.js"), "utf8"),
+    sandbox,
+    { filename: "professional-enrichment.js" }
+  );
+  for (const id of ["pressure-pt","level-lt-radar","flow-ft-mag","valves-pos"]) {
+    const record=records.find(item=>item.id===id);
+    assert.ok(record);
+    assert.ok(record.detailedParts.every(part => !part.url), "image object leaked into detailedParts: "+id);
+    assert.ok(record.photos.some(photo => photo.kind==="specific-model"), "missing manufacturer photo: "+id);
+  }
+});
