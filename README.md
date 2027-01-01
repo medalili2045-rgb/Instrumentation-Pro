@@ -201,3 +201,13 @@ These are general educational playbooks, not model-specific work instructions. N
 - The dossier separates general technology/product-family explanations from exact-model instructions. Terminal schedules, ratings, order codes, tolerances, calibration intervals and fail directions remain unfilled unless exact documentation supports them.
 - Added dossier assets to the Service Worker cache, Android web bundle and CI checks. See \`docs/TECHNICAL_DOSSIER_STANDARD.md\`.
 - No live PLC/DCS/HART/SIS writes, remote control or automatic device trim were added.
+
+
+## Transmitter centre and in-app technical learning tools — 2027-01-02
+
+- Added a bilingual transmitter centre covering pressure, differential pressure, temperature, radar/GWR/ultrasonic/DP level, magnetic/Coriolis/vortex/DP/turbine/ultrasonic/thermal flow, and analytical transmitter families.
+- The gallery uses traceable catalogue photos where available and locally rendered technical illustrations as fallbacks. Selecting a card opens its technical record in the shared detail dialog.
+- Each transmitter record adds a conceptual 3D assembly view, exploded-parts animation, animated measurement path, 4–20 mA simulator, family-specific troubleshooting and test-tool selection.
+- Added AMS Trex guidance: verify exact HART/FOUNDATION Fieldbus variant and supported DD/device revision. Trex does not replace calibrated pressure, temperature or loop reference equipment.
+- Added settings for device voice narration, subtle UI tones, 3D motion, text scale, available voice and units. Speech uses browser/device speech synthesis; no paid API or external AI model is used.
+- 3D scenes are original educational illustrations, not model-specific CAD, certified wiring diagrams or externally AI-generated video. Exact procedures remain tied to the matching model manual, approved drawings and site permits.

@@ -208,6 +208,8 @@
     
   }
 
+  window.InstrumentationProfessionalCatalogueUI = {openRecord};
+
   function bindResultClicks(host) {
     host?.addEventListener("click",event=>{
       const button=event.target.closest("[data-pro-record]");

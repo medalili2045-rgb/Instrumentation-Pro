@@ -32,6 +32,7 @@ jobs:
           node --check professional-arabic-enrichment.js
           node --check professional-catalogue.js
           node --check technical-dossiers.js
+          node --check transmitter-center.js
           node --check global-search-core.js
           node --check global-search.js
           node --check sw.js
@@ -71,7 +72,9 @@ jobs:
             './global-search.js',
             './global-search.css',
             './technical-dossiers.js',
-            './technical-dossiers.css'
+            './technical-dossiers.css',
+            './transmitter-center.js',
+            './transmitter-center.css'
           ];
           const pngSignature = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
           for (const [file, size] of [['icon-192.png', 192], ['icon-512.png', 512]]) {
@@ -109,6 +112,7 @@ jobs:
           if (!html.includes('src="professional-enrichment.js"')) {
             throw new Error('Technical enrichment layer is not wired into index.html');
           }
+          if (!html.includes('id="transmitters"') || !html.includes('id="txTransmitterGrid"') || !html.includes('id="settings"') || !html.includes('src="transmitter-center.js"') || !html.includes('href="transmitter-center.css"')) throw new Error('Transmitter centre/settings missing from index.html');
           if (!html.includes('src="professional-catalogue-data.js"')) {
             throw new Error('Expanded catalogue data is not wired into index.html');
           }
