@@ -226,3 +226,24 @@ test("manufacturer source links include verified model/product manuals and exact
   }
   for(const record of records) for(const page of record.manufacturerPages||[]) assert.ok(page[1].startsWith("https://"),"manufacturer URL must use HTTPS");
 });
+
+
+test("official manufacturer product photos are labelled and traceable to their product pages", () => {
+  vm.runInContext(
+    fs.readFileSync(path.join(__dirname, "../professional-enrichment.js"), "utf8"),
+    sandbox,
+    { filename: "professional-enrichment.js" }
+  );
+  for (const [id,host] of [
+    ["pressure-pt","emerson.com"],
+    ["level-lt-radar","emerson.com"],
+    ["flow-ft-mag","endress.com"],
+    ["valves-pos","emerson.com"]
+  ]) {
+    const record=records.find(item=>item.id===id);
+    const photo=record.photos.find(item=>item.kind==="specific-model" && item.sourceUrl.includes(host));
+    assert.ok(photo,"missing manufacturer product image for "+id);
+    assert.ok(photo.url.startsWith("https://"));
+    assert.ok(photo.source && photo.sourceUrl && photo.caption && photo.license);
+  }
+});
