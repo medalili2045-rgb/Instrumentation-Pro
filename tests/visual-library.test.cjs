@@ -19,3 +19,13 @@ test("visual library contains licensed photos, diagrams and online search",()=>{
  assert.ok(js.includes("navigator.onLine"));
  for(const standard of ["ANSI/ISA-5.1-2024","IEC 60534-2-1:2011","IEC 61511 series","IEC 60079-14:2024","IEC 60079-11:2023","ISO 8573-1:2010"]) assert.ok(js.includes(standard),standard);
 });
+
+
+test("visual library records can open diagrams, photos and references in a modal", () => {
+  const fs = require("node:fs");
+  const source = fs.readFileSync(require.resolve("../visual-library.js"), "utf8");
+  assert.match(source, /data-open-visual/);
+  assert.match(source, /recordDialogContent/);
+  assert.match(source, /showModal\(\)/);
+  assert.match(source, /visual-dialog-stage/);
+});
