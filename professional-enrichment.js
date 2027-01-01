@@ -278,8 +278,7 @@
       T("Safe-side terminals","أطراف جهة المنطقة الآمنة","Connect the associated apparatus to the control system.","تربط الجهاز المرتبط بنظام التحكم."),
       T("Isolation / zener elements","عناصر العزل / زينر","Limit transferred energy according to the barrier type and certification.","تحد من الطاقة المنقولة حسب نوع الحاجز واعتماده."),
       T("Earth connection (zener type)","وصلة التأريض (نوع زينر)","Requires the certified low-impedance earth arrangement specified by the manufacturer.","تتطلب ترتيب تأريض منخفض الممانعة وفق شهادة المصنع.")
-    ]
-
+    ],
     "pressure-msv":[
       T("Manifold body","جسم المانيفولد","Contains the pressure passages and valve seats.","يحتوي على مسارات الضغط ومقاعد الصمامات."),
       T("HP / LP isolation valves","صمامات عزل HP وLP","Isolate the high- and low-pressure connections where provided.","تعزل وصلتي الضغط العالي والمنخفض عند وجودهما."),
