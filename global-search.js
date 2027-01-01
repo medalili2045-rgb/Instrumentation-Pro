@@ -70,7 +70,7 @@
         ...(record.orderCodes || [])
       ].join(" ");
       const body = [record.aliases,models,record.principle,record.components,
-        record.inspection,record.faults,record.safety,parts].map(flatten).join(" ");
+        record.inspection,record.faults,record.safety,record.drawingConcept,record.photos,record.references,record.manufacturerPages,parts].map(flatten).join(" ");
       add(items,"device",record.id,name,record.tag || record.category,body,record,models);
     });
 
@@ -102,6 +102,24 @@
     referenceRows.forEach((ref,index) => {
       const description = localized(ref[3]);
       add(items,"reference",String(index),ref[1],ref[0],description,ref,ref[2]);
+    });
+
+    const visualIndex = window.InstrumentationVisualSearchIndex || {};
+    (visualIndex.diagrams || []).forEach(diagram => {
+      add(items,"visual","diagram:" + diagram.id,localized(diagram.title),"Training diagram",
+        flatten(diagram.desc),{kind:"diagram",record:diagram});
+    });
+    (visualIndex.photos || []).forEach(photo => {
+      add(items,"visual","photo:" + photo.id,localized(photo.title),photo.credit,
+        flatten([photo.alt,photo.credit]),{kind:"photo",record:photo});
+    });
+    (visualIndex.sources || []).forEach((source,index) => {
+      add(items,"reference","visual-source:" + index,source[0],source[1],source[3],
+        [source[0],source[1],source[2],source[3]]);
+    });
+    (window.InstrumentationEngineeringModels || []).forEach(model => {
+      add(items,"visual","engineering:" + model.id,localized(model.title),"Engineering cutaway",
+        flatten(model.concept),{kind:"engineering",record:model});
     });
 
     let trainingRows = [];
@@ -200,6 +218,7 @@
   }
 
   function openDevice(item) {
+    hide();
     showView("catalogue");
     const input = $("professionalSearch");
     if (!input) return;
@@ -238,8 +257,8 @@
   }
 
   function openPid(tag) {
-    showDialog(tag[0] + " — " + tag[1],'<section class="global-detail-section"><h4>' +
-      (isEnglish() ? "Tag meaning" : "معنى الرمز") + '</h4><p>' + esc(tag[2]) +
+    showDialog(tag[0] + " — " + (isEnglish() ? tag[1] : tag[2]),'<section class="global-detail-section"><h4>' +
+      (isEnglish() ? "Tag meaning" : "معنى الرمز") + '</h4><p>' + esc(isEnglish() ? tag[1] : tag[2]) +
       '</p><p class="muted">' + (isEnglish()
         ? "Illustrative identification only. Confirm the project legend and applicable ISA-5.1 edition."
         : "تعريف تعليمي فقط. راجع Legend المشروع ونسخة ISA-5.1 المعتمدة.") + '</p></section>');
@@ -255,6 +274,31 @@
       panel.scrollIntoView({behavior:"smooth",block:"center"});
       input.focus({preventScroll:true});
       window.setTimeout(() => panel.classList.remove("global-search-focus"),2200);
+    }
+  }
+
+  function openVisual(visual) {
+    const record = visual.record || {};
+    if (visual.kind === "diagram" || visual.kind === "engineering") {
+      const title = localized(record.title);
+      const concept = localized(record.desc || record.concept);
+      const svg = record.svg || "";
+      showDialog(title,'<article class="visual-dialog-record"><div class="visual-dialog-stage">' +
+        svg + '</div><p>' + esc(concept) + '</p><p class="model-disclaimer">' +
+        (isEnglish()
+          ? "Conceptual training visual only. Not a model-specific wiring, installation or manufacturing drawing."
+          : "رسم تعليمي مفاهيمي فقط. ليس مخطط توصيل أو تركيب أو تصنيع خاصاً بموديل محدد.") +
+        '</p></article>');
+      return;
+    }
+    if (visual.kind === "photo") {
+      const title = localized(record.title);
+      showDialog(title,'<article class="visual-dialog-record"><img class="visual-dialog-photo" src="' +
+        esc(record.src) + '" alt="' + esc(record.alt) + '"><p>' + esc(record.credit) +
+        '</p><div class="global-detail-links"><a href="' + esc(record.page) +
+        '" target="_blank" rel="noopener noreferrer">' +
+        (isEnglish() ? "Image source and licence" : "مصدر الصورة والترخيص") +
+        ' ↗</a></div></article>');
     }
   }
 
@@ -295,6 +339,7 @@
     if (found.type === "pid") return openPid(found.data);
     if (found.type === "calculator") return openCalculator(found.data);
     if (found.type === "reference") return openReference(found.data);
+    if (found.type === "visual") return openVisual(found.data);
     if (found.type === "training") return openTraining(found.data);
     if (found.type === "workpack") return openWorkpack(found.data);
     if (found.type === "checklist") {
