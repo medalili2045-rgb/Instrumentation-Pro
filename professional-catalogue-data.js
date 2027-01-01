@@ -209,5 +209,19 @@
     ]
   };
   for (const record of entries) record.references.push(...(additionalManuals[record.id] || []));
+  const extendedManuals = {
+    "level-ls-float":[
+      {label:"Endress+Hauser Liquifloat FTS20 — official operating instructions",url:"https://bdih-download.endress.com/file/3b34e1f2f2e84ad247fd0d3c629d8f1b/KA00180FA3_1719.pdf"},
+      {label:"Endress+Hauser Liquifloat FTS20 — official product support",url:"https://www.endress.com/en/support-overview/contact-support/support-liquifloat-t-fts20-ac-dc-pp-csm-5m"}
+    ],
+    "level-ls-cap":[
+      {label:"Endress+Hauser Liquicap M FTI51/FTI52 — official operating instructions",url:"https://bdih-download.endress.com/file/00b06c800c2da3203f0025085e183072/BA00299FEN_1417.pdf"},
+      {label:"Endress+Hauser Liquicap M FTI51 — official product support",url:"https://www.endress.com/en/support-overview/contact-support/support-liquicap-m-fti51"}
+    ],
+    "flow-ft-thermal":[
+      {label:"Sierra TM100 thermal mass flowmeter — official instruction manual",url:"https://www.sierrainstruments.com/userfiles/file/manuals/tm100_instruction_manual.pdf"}
+    ]
+  };
+  for (const record of entries) record.references.push(...(extendedManuals[record.id] || []));
   window.InstrumentationProfessionalCatalogue = entries;
 })();
