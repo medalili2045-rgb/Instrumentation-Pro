@@ -131,3 +131,11 @@ These are general educational playbooks, not model-specific work instructions. N
 - The dialog includes all guide sections, safety boundaries and source links; the native dialog retains Escape dismissal and focus-return behavior.
 - Updated the Service Worker cache key to instr-pro-v3.9.0 so installed clients can fetch the changed field-guide renderer and styles.
 - Automated coverage now checks that the field-guide renderer routes selected guides into the shared dialog. Browser/device visual acceptance is still required; this change does not claim an Android manual test.
+
+
+## Release follow-up — v1.8.2 visual reference dialogs
+
+- Technical diagrams, curated equipment photographs, source-reference cards and the five educational cutaway models now have dedicated full-view actions.
+- Full-view records reuse the shared responsive modal, preserve bilingual descriptions, and retain traceable source/licence links for photographs and references.
+- Bumped the Service Worker cache to instr-pro-v3.10.0; added automated source-level checks for visual and cutaway modal actions.
+- Diagrams remain educational illustrations, not manufacturer CAD or field wiring instructions. External images and source pages still require internet access.
