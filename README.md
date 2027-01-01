@@ -181,3 +181,13 @@ These are general educational playbooks, not model-specific work instructions. N
 - Every catalogue record now includes Arabic operating principle, principal components, inspection points, common fault patterns and safety boundaries, while preserving the English technical fields and identifiers.
 - Automated tests assert all 127 records and all 635 Arabic technical fields. Service Worker cache key updated to instr-pro-v3.14.0.
 - This completes the baseline bilingual explanation layer, not every manufacturer-specific detail. Exact model photographs, exploded views, terminal schedules, ratings, order codes, calibration procedures and project/site-approved methods still require exact source documentation.
+
+
+## Field Engineering Workpack — local project dossier
+
+- A dedicated bilingual work area now records instrument/asset index entries, loop-check observations, five-point calibration verification and punch/defect items.
+- Project metadata and records stay in this browser/device under localStorage key `ip_field_workpack_v1`; nothing is uploaded or synchronized.
+- Export a JSON backup, export consolidated CSV (UTF-8 with BOM), or print the dossier for review and handover preparation.
+- Five-point expected readings are calculated from entered LRV/URV at 0/25/50/75/100%. The tolerance must be entered from the correct model/project document in the same engineering unit; the app does not guess acceptance limits.
+- This is a local record and training aid, not an approved calibration certificate, client acceptance record, permit or operating authorization. Follow current site permits, isolation/LOTO, manufacturer documents and qualified supervision.
+- The feature contains no live process, PLC/DCS, HART write, SIS/ESD or remote-control functionality.
