@@ -24,6 +24,19 @@ test("float, capacitance and thermal-flow dossiers include bilingual field guida
   assert.match(api.searchText("flow-ft-thermal"),/sensor/i);
 });
 
+test("new family fault cases use the unified symptom-cause-check-action-safety schema",()=>{
+  for(const id of ["pressure-ps","level-ls-vib","flow-ft-vortex","flow-ft-ult","level-ls-float","level-ls-cap","flow-ft-thermal"]){
+    const cases=api.getDiagnostics(id);assert.ok(cases.length>0,id+" structured diagnostic cases missing");
+    for(const item of cases){
+      for(const field of ["symptom","causes","verification","correctiveAction","safety","evidenceScope"]){
+        assert.ok(item[field]?.ar&&item[field]?.en,id+" missing bilingual "+field);
+      }
+    }
+  }
+  assert.match(api.render({id:"flow-ft-vortex"},"en"),/Diagnostic cases/);
+  assert.match(api.render({id:"flow-ft-vortex"},"en"),/No actual flow/);
+});
+
 test("specialist view distinguishes family explanation from exact-model instruction",()=>{const html=api.render({id:"pressure-pt"},"ar");assert.match(html,/مرسل الضغط/);assert.match(html,/عائلة المنتج/);assert.match(html,/لكل موديل/);assert.match(html,/(رمز|رقم) الطلب/);assert.match(html,/LOTO/);});
 test("all records receive a model and safety verification fallback",()=>{const html=api.render({id:"not-listed"},"en");assert.match(html,/General verification dossier/);assert.match(html,/Complete model, order code and serial number/);assert.match(html,/approved procedure/);});
 test("coverage counts recorded content without claiming readiness",()=>{const html=api.renderCoverage({id:"pressure-pt",detailedParts:[{en:"Sensor",ar:"حساس",functionEn:"Measures",functionAr:"يقيس"}],photos:[{}],references:[{}],manufacturerPages:[[]]},"ar");assert.match(html,/تغطية المعلومات المسجلة/);assert.match(html,/أجزاء مسماة/);assert.match(html,/لا يمثل درجة دقة/);});
