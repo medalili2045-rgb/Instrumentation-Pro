@@ -1,0 +1,520 @@
+"use strict";
+(() => {
+  const records = window.InstrumentationProfessionalCatalogue || [];
+  const byId = new Map(records.map(r => [r.id, r]));
+  const T = (en, ar, fnEn, fnAr) => ({en,ar,functionEn:fnEn,functionAr:fnAr});
+  const detailed = {
+    "pressure-pt":[
+      T("Transmitter head / housing","رأس المرسل / الهيكل","Contains electronics, display and terminals.","يحتوي على الإلكترونيات والشاشة وأطراف التوصيل."),
+      T("LCD / local display","شاشة العرض المحلية","Shows PV, units, status and diagnostics.","تعرض القيمة والوحدة والحالة والتشخيص."),
+      T("Terminal compartment","حجرة أطراف التوصيل","Houses loop power and signal terminals; exact terminals vary by model.","تضم أطراف التغذية والإشارة؛ تختلف حسب الموديل."),
+      T("Sensor module / diaphragm","وحدة القياس / غشاء الاستشعار","Responds to process pressure and converts it to an electrical measurement.","تستجيب لضغط العملية وتحوله إلى قياس كهربائي."),
+      T("Process connection / flange","وصلة العملية / الفلنجة","Connects the pressure boundary to the process tapping.","تربط حدود الضغط بنقطة أخذ الضغط."),
+      T("Nameplate","لوحة البيانات","Identifies model, serial, range, approvals and electrical limits.","توضح الموديل والرقم التسلسلي والمدى والاعتمادات والحدود الكهربائية.")
+    ],
+    "pressure-pdt":[
+      T("High-pressure port (HP)","منفذ الضغط العالي HP","Receives high-side pressure; confirm port marking and installation.","يستقبل ضغط الجهة العالية؛ تحقّق من علامة المنفذ والتركيب."),
+      T("Low-pressure port (LP)","منفذ الضغط المنخفض LP","Receives low-side pressure; orientation is model-specific.","يستقبل ضغط الجهة المنخفضة؛ اتجاهه خاص بالموديل."),
+      T("Differential sensor diaphragm","غشاء حساس فرق الضغط","Responds to the difference between HP and LP.","يستجيب لفرق الضغط بين HP وLP."),
+      T("Manifold block","كتلة المانيفولد","Provides isolation/equalization/test paths; never infer a valve sequence from a generic drawing.","توفر مسارات العزل والموازنة والاختبار؛ لا تستنتج تسلسل الصمامات من رسم عام."),
+      T("Impulse lines","خطوط نقل الضغط","Transmit process pressure from tapping points to the transmitter.","تنقل ضغط العملية من نقاط السحب إلى المرسل.")
+    ],
+    "pressure-pg":[
+      T("Dial and scale","القرص والتدريج","Shows the calibrated range and engineering unit.","يعرض مدى القياس ووحدة الهندسة."),
+      T("Pointer","المؤشر","Moves across the scale to indicate pressure.","يتحرك على التدريج لبيان الضغط."),
+      T("Bourdon tube","أنبوب بوردون","Changes shape under pressure and drives the movement.","يتغير شكله مع الضغط ويحرك آلية المؤشر."),
+      T("Movement / gear train","آلية الحركة والتروس","Transfers sensing-element movement to the pointer.","تنقل حركة عنصر الاستشعار إلى المؤشر."),
+      T("Socket / process connection","قاعدة / وصلة العملية","Connects the gauge to the pressure point.","تربط المقياس بنقطة الضغط.")
+    ],
+    "temperature-te-rtd":[
+      T("Platinum sensing element","عنصر الاستشعار البلاتيني","Its resistance changes with temperature, e.g. Pt100 or Pt1000.","تتغير مقاومته مع الحرارة مثل Pt100 أو Pt1000."),
+      T("Lead wires","أسلاك القياس","2-, 3- or 4-wire arrangements affect lead-resistance compensation.","تؤثر توصيلات السلكين أو الثلاثة أو الأربعة في تعويض مقاومة الأسلاك."),
+      T("Mineral insulation","العزل المعدني","Separates conductors and supports the sensing element in many probes.","يعزل الموصلات ويدعم عنصر القياس في كثير من المجسات."),
+      T("Protective sheath","غلاف الحماية","Provides mechanical and corrosion protection selected for the service.","يوفر حماية ميكانيكية ومقاومة للتآكل حسب الخدمة."),
+      T("Connection head / terminal block","رأس التوصيل / بلوك الأطراف","Provides terminals or a head-mounted transmitter interface.","يوفر أطراف التوصيل أو واجهة مرسل يركب في الرأس.")
+    ],
+    "temperature-te-tc":[
+      T("Thermocouple junction","وصلة المزدوج الحراري","Two dissimilar alloys generate a temperature-related EMF.","تولد سبيكتان مختلفتان جهداً كهربائياً مرتبطاً بالحرارة."),
+      T("Positive / negative thermoelements","ساقا المزدوج الموجبة والسالبة","Must match the designated thermocouple type and polarity.","يجب أن تطابقا نوع المزدوج وقطبيته."),
+      T("Extension / compensating cable","كابل التمديد / التعويض","Must match thermocouple type and terminal conditions.","يجب أن يناسب نوع المزدوج وظروف الأطراف."),
+      T("Sheath / protection tube","غلاف / أنبوب الحماية","Protects the junction from process and mechanical damage.","يحمي الوصلة من الوسط والضرر الميكانيكي.")
+    ],
+    "temperature-tt":[
+      T("Sensor input terminals","أطراف دخل الحساس","Accept configured RTD or thermocouple wiring.","تستقبل توصيلات RTD أو Thermocouple حسب الإعداد."),
+      T("Input conditioning / ADC","تهيئة الدخل / محول ADC","Measures resistance or thermocouple voltage.","يقيس المقاومة أو جهد المزدوج الحراري."),
+      T("Microprocessor","المعالج","Applies linearization, cold-junction compensation and diagnostics as configured.","ينفذ الخطية وتعويض الوصلة الباردة والتشخيص حسب الإعداد."),
+      T("4–20 mA / digital output","خرج 4–20 mA / خرج رقمي","Reports configured process value and status.","يرسل قيمة العملية والحالة حسب التهيئة."),
+      T("Housing / display","الهيكل / الشاشة","Protects electronics and provides local indication where fitted.","يحمي الإلكترونيات ويوفر قراءة محلية عند وجود شاشة.")
+    ],
+    "level-lt-radar":[
+      T("Transmitter electronics","إلكترونيات المرسل","Generate, receive and evaluate the radar signal.","تولد إشارة الرادار وتستقبلها وتعالجها."),
+      T("Antenna / lens","الهوائي / العدسة","Radiates the microwave pulse toward the product surface.","توجه نبضة الميكروويف نحو سطح المنتج."),
+      T("Process connection / nozzle","وصلة العملية / الفوهة","Defines the mounting reference; check nozzle effects.","تحدد مرجع التركيب؛ تحقق من تأثير الفوهة."),
+      T("Product surface","سطح المنتج","Reflects part of the transmitted energy.","يعكس جزءاً من الطاقة المرسلة."),
+      T("Reference distance","المسافة المرجعية","Used by the configured level calculation; confirm the exact reference point.","تستخدم في حساب المستوى؛ تحقق من نقطة المرجع الفعلية.")
+    ],
+    "level-lt-gwr":[
+      T("Probe / waveguide","المسبار / موجّه الموجة","Guides the electromagnetic pulse along a rod, cable or coaxial probe.","يوجه النبضة الكهرومغناطيسية على قضيب أو كابل أو مسبار محوري."),
+      T("Process seal","مانع تسرب العملية","Separates process conditions from the housing.","يعزل ظروف العملية عن الهيكل."),
+      T("Electronics housing","هيكل الإلكترونيات","Processes reflected echoes and calculates level/interface.","يعالج الصدى المنعكس ويحسب المستوى أو الحد الفاصل."),
+      T("Counterweight / anchor (cable type)","الثقل / مرساة المسبار (نوع الكابل)","Maintains probe position where the design requires it.","يثبت موضع المسبار عندما يتطلب التصميم ذلك.")
+    ],
+    "level-lt-ult":[
+      T("Ultrasonic transducer","محول الموجات فوق الصوتية","Transmits an acoustic pulse and receives its echo.","يرسل نبضة صوتية ويستقبل صداها."),
+      T("Transducer face","وجه المحول","Must remain clear within the specified mounting conditions.","يجب أن يبقى واضحاً ضمن شروط التركيب المحددة."),
+      T("Dead zone / blocking distance","منطقة الحجب / المسافة العمياء","Minimum near-sensor distance where reliable measurement is unavailable.","أدنى مسافة قرب الحساس لا تتوفر فيها قراءة موثوقة."),
+      T("Echo path / air gap","مسار الصدى / الفجوة الهوائية","Distance to the reflecting product surface.","المسافة إلى سطح المنتج العاكس.")
+    ],
+    "level-lt-dp":[
+      T("HP connection","وصلة HP","Often connected to the lower tapping in a liquid-filled vessel arrangement; check the approved drawing.","تتصل غالباً بنقطة الضغط السفلية في ترتيب وعاء سائل؛ راجع الرسم المعتمد."),
+      T("LP connection / reference leg","وصلة LP / الرجل المرجعية","Connected to the low side or reference leg as designed.","تتصل بالجهة المنخفضة أو الرجل المرجعية حسب التصميم."),
+      T("DP cell","خلية فرق الضغط","Measures the net differential pressure after head effects.","تقيس فرق الضغط الصافي بعد تأثيرات ارتفاع السائل."),
+      T("Manifold / impulse lines","المانيفولد / خطوط الضغط","Provide installation-specific pressure paths and isolation.","توفر مسارات الضغط والعزل الخاصة بالتركيب.")
+    ],
+    "flow-ft-mag":[
+      T("Meter tube / liner","أنبوب القياس / البطانة","Provides the flow passage and electrical isolation from the pipe.","يوفر ممر الجريان والعزل الكهربائي عن الأنبوب."),
+      T("Excitation coils","ملفات الإثارة","Create the magnetic field across the measuring tube.","تولد المجال المغناطيسي عبر أنبوب القياس."),
+      T("Measuring electrodes","أقطاب القياس","Pick up voltage induced in the conductive fluid.","تلتقط الجهد المستحث في السائل الموصل."),
+      T("Transmitter","المرسل","Converts electrode signal into flow and diagnostic outputs.","يحول إشارة الأقطاب إلى تدفق ومخرجات تشخيصية."),
+      T("Grounding rings / electrodes","حلقات / أقطاب التأريض","Provide the required reference/grounding arrangement.","توفر مرجع التأريض المطلوب.")
+    ],
+    "flow-ft-coriolis":[
+      T("Measuring tube(s)","أنبوب أو أنابيب القياس","Vibrate at a controlled frequency while fluid passes through.","تهتز بتردد مضبوط أثناء مرور المائع."),
+      T("Drive coil","ملف القيادة","Excites the measuring-tube vibration.","يحفز اهتزاز أنبوب القياس."),
+      T("Pickoff sensors","حساسات الالتقاط","Measure the phase/time response used for mass-flow calculation.","تقيس استجابة الطور/الزمن المستخدمة في حساب التدفق الكتلي."),
+      T("Temperature sensor","حساس الحرارة","Provides temperature compensation where supported.","يوفر تعويض الحرارة عند دعم ذلك."),
+      T("Transmitter electronics","إلكترونيات المرسل","Calculate mass flow, density and diagnostics according to model.","تحسب التدفق الكتلي والكثافة والتشخيص حسب الموديل.")
+    ],
+    "flow-ft-dp":[
+      T("Primary element / orifice plate","العنصر الأولي / صفيحة الأوريفيس","Creates differential pressure related to flow under the applicable calculation standard.","تولد فرق ضغط مرتبطاً بالتدفق وفق معيار الحساب المعتمد."),
+      T("High / low pressure taps","نقاط ضغط عالٍ ومنخفض","Transmit the pressure difference to the DP transmitter.","تنقل فرق الضغط إلى مرسل DP."),
+      T("Impulse lines / manifold","خطوط الضغط / المانيفولد","Carry and isolate pressure signals; arrangement is project-specific.","تنقل وتعزل إشارات الضغط؛ ترتيبها خاص بالمشروع."),
+      T("Square-root extraction","استخراج الجذر التربيعي","Converts DP to flow only at the configured point in the loop.","يحول فرق الضغط إلى تدفق فقط في نقطة الحساب المضبوطة.")
+    ],
+    "switches-px-ind":[
+      T("Sensing face","وجه الاستشعار","Emits the electromagnetic field and defines the sensing zone.","يولد المجال الكهرومغناطيسي ويحدد منطقة الاستشعار."),
+      T("Oscillator / coil","المذبذب / الملف","Creates an alternating electromagnetic field.","ينشئ مجالاً كهرومغناطيسياً متناوباً."),
+      T("Trigger / evaluation circuit","دائرة الكشف والمعالجة","Detects target-induced field change and switches the output.","تكشف تغير المجال الناتج عن الهدف وتبدل الخرج."),
+      T("Output stage (PNP/NPN)","مرحلة الخرج PNP/NPN","Provides the specified switching output.","توفر خرج التبديل المحدد."),
+      T("LED indicator","مؤشر LED","Shows power or switching state according to sensor design.","يبين التغذية أو حالة التبديل حسب تصميم الحساس.")
+    ],
+    "switches-pickup":[
+      T("Magnetic pole piece","قطب مغناطيسي","Concentrates the magnetic field toward the passing target.","يركز المجال المغناطيسي باتجاه الهدف المار."),
+      T("Permanent magnet","مغناطيس دائم","Provides the static magnetic field.","يوفر المجال المغناطيسي الثابت."),
+      T("Pickup coil","ملف الالتقاط","Generates a voltage pulse as a ferrous tooth changes magnetic flux.","يولد نبضة جهد عند تغير الفيض بسبب مرور سن حديدي."),
+      T("Cable / connector","الكابل / الموصل","Carries the pickup signal; cable and input impedance affect the circuit.","ينقل إشارة الحساس؛ يؤثر الكابل وممانعة الدخل في الدائرة."),
+      T("Target gear / tone wheel","ترس الهدف / عجلة النبضات","Provides repeatable ferrous targets for speed measurement.","توفر أهدافاً حديدية متكررة لقياس السرعة.")
+    ],
+    "valves-fcv":[
+      T("Actuator diaphragm / piston","غشاء / مكبس المشغّل","Converts pneumatic energy into force or movement.","يحول الطاقة الهوائية إلى قوة أو حركة."),
+      T("Spring / spring pack","النابض / مجموعة النوابض","Opposes actuator force; fail action is design-specific.","تعاكس قوة المشغّل؛ وضع الفشل خاص بالتصميم."),
+      T("Stem","ساق الصمام","Transfers actuator travel to the closure element.","تنقل حركة المشغّل إلى عنصر الإغلاق."),
+      T("Bonnet and packing","غطاء الصمام والحشوة","Guide the stem and seal around its moving surface.","يوجهان الساق ويمنعان التسرب حولها."),
+      T("Plug / cage / seat","السدادة / القفص / المقعد","Control flow capacity and shutoff characteristics.","تتحكم في سعة التدفق وخصائص الإغلاق."),
+      T("Body and process flanges","جسم الصمام وفلنجات العملية","Contain pressure and connect the valve to the line.","تحتوي الضغط وتربط الصمام بخط العملية.")
+    ],
+    "valves-pos":[
+      T("Positioner electronics","إلكترونيات المموضع","Compare commanded position with measured travel.","تقارن أمر الموضع بحركة الصمام الفعلية."),
+      T("Travel feedback sensor","حساس رجوع الحركة","Measures stem travel or rotary angle.","يقيس مشوار الساق أو زاوية الدوران."),
+      T("I/P transducer","محول تيار إلى ضغط","Converts input current to pneumatic control pressure in electro-pneumatic designs.","يحول تيار الدخل إلى ضغط تحكم هوائي في التصميم الكهروهوائي."),
+      T("Pneumatic relay","مرحل هوائي","Supplies or exhausts actuator air to correct valve travel.","يزود أو يفرغ هواء المشغّل لتصحيح الحركة."),
+      T("Supply / output pressure ports","منافذ ضغط التغذية والخرج","Connect instrument air and actuator tubing as specified.","تربط هواء الأجهزة وأنابيب المشغّل وفق الدليل."),
+      T("Local display / buttons","الشاشة والأزرار المحلية","Provide local status, setup and diagnostics where fitted.","توفر الحالة والإعداد والتشخيص محلياً عند وجودها.")
+    ],
+    "valves-cv-ball":[
+      T("Body","جسم الصمام","Contains the ball and process pressure boundary.","يحتوي الكرة ويشكل حدود ضغط العملية."),
+      T("Ball / bore","الكرة / المجرى","Rotates to align or block the flow passage.","تدور لمحاذاة مجرى التدفق أو حجبه."),
+      T("Seats","مقاعد الإحكام","Seal against the ball and define shutoff performance.","تحكم الإغلاق على الكرة وتحدد أداء منع التسرب."),
+      T("Stem","الساق","Transfers actuator or handle rotation to the ball.","تنقل دوران المشغّل أو المقبض إلى الكرة."),
+      T("Packing / gland","الحشوة / ضاغط الحشوة","Seals the stem penetration.","يمنع التسرب حول اختراق الساق.")
+    ],
+    "valves-cv-globe":[
+      T("Body","جسم الصمام","Forms pressure boundary and internal flow path.","يشكل حدود الضغط ومسار التدفق الداخلي."),
+      T("Bonnet","غطاء الصمام","Supports the stem and closes the body opening.","يدعم الساق ويغلق فتحة الجسم."),
+      T("Stem and plug","الساق والسدادة","Move the plug relative to the seat to throttle flow.","تحرك السدادة بالنسبة للمقعد للتحكم في التدفق."),
+      T("Seat ring","حلقة المقعد","Provides the throttling and shutoff surface.","توفر سطح الخنق والإغلاق."),
+      T("Packing","الحشوة","Seals around the moving stem.","تحكم الإحكام حول الساق المتحركة.")
+    ],
+    "valves-cv-psv":[
+      T("Inlet nozzle","فوهة الدخول","Connects protected equipment to the valve inlet.","تربط المعدة المحمية بمدخل الصمام."),
+      T("Disc","القرص","Lifts from the seat when the set-pressure condition is reached.","يرتفع عن المقعد عند تحقق شرط ضغط الضبط."),
+      T("Spring","النابض","Provides closing force in spring-loaded designs.","يوفر قوة الإغلاق في التصاميم النابضية."),
+      T("Bonnet / adjustment screw","الغطاء / مسمار الضبط","Encloses the spring and adjustment arrangement where fitted.","يحتوي النابض وآلية الضبط عند وجودها."),
+      T("Outlet","المخرج","Discharges relieved fluid to the specified safe system.","يوجه المائع المصروف إلى نظام آمن محدد.")
+    ],
+    "piping-flange-joint":[
+      T("Flange face","وجه الفلنجة","Provides gasket contact surface and facing geometry.","يوفر سطح تماس الحشية وشكل الإحكام."),
+      T("Gasket","الحشية / الجوان","Seals between the mating flange faces.","تحكم الإغلاق بين وجهي الفلنجتين."),
+      T("Stud bolts","مسامير الربط","Generate clamping load under the approved procedure.","تولد حمل الربط وفق الإجراء المعتمد."),
+      T("Nuts","الصواميل","Engage stud threads and retain joint preload.","تتعشق مع قلاوظ المسمار وتحافظ على حمل الربط."),
+      T("Washers (if specified)","الوردات (عند تحديدها)","Distribute bearing load when required by the joint design.","توزع حمل الارتكاز عند طلب تصميم الوصلة.")
+    ],
+    "bolting-stud-b7":[
+      T("Stud body","جسم المسمار الملولب","Carries tensile load across the bolted joint.","يحمل قوة الشد عبر الوصلة المربوطة."),
+      T("Threads","القلاوظ","Engage the specified nut and determine thread fit.","يتعشق مع الصامولة ويحدد ملاءمة القلاوظ."),
+      T("Grade / heat identification","علامة الدرجة / رقم الصهرة","Must be traceable to the material certificate and applicable standard.","يجب ربطها بشهادة المادة والمعيار المطبق."),
+      T("Matched nut","الصامولة المطابقة","Must match approved material and bolting specification.","يجب أن تطابق مواصفة المواد والربط المعتمدة.")
+    ],
+    "bolting-stud-b7m":[
+      T("Stud body","جسم مسمار B7M","Carries tensile load; B7M has distinct material, strength and hardness requirements.","يحمل الشد؛ لـB7M متطلبات مادة ومقاومة وصلادة مميزة."),
+      T("Threads","القلاوظ","Must match the mating nut and specified thread form.","يجب أن يطابق الصامولة وشكل القلاوظ المحدد."),
+      T("Grade / heat mark","علامة الدرجة / الصهرة","Verify traceability and material certification; do not identify by appearance alone.","تحقق من التتبع وشهادة المادة؛ لا تعتمد على الشكل وحده."),
+      T("Nut pairing","مطابقة الصامولة","Use the nut grade required by the approved piping/material specification.","استخدم درجة الصامولة التي تحددها مواصفة الأنابيب والمواد.")
+    ],
+    "bolting-nut-2h":[
+      T("Heavy hex body","جسم سداسي ثقيل","Provides specified bearing area and wrenching faces.","يوفر مساحة ارتكاز وأسطحاً مناسبة للمفتاح."),
+      T("Internal threads","القلاوظ الداخلي","Engage the compatible stud thread.","يتعشق مع قلاوظ المسمار المتوافق."),
+      T("Grade / manufacturer mark","علامة الدرجة / الشركة","Must be traceable to batch and certificate where required.","يجب تتبعها إلى الدفعة والشهادة عند الاشتراط.")
+    ],
+    "automation-ai":[
+      T("Field terminals","أطراف التوصيل الميدانية","Accept channel wiring from transmitters and field devices.","تستقبل توصيلات القناة من المرسلات وأجهزة الحقل."),
+      T("Input protection","حماية الدخل","Protects the module within specified electrical limits.","تحمي الوحدة ضمن حدودها الكهربائية."),
+      T("Signal conditioning / ADC","تهيئة الإشارة / ADC","Filters and digitizes the analogue signal.","ترشح الإشارة التماثلية وتحولها إلى قيمة رقمية."),
+      T("Channel configuration","تهيئة القناة","Defines supported current/voltage range, mode and diagnostics.","تحدد مدى التيار أو الجهد ونمط القناة والتشخيص."),
+      T("Backplane interface","واجهة اللوحة الخلفية","Transfers data and power between module and controller.","تنقل البيانات والطاقة بين الوحدة والمتحكم.")
+    ],
+    "automation-plc":[
+      T("Power supply","مزود الطاقة","Supplies PLC and module electronics at specified voltage.","يغذي المتحكم ووحداته بالجهد المحدد."),
+      T("CPU","وحدة المعالجة المركزية CPU","Executes program, logic and communications.","تنفذ البرنامج والمنطق والاتصالات."),
+      T("Digital input module","وحدة الإدخال الرقمي DI","Reads discrete field states such as contacts and switches.","تقرأ الحالات الرقمية مثل نقاط التلامس والمفاتيح."),
+      T("Digital output module","وحدة الإخراج الرقمي DO","Drives discrete loads through the specified interface.","تقود الأحمال الرقمية عبر الواجهة المحددة."),
+      T("Analog I/O module","وحدة الإدخال / الإخراج التماثلي","Interfaces with process signals such as 4–20 mA or 0–10 V.","تتعامل مع إشارات العملية مثل 4–20 mA أو 0–10 V."),
+      T("Communication port","منفذ الاتصال","Connects to engineering stations, networks or remote I/O.","يربط بمحطات الهندسة أو الشبكات أو وحدات الإدخال البعيدة.")
+    ]
+  };
+
+  const partNames = {
+    "sensing diaphragm or cell":["غشاء أو خلية الاستشعار","Senses applied pressure and transfers it to the measurement cell."],
+    "isolating diaphragms":["أغشية العزل","Separate process fluid from the sensor fill system."],
+    "fill fluid where applicable":["سائل التعبئة (إن وجد)","Transfers pressure from isolating diaphragm to the sensor."],
+    "electronics":["الإلكترونيات","Processes the sensor signal and manages configuration/diagnostics."],
+    "terminal compartment":["حجرة أطراف التوصيل","Contains electrical terminals and wiring connections."],
+    "display":["الشاشة","Displays measured variable, units and status."],
+    "process connection":["وصلة العملية","Mechanical interface to process tapping or flange."],
+    "dual pressure ports":["منفذا الضغط العالي والمنخفض HP/LP","Apply high- and low-side pressure to the differential sensor."],
+    "sensor diaphragm":["غشاء الحساس","Deflects in response to differential pressure."],
+    "manifold":["المانيفولد / مجموعة صمامات العزل","Provides model-specific isolation, equalization and test connections."],
+    "impulse tubing":["أنابيب نقل الضغط","Carry process pressure from tapping points."],
+    "dial":["قرص التدريج","Carries the scale and engineering units."],
+    "pointer":["المؤشر","Indicates measured pressure on the dial."],
+    "movement":["آلية الحركة","Transfers sensing-element movement to the pointer."],
+    "bourdon tube or diaphragm":["أنبوب بوردون أو غشاء","Converts pressure into mechanical displacement."],
+    "socket":["قاعدة / وصلة الضغط","Connects the gauge to the process."],
+    "window":["نافذة القراءة","Protects the dial while allowing visual reading."],
+    "pressure element":["عنصر استشعار الضغط","Responds mechanically to applied pressure."],
+    "spring":["النابض","Provides force opposing the measured pressure."],
+    "setpoint adjustment":["آلية ضبط نقطة الفصل","Sets pressure threshold, subject to exact device design."],
+    "microswitch":["المفتاح الدقيق","Changes contact state at the trip point."],
+    "contacts":["نقاط التلامس الكهربائية","Provide NO/NC switching output."],
+    "platinum element":["عنصر البلاتين","Changes resistance with temperature."],
+    "lead wires":["أسلاك التوصيل","Carry RTD resistance signal to transmitter or input card."],
+    "sheath":["غلاف الحماية","Provides mechanical and corrosion protection."],
+    "connection head":["رأس التوصيل","Houses terminal block or head-mounted transmitter."],
+    "thermoelement":["العنصر الحراري","Dissimilar conductors generate temperature-dependent EMF."],
+    "extension/compensating cable":["كابل التمديد / التعويض","Carries thermocouple signal using compatible alloy."],
+    "antenna/lens":["الهوائي / العدسة","Radiates microwave pulse toward product surface."],
+    "probe/waveguide":["المسبار / موجّه الموجة","Guides radar pulse along probe."],
+    "electrodes":["الأقطاب الكهربائية","Sense induced voltage in conductive liquid."],
+    "liner":["البطانة الداخلية","Electrically isolates and protects the meter tube."],
+    "excitation coils":["ملفات الإثارة","Generate magnetic field in electromagnetic flowmeter."],
+    "one or more vibrating tubes":["أنبوب أو أنابيب اهتزازية","Vibrate; mass flow changes the phase response."],
+    "pickup coil":["ملف الالتقاط","Detects changing magnetic field from passing target."],
+    "oscillator coil":["ملف المذبذب","Creates the field used to detect a metallic target."],
+    "actuator":["المشغّل","Converts pneumatic/electrical energy into movement."],
+    "stem":["ساق الصمام","Transfers actuator movement to closure element."],
+    "bonnet":["غطاء الصمام / Bonnet","Supports stem and closes body opening."],
+    "valve body":["جسم الصمام","Contains pressure boundary and flow path."],
+    "plug":["السدادة / Plug","Moves relative to seat to throttle or shut off flow."],
+    "seat":["المقعد","Provides sealing or throttling surface."],
+    "positioner":["مموضع الصمام","Compares command with travel and adjusts actuator pressure."],
+    "flange ring":["حلقة الفلنجة","Provides bolted connection to mating flange."],
+    "gasket":["الحشية / الجوان","Seals between mating flange faces."],
+    "stud bolt":["مسمار ربط كامل القلاوظ","Clamps the flange joint with specified nut/procedure."],
+    "heavy hex nut":["صامولة سداسية ثقيلة","Provides specified engagement and bearing area."],
+    "hardened washer":["وردة مقساة","Distributes load where specified."],
+    "motor":["المحرك الكهربائي","Supplies rotational power."],
+    "coupling":["القارنة / الكوبلن","Transfers torque between shafts."],
+    "bearings":["المحامل / الرولمان بلي","Support rotating shafts."],
+    "impeller":["الدافع / المروحة الداخلية","Transfers energy to fluid in centrifugal pump."],
+    "casing":["جسم المضخة / الغلاف","Contains fluid and converts velocity to pressure."],
+    "cpu":["وحدة المعالجة المركزية CPU","Executes control program and communication tasks."],
+    "input channel":["قناة الإدخال","Receives and conditions field input."],
+    "output channel":["قناة الإخراج","Drives configured field output."],
+    "power supply":["مزود الطاقة","Supplies DC power to control system."],
+    "sample probe":["مسبار أخذ العينة","Extracts representative process sample."],
+    "sample conditioning":["منظومة تهيئة العينة","Conditions sample before analysis."],
+    "analyzer cell":["خلية التحليل","Measures required chemical/physical property."]
+  };
+
+  const similar = {
+    "pressure-pt":["pressure-pdt","pressure-pg","pressure-ps","pressure-dpg"],
+    "pressure-pdt":["pressure-pt","pressure-dpg","level-lt-dp","flow-ft-dp"],
+    "pressure-pg":["pressure-dpg","pressure-pt","pressure-ps"],
+    "pressure-ps":["pressure-psh-psl","temperature-ts","switches-dpsw"],
+    "temperature-te-rtd":["temperature-te-tc","temperature-tt","temperature-ti","temperature-ir"],
+    "temperature-te-tc":["temperature-te-rtd","temperature-tt","temperature-ir"],
+    "temperature-tt":["temperature-te-rtd","temperature-te-tc","temperature-ti"],
+    "level-lt-radar":["level-lt-gwr","level-lt-ult","level-lt-dp","level-lg"],
+    "level-lt-gwr":["level-lt-radar","level-lt-ult","level-lt-mag"],
+    "level-lt-ult":["level-lt-radar","level-lt-gwr","level-ls-vib","level-lg"],
+    "level-lt-dp":["pressure-pdt","level-lt-radar","level-lt-gwr"],
+    "level-ls-float":["level-ls-vib","level-ls-cap","level-ls-con"],
+    "flow-ft-mag":["flow-ft-coriolis","flow-ft-vortex","flow-ft-ult","flow-ft-dp"],
+    "flow-ft-coriolis":["flow-ft-mag","flow-ft-vortex","flow-ft-turb","flow-ft-thermal"],
+    "flow-ft-vortex":["flow-ft-coriolis","flow-ft-mag","flow-ft-dp"],
+    "flow-ft-dp":["pressure-pdt","flow-fe-orifice","flow-fe-venturi","flow-fe-pitot"],
+    "flow-fe-orifice":["flow-fe-venturi","flow-fe-pitot","flow-ft-dp"],
+    "switches-px-ind":["switches-px-cap","switches-px-photo","switches-ls-limit","switches-pickup"],
+    "switches-px-cap":["switches-px-ind","switches-px-photo","level-ls-cap"],
+    "switches-pickup":["switches-px-ind","switches-vib"],
+    "valves-fcv":["valves-cv-globe","valves-cv-ball","valves-cv-bfly","valves-pos","valves-aov"],
+    "valves-cv-ball":["valves-cv-globe","valves-cv-bfly","valves-cv-gate"],
+    "valves-cv-globe":["valves-fcv","valves-cv-ball","valves-cv-gate"],
+    "valves-pos":["valves-fcv","valves-aov","valves-ip","valves-afr","valves-vb"],
+    "valves-aov":["valves-mov","valves-pos","valves-ip"],
+    "piping-flg-wn":["piping-flg-so","piping-flg-bl","piping-flg-lj","piping-flange-joint"],
+    "piping-flg-so":["piping-flg-wn","piping-flg-sw","piping-flg-thd"],
+    "piping-gsk-sw":["piping-gsk-rtj","piping-flange-joint"],
+    "piping-gsk-rtj":["piping-gsk-sw","piping-flange-joint"],
+    "piping-flange-joint":["piping-flg-wn","piping-gsk-sw","bolting-stud-b7","bolting-nut-2h"],
+    "bolting-stud-b7":["bolting-stud-b7m","bolting-stud-l7","bolting-stud-b16","bolting-nut-2h","bolting-washer-f436"],
+    "bolting-stud-b7m":["bolting-stud-b7","bolting-stud-l7","bolting-nut-2h"],
+    "bolting-nut-2h":["bolting-stud-b7","bolting-stud-b7m","bolting-nut-4","bolting-washer-f436"],
+    "mechanical-pump-cent":["mechanical-pump-pd","mechanical-motor","mechanical-gearbox"],
+    "automation-ai":["automation-ao","automation-di-do","automation-barrier","automation-isolator"],
+    "automation-ao":["automation-ai","automation-di-do","automation-barrier"]
+  };
+
+  const comparisons = {
+    "pressure-pt":{
+      ar:"PT يقيس ضغطاً بالنسبة إلى مرجع محدد (Gauge/Absolute حسب الخلية). PDT يقيس فرق ضغط بين منفذي HP وLP. PG يعطي قراءة ميكانيكية محلية، أما PS فيبدل نقاط تلامس عند حد ضبط.",
+      en:"PT measures pressure against a defined reference. PDT measures the difference between HP and LP. PG is local mechanical indication; PS changes contacts at a setpoint."
+    },
+    "pressure-pdt":{
+      ar:"لا تخلط بين مرسل DP ومرسل ضغط عادي: له منفذا HP/LP، وتتأثر قراءته بترتيب الأنابيب والارتفاع والسائل المحبوس والموازنة. استخدامه للتدفق أو المستوى يتطلب حساباً وتهيئة مناسبة.",
+      en:"A DP transmitter has HP/LP ports. Impulse routing, elevation, trapped fluid and equalization matter. DP flow or level use needs the correct calculation and configuration."
+    },
+    "temperature-te-rtd":{
+      ar:"RTD يقيس تغير المقاومة (مثل Pt100)، أما Thermocouple فيولد جهداً صغيراً من معدنين مختلفين. طريقة التوصيل وتعويض الأسلاك والقطبية تختلف.",
+      en:"An RTD measures resistance change (e.g. Pt100); a thermocouple generates a small voltage from dissimilar metals. Wiring, lead compensation and polarity differ."
+    },
+    "level-lt-radar":{
+      ar:"الرادار غير التلامسي يقيس زمن رجوع النبضة من سطح المنتج. GWR يوجه النبضة على مسبار داخل الوعاء. Ultrasonic يستخدم موجة صوتية ويتأثر بظروف الغاز والحرارة والرغوة.",
+      en:"Non-contact radar measures return time from the product surface. GWR guides the pulse along a probe. Ultrasonic uses sound and is affected by gas-space conditions, temperature and foam."
+    },
+    "flow-ft-mag":{
+      ar:"المغناطيسي يحتاج سائلاً موصلاً كهربائياً وامتلاءً مناسباً للأنبوب. Coriolis يقيس الكتلة من استجابة الأنابيب المهتزة. Vortex يعتمد على تردد الدوامات خلف جسم معيق.",
+      en:"Magnetic meters need conductive liquid and suitable full-pipe conditions. Coriolis uses vibrating-tube response for mass flow. Vortex uses shedding frequency behind a bluff body."
+    },
+    "switches-px-ind":{
+      ar:"الحثي يكشف المعادن عادةً دون تلامس؛ السعوي قد يكشف مواد غير معدنية حسب الضبط؛ الضوئي يعتمد على شعاع ضوء وعاكس أو مستقبل. لا تختبرها ببطارية أو جهد عشوائي؛ راجع التغذية ونوع الخرج.",
+      en:"Inductive sensors normally detect metal; capacitive sensors can detect non-metallic materials depending on setup; photoelectric sensors use a light beam. Check supply and output type; never use a random battery."
+    },
+    "switches-pickup":{
+      ar:"Magnetic speed pickup يولد إشارة AC عند مرور أسنان ترس حديدي؛ حساس القرب الحثي غالباً يعطي خرج تبديل إلكترونياً ويحتاج تغذية. لا تفترض أن اختبارهما الكهربائي واحد.",
+      en:"A magnetic speed pickup generates AC as ferrous gear teeth pass. An inductive proximity sensor normally provides an electronic switching output and requires supply. Their electrical tests are not interchangeable."
+    },
+    "valves-fcv":{
+      ar:"صمام التحكم يغيّر التدفق تدريجياً حسب أمر المتحكم. صمام الكرة أو البوابة اليدوي غالباً للعزل. Positioner ملحق يضبط موضع المشغّل ولا يحل محل جسم الصمام.",
+      en:"A control valve modulates flow from controller demand. Manual ball or gate valves are commonly used for isolation. A positioner controls actuator travel; it is not the valve body."
+    },
+    "valves-pos":{
+      ar:"Positioner يقارن Setpoint مع Actual Travel ويعدل ضغط المشغّل. I/P يحول 4–20 mA إلى ضغط هوائي فقط، أما Volume Booster فيرفع معدل تدفق الهواء.",
+      en:"A positioner compares setpoint with actual travel and adjusts actuator pressure. An I/P converts 4–20 mA to pneumatic pressure; a volume booster increases air-flow capacity."
+    },
+    "bolting-stud-b7":{
+      ar:"B7 وB7M ليسا بديلين تلقائياً. يجب مطابقة درجة المسمار والصامولة والمادة ودرجة الحرارة ومتطلبات مقاومة التشقق مع مواصفة المشروع وشهادات المادة؛ لا تختَر من اللون أو الشكل.",
+      en:"B7 and B7M are not automatic substitutes. Match stud, nut, material, temperature and cracking-resistance requirements to the project specification and material certificates; never select by colour."
+    },
+    "piping-flange-joint":{
+      ar:"سلامة الوصلة تعتمد على توافق الفلنجتين والحشية والبراغي وموادها وتشطيب سطح الإحكام ونمط الشد وتسلسله. لا يوجد عزم شد عام يصلح لكل وصلة.",
+      en:"Joint integrity depends on flange compatibility, gasket, bolting, materials, facing finish and approved tightening pattern. There is no universal torque for every joint."
+    }
+  };
+
+  const photos = {
+    "pressure-pt":[
+      {url:"https://commons.wikimedia.org/wiki/Special:FilePath/Vessel_pressure_instrumentation.jpg",alt:"Pressure instruments on a process vessel",caption:"Pressure-instrument installation example; not an exact transmitter model.",source:"Alnitak3",sourceUrl:"https://commons.wikimedia.org/wiki/File:Vessel_pressure_instrumentation.jpg",license:"CC BY-SA 4.0",kind:"application"}
+    ],
+    "pressure-pg":[
+      {url:"https://commons.wikimedia.org/wiki/Special:FilePath/Industrial_instruments_pressure_gauge.jpg",alt:"Industrial pressure gauge",caption:"Industrial dial pressure gauge — representative mechanical gauge.",source:"Palagiri",sourceUrl:"https://commons.wikimedia.org/wiki/File:Industrial_instruments_pressure_gauge.jpg",license:"CC BY-SA 3.0",kind:"product-family"}
+    ],
+    "valves-fcv":[
+      {url:"https://commons.wikimedia.org/wiki/Special:FilePath/Control_valves.jpg",alt:"Three Fisher control valves with positioners",caption:"Three control-valve assemblies with positioners; model details vary.",source:"Bitjungle",sourceUrl:"https://commons.wikimedia.org/wiki/File:Control_valves.jpg",license:"CC BY-SA 4.0",kind:"application"}
+    ],
+    "switches-px-ind":[
+      {url:"https://commons.wikimedia.org/wiki/Special:FilePath/Pepperl%2BFuchs_inductive_proximity_switch_3RG4113-3AG33-PF.jpg",alt:"Pepperl+Fuchs M18 inductive proximity switch",caption:"Pepperl+Fuchs 3RG4113 M18 sensor; Commons description states an 8 mm operating distance.",source:"Lucasbosch",sourceUrl:"https://commons.wikimedia.org/wiki/File:Pepperl%2BFuchs_inductive_proximity_switch_3RG4113-3AG33-PF.jpg",license:"CC BY-SA 3.0",kind:"specific-model"}
+    ],
+    "flow-ft-mag":[
+      {url:"https://commons.wikimedia.org/wiki/Special:FilePath/OPTIFLUX_2000.jpg",alt:"KROHNE OPTIFLUX 2000 electromagnetic flowmeter",caption:"KROHNE OPTIFLUX 2000 electromagnetic flowmeter.",source:"KROHNE",sourceUrl:"https://commons.wikimedia.org/wiki/File:OPTIFLUX_2000.jpg",license:"CC BY-SA 4.0",kind:"specific-model"},
+      {url:"https://commons.wikimedia.org/wiki/Special:FilePath/Electromagnetic_Flow_Meter.png",alt:"Electromagnetic flowmeter illustration",caption:"Electromagnetic flowmeter example; verify body, liner and electrode details by model.",source:"Vision World Tech Private Limited",sourceUrl:"https://commons.wikimedia.org/wiki/File:Electromagnetic_Flow_Meter.png",license:"CC0 1.0",kind:"product-family"}
+    ],
+    "piping-flange-joint":[
+      {url:"https://commons.wikimedia.org/wiki/Special:FilePath/Conflat_Flange.jpg",alt:"ConFlat flange, copper gasket and blank flange",caption:"ConFlat vacuum flange with copper gasket and blank flange; not an ASME process-pipe flange.",source:"Kkmurray",sourceUrl:"https://commons.wikimedia.org/wiki/File:Conflat_Flange.jpg",license:"GFDL 1.2 or later",kind:"comparison-only"}
+    ],
+    "mechanical-pump-cent":[
+      {url:"https://commons.wikimedia.org/wiki/Special:FilePath/NWO-Pumpe2.JPG",alt:"Centrifugal pump and electric motor at pipeline station",caption:"Centrifugal pump driven by an electric motor in a pipeline installation.",source:"Wilfra / Nord-West-Oelleitung permission",sourceUrl:"https://commons.wikimedia.org/wiki/File:NWO-Pumpe2.JPG",license:"Public domain worldwide",kind:"application"}
+    ]
+  };
+
+  const manufacturerPages = {
+    "pressure-pt":[["Emerson Rosemount 3051 product family","https://www.emerson.com/en/measurement-instrumentation/products/rosemount-3051-pressure-transmitter-family"],["Siemens SITRANS P320/P420","https://www.siemens.com/en-us/products/sitrans/p320-p420/"]],
+    "valves-pos":[["Siemens SIPART PS2 official page","https://www.siemens.com/en-us/products/sitrans/sipart-ps2/"],["Emerson Fisher DVC6200","https://www.emerson.com/en/final-control/products/fisher-dvc6200"]],
+    "level-lt-ult":[["Endress+Hauser Prosonic FMU90","https://www.us.endress.com/en/field-instruments-overview/level-measurement/Ultrasonic-Prosonic-FMU90"]],
+    "flow-ft-mag":[["KROHNE electromagnetic flowmeter family","https://www.krohne.com/en/products/flow-measurement/electromagnetic-flowmeters"]],
+    "switches-px-ind":[["Pepperl+Fuchs inductive sensors","https://www.pepperl-fuchs.com/global/en/classid_142.htm"]],
+    "bolting-stud-b7":[["ASTM A193/A193M bolting material","https://store.astm.org/a0193_a0193m-26.html"],["ASTM A194/A194M nuts","https://store.astm.org/a0194_a0194m-26.html"]],
+    "piping-flg-wn":[["ASME B16.5 flange standard","https://www.asme.org/codes-standards/find-codes-standards/b16-5-pipe-flanges-flanged-fittings-nps-1-2-nps-24-metric-inch-standard/2025"]],
+    "valves-cv-globe":[["ASME B16.34 valve standard","https://www.asme.org/codes-standards/find-codes-standards/b16-34-valves-flanged-threaded-welding-end"]]
+  };
+
+  const categoryName = {
+    pressure:["ضغط","Pressure"],temperature:["حرارة","Temperature"],level:["مستوى","Level"],flow:["تدفق","Flow"],analysis:["تحليل","Analysis"],switches:["مفاتيح وحساسات","Switches & sensors"],valves:["صمامات","Valves"],piping:["أنابيب وفلنجات","Piping & flanges"],mechanical:["معدات ميكانيكية","Mechanical equipment"],bolting:["مسامير وربط","Bolting"],automation:["تحكم وكهرباء","Automation & electrical"]
+  };
+
+  const comparisonNotes = {
+    "pressure-pt":{ar:"PT يقيس الضغط بالنسبة إلى مرجع محدد. PDT يقيس الفرق بين HP وLP. PG قراءة ميكانيكية محلية، أما PS فيبدل نقاط تلامس عند حد ضبط.",en:"PT measures pressure against a defined reference. PDT measures HP-to-LP differential. PG is mechanical local indication; PS changes contacts at a setpoint."},
+    "pressure-pdt":{ar:"مرسل DP له منفذا HP/LP؛ تؤثر مسارات الضغط والارتفاع والسائل المحبوس والموازنة في القراءة. تطبيقات التدفق أو المستوى تحتاج حساباً وتهيئة صحيحة.",en:"A DP transmitter has HP/LP ports. Impulse routing, elevation, trapped fluid and equalization affect readings. Flow/level applications need correct calculations and configuration."},
+    "temperature-te-rtd":{ar:"RTD يقيس تغير المقاومة مثل Pt100؛ Thermocouple يولد جهداً صغيراً من معدنين مختلفين. تختلف طريقة التوصيل والتعويض والقطبية.",en:"An RTD measures resistance change, e.g. Pt100; a thermocouple generates a small voltage from dissimilar metals. Wiring, compensation and polarity differ."},
+    "level-lt-radar":{ar:"الرادار غير التلامسي يقيس زمن رجوع النبضة. GWR يوجه النبضة على مسبار. Ultrasonic يستخدم موجة صوتية ويتأثر بظروف الغاز والحرارة والرغوة.",en:"Non-contact radar measures pulse return time. GWR guides a pulse along a probe. Ultrasonic uses sound and is affected by vapour-space conditions, temperature and foam."},
+    "flow-ft-mag":{ar:"المغناطيسي يحتاج سائلاً موصلاً وأنبوباً ممتلئاً حسب التطبيق. Coriolis يقيس التدفق الكتلي من استجابة أنابيب مهتزة. Vortex يعتمد على تردد الدوامات.",en:"Magnetic meters need conductive liquid and suitable full-pipe conditions. Coriolis uses vibrating-tube response for mass flow. Vortex uses vortex-shedding frequency."},
+    "switches-px-ind":{ar:"الحثي يكشف المعادن عادةً؛ السعوي قد يكشف مواد غير معدنية حسب الضبط؛ الضوئي يعتمد على شعاع. تحقق من التغذية ونوع الخرج ولا تختبر بجهد عشوائي.",en:"Inductive sensors normally detect metal; capacitive sensors can detect non-metallic materials; photoelectric sensors use a beam. Check supply/output type; never apply random voltage."},
+    "switches-pickup":{ar:"Magnetic speed pickup يولد إشارة AC عند مرور أسنان ترس حديدي؛ حساس القرب الحثي غالباً خرج تبديل إلكتروني ويحتاج تغذية. لا تخلط اختباراتهما.",en:"A magnetic speed pickup generates AC as ferrous teeth pass; an inductive proximity sensor usually provides an electronic switching output and requires supply. Tests differ."},
+    "valves-fcv":{ar:"صمام التحكم يغير التدفق تدريجياً؛ صمام الكرة أو البوابة اليدوي غالباً للعزل. Positioner ملحق يضبط حركة المشغّل ولا يحل محل جسم الصمام.",en:"A control valve modulates flow; manual ball or gate valves are often for isolation. A positioner controls actuator travel; it is not the valve body."},
+    "valves-pos":{ar:"Positioner يقارن Setpoint مع Actual Travel ويعدل ضغط المشغّل. I/P يحول 4–20 mA إلى ضغط، وVolume Booster يزيد سعة تدفق الهواء.",en:"A positioner compares setpoint with actual travel and adjusts actuator pressure. An I/P converts 4–20 mA to pressure; a volume booster increases air-flow capacity."},
+    "bolting-stud-b7":{ar:"B7 وB7M ليسا بديلين تلقائياً. طابق درجة المسمار والصامولة والمادة والحرارة ومتطلبات مقاومة التشقق مع مواصفة المشروع والشهادات؛ لا تختَر باللون.",en:"B7 and B7M are not automatic substitutes. Match stud, nut, material, temperature and cracking-resistance requirements to project specification and certificates; never select by colour."},
+    "piping-flange-joint":{ar:"سلامة الوصلة تعتمد على توافق الفلنجتين والحشية والبراغي والمواد وتشطيب الوجه وتسلسل الشد. لا يوجد عزم عام يصلح لكل وصلة.",en:"Joint integrity depends on flange, gasket, bolting, materials, facing finish and approved tightening sequence. No universal torque applies to every joint."}
+  };
+
+  const manufacturerPages = {
+    "pressure-pt":[["Emerson Rosemount 3051 product family","https://www.emerson.com/en/measurement-instrumentation/products/rosemount-3051-pressure-transmitter-family"],["Siemens SITRANS P320/P420","https://www.siemens.com/en-us/products/sitrans/p320-p420/"]],
+    "valves-pos":[["Siemens SIPART PS2 official page","https://www.siemens.com/en-us/products/sitrans/sipart-ps2/"],["Emerson Fisher DVC6200","https://www.emerson.com/en/final-control/products/fisher-dvc6200"]],
+    "level-lt-ult":[["Endress+Hauser Prosonic FMU90","https://www.us.endress.com/en/field-instruments-overview/level-measurement/Ultrasonic-Prosonic-FMU90"]],
+    "flow-ft-mag":[["KROHNE electromagnetic flowmeter family","https://www.krohne.com/en/products/flow-measurement/electromagnetic-flowmeters"]],
+    "switches-px-ind":[["Pepperl+Fuchs inductive sensors","https://www.pepperl-fuchs.com/global/en/classid_142.htm"]],
+    "bolting-stud-b7":[["ASTM A193/A193M bolting material","https://store.astm.org/a0193_a0193m-26.html"],["ASTM A194/A194M nuts","https://store.astm.org/a0194_a0194m-26.html"]],
+    "piping-flg-wn":[["ASME B16.5 flange standard","https://www.asme.org/codes-standards/find-codes-standards/b16-5-pipe-flanges-flanged-fittings-nps-1-2-nps-24-metric-inch-standard/2025"]],
+    "valves-cv-globe":[["ASME B16.34 valve standard","https://www.asme.org/codes-standards/find-codes-standards/b16-34-valves-flanged-threaded-welding-end"]]
+  };
+
+  const words = {
+    ar:{
+      symbol:"رمز تعريفي مبسط",
+      drawing:"رسم تعريفي للأجزاء",
+      drawingNote:"رسم تعليمي تخطيطي مولّد للتعريف، وليس رسماً تصنيعياً أو تركيبياً خاصاً بموديل بعينه.",
+      parts:"الأجزاء والتسميات",
+      function:"الوظيفة",
+      related:"أجهزة ومعدات مشابهة للمقارنة",
+      comparison:"الفروق المهمة",
+      sources:"صفحات الشركات والمراجع",
+      notTranslated:"التسمية العربية التفصيلية غير مراجعة بعد؛ طابقها مع دليل الشركة للموديل المحدد.",
+      tagNote:"الرمز المعروض مرجع مبسط. اعتماد ISA-5.1 النهائي وتفسير الحروف والخطوط يجب أن يطابق معيار المشروع والنسخة المعتمدة.",
+      equipNote:"رسم مرجعي للمعدة، وليس رمز ISA قياسياً.",
+      photoCaution:"تحقق من تعليق كل صورة: قد تكون صورة تطبيق عامة أو لموديل آخر ولا تثبت التطابق مع جهاز الموقع.",
+      imageExact:"موديل محدد",imageFamily:"نوع / عائلة",imageApplication:"تطبيق ميداني",imageOther:"للمقارنة فقط",
+      imageSearch:"ابحث عن صور لهذا الموديل",
+      manualSearch:"ابحث عن Datasheet / Manual / Wiring"
+    },
+    en:{
+      symbol:"Simplified identification symbol",
+      drawing:"Component identification drawing",
+      drawingNote:"Original educational schematic; not a manufacturer drawing or model-specific installation drawing.",
+      parts:"Parts and labels",
+      function:"Function",
+      related:"Similar devices and equipment",
+      comparison:"Important differences",
+      sources:"Manufacturer and reference pages",
+      notTranslated:"Arabic wording has not been reviewed; match this part to the exact manufacturer manual.",
+      tagNote:"The symbol is a simplified aid. Final ISA-5.1 interpretation must follow the project's adopted standard and revision.",
+      equipNote:"Equipment reference drawing, not a standardized ISA symbol.",
+      photoCaution:"Check each caption: an image may be generic or show another model and does not prove a field device is identical.",
+      imageExact:"Specific model",imageFamily:"Family / type",imageApplication:"Application",imageOther:"Comparison only",
+      imageSearch:"Search images for this model",
+      manualSearch:"Search datasheet / manual / wiring"
+    }
+  };
+
+  function lang(){return document.documentElement?.lang==="en"?"en":"ar";}
+  function tr(k){return words[lang()][k]||k;}
+  function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+  function clean(s){return String(s||"").toLowerCase().replace(/\./g,"").trim();}
+  function partsFor(record){
+    if(detailed[record.id]) return detailed[record.id].map((p,i)=>({...p,number:i+1,verifiedArabic:true}));
+    return String(record.components||"").split(";").map(x=>x.trim()).filter(Boolean).slice(0,12).map((en,i)=>{
+      const m=partNames[clean(en)]||partNames[clean(en.replace(/\.$/,""))];
+      return {number:i+1,en,ar:m?.[0]||"",functionEn:m?.[1]||"",functionAr:"",verifiedArabic:!!m};
+    });
+  }
+  function kindOf(r){
+    if(r.category==="pressure")return "pressure";
+    if(r.category==="temperature")return "temperature";
+    if(r.category==="level")return "level";
+    if(r.category==="flow")return "flow";
+    if(r.category==="analysis")return "analysis";
+    if(r.category==="switches")return "switch";
+    if(r.category==="valves")return "valve";
+    if(r.category==="piping")return "flange";
+    if(r.category==="bolting")return "bolting";
+    if(r.category==="mechanical")return r.id.includes("pump")?"pump":"mechanical";
+    return "automation";
+  }
+  function drawingSvg(record){
+    const kind=kindOf(record);
+    const shapes={
+      pressure:'<rect x="245" y="66" width="150" height="88" rx="18" fill="#19344a" stroke="#67d7e4" stroke-width="3"/><rect x="286" y="84" width="68" height="32" rx="5" fill="#07131f" stroke="#b9e8e8"/><text x="320" y="105" text-anchor="middle" fill="#eaf5f7" font-size="13">PV</text><path d="M278 154V211H362V154M320 211V245" stroke="#d3e4ec" stroke-width="8" fill="none"/><path d="M245 110H190V170M395 110H450V170" stroke="#e6b968" stroke-width="6" fill="none"/><path d="M190 170H450" stroke="#e6b968" stroke-width="6"/><path d="M270 66L190 38H28M355 84L450 38H600M320 245H585" stroke="#67d7e4" stroke-width="2" fill="none"/><g fill="#eaf5f7" font-size="13"><text x="18" y="30">1 · Head / display</text><text x="463" y="30">2 · Electronics</text><text x="470" y="266">3 · Sensor / process connection</text></g>',
+      temperature:'<rect x="255" y="40" width="130" height="62" rx="12" fill="#19344a" stroke="#67d7e4" stroke-width="3"/><rect x="286" y="55" width="68" height="25" rx="4" fill="#06131d"/><path d="M320 102V228" stroke="#d5e1e8" stroke-width="11" stroke-linecap="round"/><path d="M308 222H332" stroke="#e6b968" stroke-width="15"/><path d="M255 70H155L80 40M385 70H490L565 40M320 180H510L565 220" stroke="#67d7e4" stroke-width="2" fill="none"/><g fill="#eaf5f7" font-size="13"><text x="18" y="32">1 · Head / terminals</text><text x="480" y="32">2 · Transmitter (if fitted)</text><text x="470" y="241">3 · Sheath / sensing tip</text></g>',
+      level:'<path d="M218 66Q218 48 240 48H400Q422 48 422 66V230Q422 250 400 250H240Q218 250 218 230Z" fill="#142c3e" stroke="#d8e7ed" stroke-width="3"/><path d="M222 174H418V230Q418 246 400 246H240Q222 246 222 230Z" fill="#276b7d" opacity=".8"/><rect x="291" y="20" width="58" height="34" rx="8" fill="#1a455b" stroke="#70e3e7" stroke-width="3"/><path d="M320 54V151" stroke="#70e3e7" stroke-width="3" stroke-dasharray="7 7"/><path d="M280 155Q300 142 320 155T360 155" fill="none" stroke="#eac16a" stroke-width="3"/><path d="M291 20H150L75 50M349 36H485L565 60M360 155H500L565 184" stroke="#67d7e4" stroke-width="2" fill="none"/><g fill="#eaf5f7" font-size="13"><text x="18" y="44">1 · Sensor / radar</text><text x="470" y="50">2 · Antenna / probe</text><text x="468" y="203">3 · Product surface</text></g>',
+      flow:'<path d="M72 124H568" stroke="#9caeb8" stroke-width="40" stroke-linecap="round"/><path d="M72 124H568" stroke="#07131d" stroke-width="27"/><path d="M250 98H390V151H250Z" fill="#24506a" stroke="#67d7e4" stroke-width="3"/><rect x="298" y="42" width="96" height="58" rx="12" fill="#1b3c52" stroke="#67d7e4" stroke-width="3"/><rect x="323" y="56" width="48" height="20" rx="4" fill="#07131f"/><path d="M115 124H205M190 110L205 124L190 138M445 124H530M515 110L530 124L515 138" stroke="#e8bd69" stroke-width="3" fill="none"/><path d="M345 100V85M260 151L220 213H104M390 59L470 32H560" stroke="#67d7e4" stroke-width="2" fill="none"/><g fill="#eaf5f7" font-size="13"><text x="18" y="228">1 · Measuring tube / primary element</text><text x="470" y="28">2 · Transmitter / converter</text></g>',
+      analysis:'<rect x="220" y="42" width="200" height="190" rx="14" fill="#17354b" stroke="#67d7e4" stroke-width="3"/><rect x="260" y="68" width="120" height="40" rx="5" fill="#06131d" stroke="#a9dfe7"/><path d="M75 150H220M420 150H560" stroke="#e7ba66" stroke-width="4" fill="none"/><circle cx="320" cy="160" r="26" fill="#0b1d2a" stroke="#67d7e4" stroke-width="3"/><path d="M320 186V220" stroke="#67d7e4" stroke-width="3"/><path d="M260 108L160 50H75M380 108L478 50H560" stroke="#67d7e4" stroke-width="2" fill="none"/><g fill="#eaf5f7" font-size="13"><text x="18" y="43">1 · Sample inlet / conditioning</text><text x="460" y="43">2 · Analyzer / display</text></g>',
+      switch:'<rect x="160" y="95" width="240" height="70" rx="34" fill="#183b52" stroke="#67d7e4" stroke-width="3"/><rect x="140" y="112" width="35" height="36" rx="8" fill="#b5c7d0" stroke="#edf7f9" stroke-width="2"/><rect x="400" y="111" width="36" height="38" rx="8" fill="#263b4b" stroke="#d9e8ee" stroke-width="2"/><circle cx="330" cy="130" r="8" fill="#eec46d"/><path d="M110 129H140M436 129H520" stroke="#e7bd6e" stroke-width="4"/><rect x="520" y="96" width="55" height="66" rx="7" fill="#647987" stroke="#e6edf2" stroke-width="2"/><path d="M175 95L125 50H45M380 95L455 48H570M330 138V210H545" stroke="#67d7e4" stroke-width="2" fill="none"/><g fill="#eaf5f7" font-size="13"><text x="18" y="44">1 · Sensing face</text><text x="455" y="42">2 · Body / electronics</text><text x="460" y="229">3 · Target / output</text></g>',
+      valve:'<path d="M150 190H250L286 160H354L390 190H490V222H150Z" fill="#334e61" stroke="#d9e7ee" stroke-width="3"/><path d="M286 160L320 125L354 160" stroke="#e8bc68" stroke-width="5" fill="none"/><path d="M320 125V99" stroke="#dce8ef" stroke-width="10"/><rect x="255" y="40" width="130" height="58" rx="24" fill="#1b4058" stroke="#67d7e4" stroke-width="3"/><rect x="375" y="50" width="90" height="48" rx="8" fill="#16344a" stroke="#e8bd69" stroke-width="3"/><path d="M255 69L170 35H50M465 74H520L568 42M320 225V260H545" stroke="#67d7e4" stroke-width="2" fill="none"/><g fill="#eaf5f7" font-size="13"><text x="18" y="28">1 · Actuator</text><text x="470" y="30">2 · Positioner (if fitted)</text><text x="460" y="274">3 · Stem / trim / body</text></g>',
+      flange:'<path d="M118 58H234V220H118ZM406 58H522V220H406Z" fill="#647a88" stroke="#dce8ee" stroke-width="3"/><path d="M234 58H406V220H234Z" fill="#ba9e6b" opacity=".8" stroke="#f0d8a6" stroke-width="2"/><path d="M255 60V218M385 60V218" stroke="#e9bd69" stroke-width="4" stroke-dasharray="5 6"/><g fill="#07131d" stroke="#eaf2f6" stroke-width="2"><circle cx="150" cy="85" r="8"/><circle cx="202" cy="85" r="8"/><circle cx="150" cy="190" r="8"/><circle cx="202" cy="190" r="8"/><circle cx="438" cy="85" r="8"/><circle cx="490" cy="85" r="8"/><circle cx="438" cy="190" r="8"/><circle cx="490" cy="190" r="8"/></g><path d="M175 50L95 22H25M320 135V36H560M465 220L520 252H610" stroke="#67d7e4" stroke-width="2" fill="none"/><g fill="#eaf5f7" font-size="13"><text x="18" y="18">1 · Flange face / bolts</text><text x="455" y="28">2 · Gasket</text><text x="480" y="270">3 · Nuts / studs</text></g>',
+      bolting:'<rect x="302" y="38" width="36" height="208" rx="7" fill="#9cadb7" stroke="#eaf2f6" stroke-width="2"/><path d="M302 58H338M302 68H338M302 78H338M302 88H338M302 98H338M302 108H338M302 118H338M302 128H338M302 138H338M302 148H338M302 158H338M302 168H338M302 178H338M302 188H338M302 198H338M302 208H338" stroke="#263c4b" stroke-width="2"/><path d="M275 65L302 47H338L365 65L338 83H302Z" fill="#637d8e" stroke="#e9f1f5" stroke-width="2"/><path d="M275 211L302 193H338L365 211L338 229H302Z" fill="#637d8e" stroke="#e9f1f5" stroke-width="2"/><path d="M290 28H350V40H290ZM290 236H350V248H290Z" fill="#b1a078" stroke="#f0d8a6" stroke-width="2"/><path d="M302 47H115L55 25M338 211H500L560 235M290 242H135L65 265" stroke="#67d7e4" stroke-width="2" fill="none"/><g fill="#eaf5f7" font-size="13"><text x="18" y="20">1 · Stud / bolt</text><text x="460" y="245">2 · Nut</text><text x="18" y="277">3 · Washer (if specified)</text></g>',
+      pump:'<rect x="70" y="99" width="155" height="92" rx="14" fill="#526c7a" stroke="#dbe8ef" stroke-width="3"/><path d="M225 120Q335 45 390 130Q390 204 225 170Z" fill="#1d4960" stroke="#67d7e4" stroke-width="3"/><circle cx="320" cy="151" r="38" fill="#0b2030" stroke="#e6bd69" stroke-width="3"/><path d="M320 113Q355 135 339 158Q322 179 288 158Q295 130 320 113Z" fill="#6bc9d5"/><rect x="410" y="105" width="145" height="84" rx="12" fill="#314f60" stroke="#dbe8ef" stroke-width="3"/><path d="M225 150H410" stroke="#e8bd68" stroke-width="8"/><path d="M120 99V65H30M320 110V50H450M475 190V238H590" stroke="#67d7e4" stroke-width="2" fill="none"/><g fill="#eaf5f7" font-size="13"><text x="18" y="56">1 · Pump casing</text><text x="430" y="42">2 · Impeller / shaft</text><text x="465" y="258">3 · Motor / coupling</text></g>',
+      mechanical:'<rect x="210" y="75" width="220" height="150" rx="16" fill="#19384e" stroke="#67d7e4" stroke-width="3"/><path d="M238 112H402M238 148H402M238 184H402" stroke="#8da6b4" stroke-width="3"/><circle cx="320" cy="150" r="35" fill="#081724" stroke="#e8bd68" stroke-width="3"/><path d="M320 115V185M285 150H355" stroke="#67d7e4" stroke-width="3"/><path d="M210 110H120L60 60M430 110H510L575 60M320 185V250H560" stroke="#67d7e4" stroke-width="2" fill="none"/><g fill="#eaf5f7" font-size="13"><text x="15" y="53">1 · Body / casing</text><text x="470" y="52">2 · Internals</text><text x="470" y="269">3 · Connections / supports</text></g>',
+      automation:'<rect x="100" y="65" width="440" height="170" rx="12" fill="#142d40" stroke="#67d7e4" stroke-width="3"/><g fill="#27516b" stroke="#a8e4e8" stroke-width="2"><rect x="125" y="90" width="82" height="118" rx="6"/><rect x="218" y="90" width="82" height="118" rx="6"/><rect x="311" y="90" width="82" height="118" rx="6"/><rect x="404" y="90" width="82" height="118" rx="6"/></g><g fill="#eaf5f7" font-size="15" text-anchor="middle"><text x="166" y="130">PSU</text><text x="259" y="130">CPU</text><text x="352" y="130">AI</text><text x="445" y="130">AO / DI</text></g><path d="M166 208V250H50M259 208V250H320M445 208V250H590" stroke="#e6bb68" stroke-width="2" fill="none"/><g fill="#eaf5f7" font-size="13"><text x="18" y="270">1 · Power</text><text x="280" y="270">2 · Controller</text><text x="500" y="270">3 · I/O modules</text></g>'
+    };
+    const labels=partsFor(record).slice(0,6).map(p=>lang()==="en"?p.en:(p.ar||p.en)).join(" · ");
+    return '<svg viewBox="0 0 640 290" role="img" aria-label="'+esc(record.name?.en||record.tag)+' component diagram" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="290" rx="14" fill="#071623"/>'+(shapes[kind]||shapes.mechanical)+'<text x="320" y="286" fill="#8ca7b5" text-anchor="middle" font-size="9">'+esc(record.tag)+' · '+esc(labels)+'</text></svg>';
+  }
+  function symbolSvg(record){
+    const tag=esc(record.tag||"");
+    if(["pressure","temperature","level","flow","analysis","switches"].includes(record.category)){
+      return '<svg viewBox="0 0 230 118" role="img" aria-label="Simplified instrument identification bubble"><path d="M12 58H75M155 58H218" stroke="#d9e7ee" stroke-width="2"/><circle cx="115" cy="58" r="40" fill="#102b40" stroke="#75dce5" stroke-width="3"/><text x="115" y="64" font-size="'+(tag.length>5?12:16)+'" font-weight="700" text-anchor="middle" fill="#f2f7f9">'+tag+'</text><text x="115" y="111" text-anchor="middle" fill="#9eb4c1" font-size="9">FUNCTIONAL TAG</text></svg>';
+    }
+    if(record.category==="valves"){
+      return '<svg viewBox="0 0 230 118" role="img" aria-label="Simplified valve reference"><path d="M12 72H218" stroke="#d9e7ee" stroke-width="3"/><path d="M75 45L115 72L75 99ZM155 45L115 72L155 99Z" fill="#193e54" stroke="#75dce5" stroke-width="3"/><path d="M115 45V26M85 26H145L115 8Z" fill="#193e54" stroke="#e8bf6d" stroke-width="2"/><text x="115" y="115" fill="#9eb4c1" text-anchor="middle" font-size="9">'+tag+' · simplified</text></svg>';
+    }
+    return '<svg viewBox="0 0 230 118" role="img" aria-label="Equipment reference block"><rect x="48" y="20" width="134" height="76" rx="12" fill="#102b40" stroke="#75dce5" stroke-width="3"/><text x="115" y="62" font-size="16" font-weight="700" text-anchor="middle" fill="#f2f7f9">'+tag+'</text><text x="115" y="111" text-anchor="middle" fill="#9eb4c1" font-size="9">EQUIPMENT REFERENCE</text></svg>';
+  }
+  function enrich(r){
+    r.detailedParts=(detailed[r.id]||String(r.components||"").split(";").map(x=>x.trim()).filter(Boolean).slice(0,12).map((en,i)=>{
+      const m=partNames[clean(en)]||partNames[clean(en.replace(/\.$/,""))];
+      return {number:i+1,en,ar:m?.[0]||"",functionEn:m?.[1]||"",functionAr:"",verifiedArabic:!!m};
+    })).map((p,i)=>({...p,number:p.number||i+1}));
+    r.relatedIds=(similar[r.id]||[]).filter(id=>byId.has(id));
+    r.comparisonNote=comparisonNotes[r.id]||null;
+    r.drawingSvg=drawingSvg(r);
+    r.symbolSvg=symbolSvg(r);
+    r.symbolIsIsaBubble=["pressure","temperature","level","flow","analysis","switches"].includes(r.category);
+    r.manufacturerPages=manufacturerPages[r.id]||[];
+    r.photos=[...(r.photos||[]),...(photos[r.id]||[])];
+    r.visualSearchTerms=[r.name?.en,r.tag,...(r.models||[])].filter(Boolean).join(" ");
+    r.recordCompleteness={namedParts:r.detailedParts.filter(p=>p.ar).length,partsTotal:r.detailedParts.length,hasPhoto:r.photos.length>0,hasModelPages:r.manufacturerPages.length>0||r.references.length>0,hasComparison:!!r.comparisonNote||r.relatedIds.length>0};
+    return r;
+  }
+  const words={
+    ar:{symbol:"رمز تعريفي مبسط",drawing:"رسم تعريفي للأجزاء",drawingNote:"رسم تعليمي تخطيطي مولّد للتعريف، وليس رسماً تصنيعياً أو تركيبياً خاصاً بموديل بعينه.",parts:"الأجزاء والتسميات",function:"الوظيفة",related:"أجهزة ومعدات مشابهة للمقارنة",comparison:"الفروق المهمة",sources:"صفحات الشركات والمراجع",notTranslated:"التسمية العربية التفصيلية غير مراجعة بعد؛ طابقها مع دليل الشركة للموديل المحدد.",tagNote:"الرمز المعروض مرجع مبسط. اعتماد ISA-5.1 النهائي وتفسير الحروف والخطوط يجب أن يطابق معيار المشروع والنسخة المعتمدة.",equipNote:"رسم مرجعي للمعدة، وليس رمز ISA قياسياً.",photoCaution:"تحقق من تعليق كل صورة: قد تكون صورة تطبيق عامة أو لموديل آخر ولا تثبت التطابق مع جهاز الموقع.",imageExact:"موديل محدد",imageFamily:"نوع / عائلة",imageApplication:"تطبيق ميداني",imageOther:"للمقارنة فقط",imageSearch:"ابحث عن صور لهذا الموديل",manualSearch:"ابحث عن Datasheet / Manual / Wiring"},
+    en:{symbol:"Simplified identification symbol",drawing:"Component identification drawing",drawingNote:"Original educational schematic; not a manufacturer drawing or model-specific installation drawing.",parts:"Parts and labels",function:"Function",related:"Similar devices and equipment",comparison:"Important differences",sources:"Manufacturer and reference pages",notTranslated:"Arabic wording has not been reviewed; match this part to the exact manufacturer manual.",tagNote:"The symbol is a simplified aid. Final ISA-5.1 interpretation must follow the project's adopted standard and revision.",equipNote:"Equipment reference drawing, not a standardized ISA symbol.",photoCaution:"Check each caption: an image may be generic or show another model and does not prove a field device is identical.",imageExact:"Specific model",imageFamily:"Family / type",imageApplication:"Application",imageOther:"Comparison only",imageSearch:"Search images for this model",manualSearch:"Search datasheet / manual / wiring"}
+  };
+  records.forEach(enrich);
+  window.InstrumentationProfessionalEnrichment={
+    version:"1.1.0",
+    recordCount:records.length,
+    detailedRecordCount:Object.keys(detailed).length,
+    curatedPhotoRecordCount:Object.keys(photos).length,
+    translatePart:key=>partNames[clean(key)]?.[0]||"",
+    enrich,
+    tr:key=>words[lang()][key]||key
+  };
+})();
