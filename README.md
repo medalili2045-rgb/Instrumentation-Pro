@@ -172,3 +172,12 @@ These are general educational playbooks, not model-specific work instructions. N
 - Distinguished pressure-process fasteners from structural bolting, pressure regulators from safety relief devices, and check valves from positive isolation devices.
 - Added no universal torque, voltage or pressure ratings. Selection remains dependent on the current standard edition, project material class and exact manufacturer documents.
 - Updated Service Worker cache to instr-pro-v3.13.0 and expanded automated regression tests to cover 76 Arabic records.
+
+
+## Release follow-up — v2.0.0 Arabic coverage across all catalogue records
+
+- Completed the foundational Arabic technical layer for all 127 records across the app's 11 instrument/equipment categories.
+- Added the final 51 entries: pressure manifolds, diaphragm seals and pressure calibrators; dial thermometers; capacitive/conductivity/magnetostrictive level; Venturi/Pitot/rotameter/thermal/positive-displacement flow; ORP/DO/gas/dew-point analysis and flame detectors; general and specialist switches; butterfly/on-off valves and pneumatic accessories; socket/threaded/lap-joint flanges; vessels, tanks, filter separators, air dryers/receivers and blowers; A307 fasteners; and SCADA/RTU/analog outputs/IS barriers/isolators/PSU/JB/cable/air distribution.
+- Every catalogue record now includes Arabic operating principle, principal components, inspection points, common fault patterns and safety boundaries, while preserving the English technical fields and identifiers.
+- Automated tests assert all 127 records and all 635 Arabic technical fields. Service Worker cache key updated to instr-pro-v3.14.0.
+- This completes the baseline bilingual explanation layer, not every manufacturer-specific detail. Exact model photographs, exploded views, terminal schedules, ratings, order codes, calibration procedures and project/site-approved methods still require exact source documentation.
