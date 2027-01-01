@@ -910,6 +910,7 @@
 
   const photos = {
     "pressure-pt":[
+      {url:"https://commons.wikimedia.org/wiki/Special:FilePath/Pressure-transducer_hg.jpg",alt:"SETRA Systems Model 205-2 pressure transducer, 0–25 psi",caption:"SETRA Systems Model 205-2 pressure transducer, 0–25 psi; specific model photograph.",source:"Hannes Grobe",sourceUrl:"https://commons.wikimedia.org/wiki/File:Pressure-transducer_hg.jpg",license:"CC BY-SA 4.0",kind:"specific-model"},
       {url:"https://commons.wikimedia.org/wiki/Special:FilePath/Vessel_pressure_instrumentation.jpg",alt:"Pressure instruments on a process vessel",caption:"Pressure-instrument installation example; not an exact transmitter model.",source:"Alnitak3",sourceUrl:"https://commons.wikimedia.org/wiki/File:Vessel_pressure_instrumentation.jpg",license:"CC BY-SA 4.0",kind:"application"}
     ],
     "temperature-te-rtd":[
@@ -917,6 +918,7 @@
       {url:"https://commons.wikimedia.org/wiki/Special:FilePath/3_wire_PT100_Sensor.jpg",alt:"Three-wire PT100 resistance temperature sensor",caption:"Three-wire Pt100 RTD sensor photograph; wiring configuration is visible in the sensor leads.",source:"Suyash Dwivedi",sourceUrl:"https://commons.wikimedia.org/wiki/File:3_wire_PT100_Sensor.jpg",license:"CC BY-SA 4.0",kind:"specific-model"}
     ],
     "pressure-pdt":[
+      {url:"https://commons.wikimedia.org/wiki/Special:FilePath/Differensial_Pressure_Transmitter.jpg",alt:"Rosemount differential pressure cell and transmitter",caption:"Rosemount differential-pressure cell with transmitter; model family example.",source:"Bitjungle",sourceUrl:"https://commons.wikimedia.org/wiki/File:Differensial_Pressure_Transmitter.jpg",license:"CC BY-SA 4.0",kind:"product-family"},
       {url:"https://commons.wikimedia.org/wiki/Special:FilePath/DP_cell_transmitter.jpg",alt:"Rosemount differential pressure cell transmitter",caption:"Rosemount differential-pressure cell transmitter — photograph identifies the device family, not its exact model or range.",source:"Bitjungle",sourceUrl:"https://commons.wikimedia.org/wiki/File:DP_cell_transmitter.jpg",license:"CC BY-SA 4.0",kind:"product-family"}
     ],
     "pressure-pg":[
@@ -926,6 +928,7 @@
       {url:"https://commons.wikimedia.org/wiki/Special:FilePath/Control_valves.jpg",alt:"Three Fisher control valves with positioners",caption:"Three control-valve assemblies with positioners; model details vary.",source:"Bitjungle",sourceUrl:"https://commons.wikimedia.org/wiki/File:Control_valves.jpg",license:"CC BY-SA 4.0",kind:"application"}
     ],
     "valves-pos":[
+      {url:"https://commons.wikimedia.org/wiki/Special:FilePath/Control_valve_with_positioner.jpg",alt:"Fisher control valve with positioner",caption:"Fisher control valve with positioner; assembly photograph, exact model code is not stated.",source:"Bitjungle",sourceUrl:"https://commons.wikimedia.org/wiki/File:Control_valve_with_positioner.jpg",license:"CC BY-SA 4.0",kind:"product-family"},
       {url:"https://commons.wikimedia.org/wiki/Special:FilePath/Actuator_positioner.jpg",alt:"Actuator positioner setpoint actual-value and feedback illustration",caption:"Positioner function illustration: setpoint, actual position and feedback path. This is a schematic illustration, not a specific current product model.",source:"Khepster",sourceUrl:"https://commons.wikimedia.org/wiki/File:Actuator_positioner.jpg",license:"CC BY 3.0",kind:"diagram"}
     ],
     "switches-px-ind":[
@@ -968,6 +971,18 @@
     "valves-pos":{ar:"Positioner يقارن Setpoint مع Actual Travel ويعدل ضغط المشغّل. I/P يحول 4–20 mA إلى ضغط، وVolume Booster يزيد سعة تدفق الهواء.",en:"A positioner compares setpoint with actual travel and adjusts actuator pressure. An I/P converts 4–20 mA to pressure; a volume booster increases air-flow capacity."},
     "bolting-stud-b7":{ar:"B7 وB7M ليسا بديلين تلقائياً. طابق درجة المسمار والصامولة والمادة والحرارة ومتطلبات مقاومة التشقق مع مواصفة المشروع والشهادات؛ لا تختَر باللون.",en:"B7 and B7M are not automatic substitutes. Match stud, nut, material, temperature and cracking-resistance requirements to project specification and certificates; never select by colour."},
     "piping-flange-joint":{ar:"سلامة الوصلة تعتمد على توافق الفلنجتين والحشية والبراغي والمواد وتشطيب الوجه وتسلسل الشد. لا يوجد عزم عام يصلح لكل وصلة.",en:"Joint integrity depends on flange, gasket, bolting, materials, facing finish and approved tightening sequence. No universal torque applies to every joint."}
+    "level-lt-dp":[
+      {url:"https://commons.wikimedia.org/wiki/Special:FilePath/Differential_Pressure_Level_Transmitter.jpg",alt:"Differential pressure cell transmitter used for tank level measurement",caption:"DP cell transmitter application for tank level measurement; confirms a typical installation, not a specific model or range.",source:"Bitjungle",sourceUrl:"https://commons.wikimedia.org/wiki/File:Differential_Pressure_Level_Transmitter.jpg",license:"CC BY-SA 4.0",kind:"application"}
+    ],
+    "level-lt-radar":[
+      {url:"https://commons.wikimedia.org/wiki/Special:FilePath/LevelPro_Radar_Level_Sensor_%26_High_Level_Switch.jpg",alt:"LevelPro radar level sensor and high-level switch",caption:"LevelPro radar level sensor and high-level switch; product-family photo, not necessarily the same hardware as every radar transmitter.",source:"Steve Mueller 1919",sourceUrl:"https://commons.wikimedia.org/wiki/File:LevelPro_Radar_Level_Sensor_%26_High_Level_Switch.jpg",license:"CC BY-SA 4.0",kind:"product-family"}
+    ],
+    "bolting-stud-b7":[
+      {url:"https://commons.wikimedia.org/wiki/Special:FilePath/Stud_bolt_1.jpg",alt:"Industrial stud bolt",caption:"Stud bolt example for component identification; this image does not identify ASTM grade or material certification.",source:"Jibiki",sourceUrl:"https://commons.wikimedia.org/wiki/File:Stud_bolt_1.jpg",license:"Public domain",kind:"product-family"}
+    ],
+    "bolting-nut-2h":[
+      {url:"https://commons.wikimedia.org/wiki/Special:FilePath/Nuts_and_bolts.jpg",alt:"Assorted nuts and bolts for engineering works",caption:"General engineering nuts and bolts photograph; not an ASTM A194 2H grade identification image.",source:"Gausanchennai",sourceUrl:"https://commons.wikimedia.org/wiki/File:Nuts_and_bolts.jpg",license:"CC BY-SA 4.0",kind:"application"}
+    ],
   };
 
   const manufacturerPages = {
