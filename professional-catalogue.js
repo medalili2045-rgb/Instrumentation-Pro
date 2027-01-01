@@ -148,13 +148,33 @@
     if(r.faults)html+='<article><h4>'+esc(tr("faults"))+'</h4><p>'+esc(r.faults)+'</p></article>';
     if(r.safety)html+='<article class="pro-safety"><h4>'+esc(tr("safety"))+'</h4><p>'+esc(r.safety)+'</p></article>';
     html+='</div>';
+    const parts=r.detailedParts||[];
+    html+='<section class="pro-visual-identification"><div class="pro-visual-heading"><div><h4>'+esc(tr("drawing"))+'</h4><p>'+esc(tr("drawingNote"))+'</p></div><span class="pro-visual-tag">'+esc(r.tag||"")+'</span></div>';
+    html+='<div class="pro-visual-grid"><article class="pro-blueprint">'+(r.drawingSvg||"")+'</article><article class="pro-symbol-card"><h4>'+esc(tr("symbol"))+'</h4>'+(r.symbolSvg||"")+'<p>'+esc(r.symbolIsIsaBubble?tr("tagNote"):tr("equipNote"))+'</p></article></div></section>';
+    if(parts.length){
+      html+='<section class="pro-parts-section"><div class="pro-subheading"><h4>'+esc(tr("parts"))+'</h4><span>'+parts.length+' '+(lang()==="ar"?"جزء":"parts")+'</span></div><div class="pro-parts-grid">';
+      html+=parts.map(part=>'<article class="pro-part-card"><span class="pro-part-number">'+esc(part.number)+'</span><div class="pro-part-name"><b>'+esc(part.ar||tr("notTranslated"))+'</b><small>'+esc(part.en)+'</small></div><div class="pro-part-function"><p>'+esc(lang()==="ar"?(part.functionAr||part.functionEn||""):part.functionEn||part.functionAr||"")+'</p></div></article>').join("");
+      html+='</div></section>';
+    }
+    if(r.comparisonNote){
+      html+='<section class="pro-comparison-note"><h4>'+esc(tr("comparison"))+'</h4><p>'+esc(r.comparisonNote[lang()]||r.comparisonNote.en||r.comparisonNote.ar)+'</p></section>';
+    }
+    if(r.relatedIds?.length){
+      const related=r.relatedIds.map(id=>state.records.find(x=>x.id===id)).filter(Boolean);
+      html+='<section class="pro-related-section"><h4>'+esc(tr("related"))+'</h4><div class="pro-related-grid">'+related.map(item=>'<button type="button" class="pro-related-card" data-related-record="'+esc(item.id)+'"><b>'+esc(item.tag||"")+'</b><strong>'+esc(displayName(item))+'</strong><small>'+esc(categoryNames[item.category]?.[lang()]||item.category||"")+'</small></button>').join("")+'</div></section>';
+    }
     html+='<div class="pro-photo-block"><div><h4>'+esc(tr("photos"))+'</h4><p>'+esc(tr("photosNote"))+'</p></div><a class="pro-action-link" href="'+imagesUrl+'" target="_blank" rel="noopener noreferrer">'+esc(tr("searchImages"))+'</a></div>';
     if(r.photos?.length){
-      html+='<div class="pro-photo-gallery">'+r.photos.map((photo,index)=>'<figure class="pro-photo-card"><a href="'+esc(photo.url)+'" target="_blank" rel="noopener noreferrer"><img data-catalogue-photo="'+index+'" src="'+esc(photo.url)+'" alt="'+esc(photo.alt)+'" loading="lazy"></a><figcaption><b>'+esc(photo.caption)+'</b><small>'+esc(photo.source)+' · '+esc(photo.license)+'</small><a href="'+esc(photo.sourceUrl)+'" target="_blank" rel="noopener noreferrer">'+(lang()==="ar"?"صفحة المصدر والترخيص":"Source and licence page")+' ↗</a></figcaption></figure>').join("")+'</div>';
+      html+='<div class="pro-photo-gallery">'+r.photos.map((photo,index)=>{
+        const kind=photo.kind==="specific-model"?tr("imageExact"):photo.kind==="product-family"?tr("imageFamily"):photo.kind==="application"?tr("imageApplication"):tr("imageOther");
+        return '<figure class="pro-photo-card"><a href="'+esc(photo.url)+'" target="_blank" rel="noopener noreferrer"><img data-catalogue-photo="'+index+'" src="'+esc(photo.url)+'" alt="'+esc(photo.alt)+'" loading="lazy"></a><figcaption><span class="pro-photo-kind">'+esc(kind)+'</span><b>'+esc(photo.caption)+'</b><small>'+esc(photo.source)+' · '+esc(photo.license)+'</small><a href="'+esc(photo.sourceUrl)+'" target="_blank" rel="noopener noreferrer">'+(lang()==="ar"?"صفحة المصدر والترخيص":"Source and licence page")+' ↗</a></figcaption></figure>';
+      }).join("")+'</div><p class="pro-photo-caution">'+esc(tr("photoCaution"))+'</p>';
     }
     html+='<div class="pro-order-note"><b>'+esc(tr("orderCode"))+'</b><p>'+esc(tr("orderNote"))+'</p></div>';
     html+='<div class="pro-reference-list"><h4>'+esc(tr("refs"))+'</h4>';
+    const manufacturerPages=r.manufacturerPages||[];
     html+=refs.length?refs.map(ref=>'<a href="'+esc(ref.url)+'" target="_blank" rel="noopener noreferrer">'+esc(ref.label||ref.url)+' ↗</a>').join(""):'<p>'+esc(tr("searchWeb"))+'</p>';
+    html+=manufacturerPages.map(ref=>'<a href="'+esc(ref[1])+'" target="_blank" rel="noopener noreferrer">'+esc(ref[0])+' ↗</a>').join("");
     html+='<a href="'+webUrl+'" target="_blank" rel="noopener noreferrer">'+esc(tr("searchWeb"))+' ↗</a></div>';
     html+='<p class="pro-disclaimer">'+esc(tr("disclaimer"))+'</p>';
     panel.classList.remove("hidden");
@@ -164,6 +184,9 @@
         img.closest("figure")?.classList.add("image-unavailable");
         img.alt=lang()==="ar"?"تعذر تحميل الصورة الخارجية":"External image could not be loaded";
       });
+    });
+    panel.querySelectorAll("[data-related-record]").forEach(button=>{
+      button.addEventListener("click",()=>openRecord(button.dataset.relatedRecord,false));
     });
     $("proBack")?.addEventListener("click",()=>{
       panel.classList.add("hidden");
