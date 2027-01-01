@@ -1231,10 +1231,14 @@
     return '<svg viewBox="0 0 230 118" role="img" aria-label="Equipment reference block"><rect x="48" y="20" width="134" height="76" rx="12" fill="#102b40" stroke="#75dce5" stroke-width="3"/><text x="115" y="62" font-size="16" font-weight="700" text-anchor="middle" fill="#f2f7f9">'+tag+'</text><text x="115" y="111" text-anchor="middle" fill="#9eb4c1" font-size="9">EQUIPMENT REFERENCE</text></svg>';
   }
   function enrich(r){
-    r.detailedParts=(detailed[r.id]||String(r.components||"").split(";").map(x=>x.trim()).filter(Boolean).slice(0,12).map((en,i)=>{
+    const sourceParts=detailed[r.id]||String(r.components||"").split(";").map(x=>x.trim()).filter(Boolean).slice(0,12).map((en,i)=>{
       const m=partNames[clean(en)]||partNames[clean(en.replace(/\.$/,""))];
       return {number:i+1,en,ar:m?.[0]||"",functionEn:m?.[1]||"",functionAr:"",verifiedArabic:!!m};
-    })).map((p,i)=>({...p,number:p.number||i+1}));
+    });
+    // Manufacturer image records embedded in the source list are images, not physical components.
+    const inlinePhotos=sourceParts.filter(part=>part&&typeof part==="object"&&typeof part.url==="string");
+    r.detailedParts=sourceParts.filter(part=>!(part&&typeof part==="object"&&typeof part.url==="string"))
+      .map((part,i)=>({...part,number:part.number||i+1}));
     const curatedRelated=(similar[r.id]||[]).filter(id=>byId.has(id));
     const sameCategory=records.filter(item=>item.category===r.category && item.id!==r.id).slice(0,4).map(item=>item.id);
     r.relatedIds=[...new Set([...curatedRelated,...sameCategory])].slice(0,6);
@@ -1255,7 +1259,9 @@
     r.symbolSvg=symbolSvg(r);
     r.symbolIsIsaBubble=["pressure","temperature","level","flow","analysis","switches"].includes(r.category);
     r.manufacturerPages=manufacturerPages[r.id]||[];
-    r.photos=[...(r.photos||[]),...(photos[r.id]||[])];
+    const photoCandidates=[...(r.photos||[]),...inlinePhotos,...(photos[r.id]||[])];
+    const seenPhotoUrls=new Set();
+    r.photos=photoCandidates.filter(photo=>photo&&typeof photo.url==="string"&&!seenPhotoUrls.has(photo.url)&&seenPhotoUrls.add(photo.url));
     r.visualSearchTerms=[r.name?.en,r.tag,...(r.models||[])].filter(Boolean).join(" ");
     r.recordCompleteness={namedParts:r.detailedParts.filter(p=>p.ar).length,partsTotal:r.detailedParts.length,hasPhoto:r.photos.length>0,hasModelPages:r.manufacturerPages.length>0||r.references.length>0,hasComparison:!!r.comparisonNote||r.relatedIds.length>0};
     return r;
