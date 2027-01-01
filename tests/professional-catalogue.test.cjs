@@ -85,6 +85,13 @@ test("fault symptoms, causes, diagnostic checks and corrective actions find thei
   assert.ok(search.scoreRecord(pt, "loop supply") > 0, "loop-supply cause must find its pressure transmitter");
 });
 
+test("structured fault symptoms from new dossiers resolve to their owning equipment",()=>{
+  const byId=id=>records.find(record=>record.id===id);
+  assert.ok(search.scoreRecord(byId("pressure-ps"),"does not change state")>0);
+  assert.ok(search.scoreRecord(byId("flow-ft-vortex"),"no actual flow")>0);
+  assert.ok(search.scoreRecord(byId("flow-ft-ult"),"weak signal")>0);
+});
+
 test("float, capacitance and thermal-flow dossier content is searchable",()=>{
   const byId=id=>records.find(record=>record.id===id);
   assert.ok(search.scoreRecord(byId("level-ls-float"),"float switch")>0);
