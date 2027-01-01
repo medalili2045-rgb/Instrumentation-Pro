@@ -19,6 +19,9 @@
       T("Manifold block","كتلة المانيفولد","Provides isolation/equalization/test paths; never infer a valve sequence from a generic drawing.","توفر مسارات العزل والموازنة والاختبار؛ لا تستنتج تسلسل الصمامات من رسم عام."),
       T("Impulse lines","خطوط نقل الضغط","Transmit process pressure from tapping points to the transmitter.","تنقل ضغط العملية من نقاط السحب إلى المرسل.")
     ],
+    "pressure-pdt":[
+      {url:"https://commons.wikimedia.org/wiki/Special:FilePath/DP_cell_transmitter.jpg",alt:"Rosemount differential pressure cell transmitter",caption:"Rosemount differential-pressure cell transmitter — photograph identifies the device family, not its exact model or range.",source:"Bitjungle",sourceUrl:"https://commons.wikimedia.org/wiki/File:DP_cell_transmitter.jpg",license:"CC BY-SA 4.0",kind:"product-family"}
+    ],
     "pressure-pg":[
       T("Dial and scale","القرص والتدريج","Shows the calibrated range and engineering unit.","يعرض مدى القياس ووحدة الهندسة."),
       T("Pointer","المؤشر","Moves across the scale to indicate pressure.","يتحرك على التدريج لبيان الضغط."),
@@ -70,6 +73,15 @@
       T("LP connection / reference leg","وصلة LP / الرجل المرجعية","Connected to the low side or reference leg as designed.","تتصل بالجهة المنخفضة أو الرجل المرجعية حسب التصميم."),
       T("DP cell","خلية فرق الضغط","Measures the net differential pressure after head effects.","تقيس فرق الضغط الصافي بعد تأثيرات ارتفاع السائل."),
       T("Manifold / impulse lines","المانيفولد / خطوط الضغط","Provide installation-specific pressure paths and isolation.","توفر مسارات الضغط والعزل الخاصة بالتركيب.")
+    ],
+    "temperature-te-tc":[
+      {url:"https://commons.wikimedia.org/wiki/Special:FilePath/Thermocouple.jpg",alt:"Thermocouple being prepared for temperature measurement",caption:"Thermocouple preparation/application photograph; it is not a model-specific sensor product image.",source:"Maria Di Nezza",sourceUrl:"https://commons.wikimedia.org/wiki/File:Thermocouple.jpg",license:"CC BY 4.0",kind:"application"}
+    ],
+    "flow-ft-coriolis":[
+      {url:"https://commons.wikimedia.org/wiki/Special:FilePath/Coriolis_Flow_Meter.jpg",alt:"Coriolis flow meter",caption:"Coriolis flowmeter photograph; product family example, not a named model.",source:"Bitjungle",sourceUrl:"https://commons.wikimedia.org/wiki/File:Coriolis_Flow_Meter.jpg",license:"CC BY-SA 4.0",kind:"product-family"}
+    ],
+    "flow-fe-orifice":[
+      {url:"https://commons.wikimedia.org/wiki/Special:FilePath/Orifice_plate.jpg",alt:"Orifice plate used for flow measurement",caption:"Small orifice plate used for flow measurement; verify bore, tapping arrangement and standard from the approved datasheet.",source:"Bitjungle",sourceUrl:"https://commons.wikimedia.org/wiki/File:Orifice_plate.jpg",license:"CC BY-SA 4.0",kind:"specific-model"}
     ],
     "flow-ft-mag":[
       T("Meter tube / liner","أنبوب القياس / البطانة","Provides the flow passage and electrical isolation from the pipe.","يوفر ممر الجريان والعزل الكهربائي عن الأنبوب."),
