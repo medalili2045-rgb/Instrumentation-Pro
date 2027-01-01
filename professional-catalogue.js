@@ -167,7 +167,7 @@
     html+='<div class="pro-photo-block"><div><h4>'+esc(tr("photos"))+'</h4><p>'+esc(tr("photosNote"))+'</p></div><a class="pro-action-link" href="'+imagesUrl+'" target="_blank" rel="noopener noreferrer">'+esc(tr("searchImages"))+'</a></div>';
     if(r.photos?.length){
       html+='<div class="pro-photo-gallery">'+r.photos.map((photo,index)=>{
-        const kind=photo.kind==="specific-model"?etr("imageExact"):photo.kind==="product-family"?etr("imageFamily"):photo.kind==="application"?etr("imageApplication"):etr("imageOther");
+        const kind=photo.kind==="specific-model"?etr("imageExact"):photo.kind==="product-family"?etr("imageFamily"):photo.kind==="application"?etr("imageApplication"):photo.kind==="diagram"?etr("imageDiagram"):etr("imageOther");
         return '<figure class="pro-photo-card"><a href="'+esc(photo.url)+'" target="_blank" rel="noopener noreferrer"><img data-catalogue-photo="'+index+'" src="'+esc(photo.url)+'" alt="'+esc(photo.alt)+'" loading="lazy"></a><figcaption><span class="pro-photo-kind">'+esc(kind)+'</span><b>'+esc(photo.caption)+'</b><small>'+esc(photo.source)+' · '+esc(photo.license)+'</small><a href="'+esc(photo.sourceUrl)+'" target="_blank" rel="noopener noreferrer">'+(lang()==="ar"?"صفحة المصدر والترخيص":"Source and licence page")+' ↗</a></figcaption></figure>';
       }).join("")+'</div><p class="pro-photo-caution">'+esc(etr("photoCaution"))+'</p>';
     }
