@@ -127,6 +127,7 @@
   }
 
   function openRecord(id, returnToSearch=true) {
+    const etr = key => window.InstrumentationProfessionalEnrichment?.tr(key) || tr(key);
     const r=state.records.find(x=>x.id===id);
     if(!r) return;
     state.selected=id;
@@ -149,26 +150,26 @@
     if(r.safety)html+='<article class="pro-safety"><h4>'+esc(tr("safety"))+'</h4><p>'+esc(r.safety)+'</p></article>';
     html+='</div>';
     const parts=r.detailedParts||[];
-    html+='<section class="pro-visual-identification"><div class="pro-visual-heading"><div><h4>'+esc(tr("drawing"))+'</h4><p>'+esc(tr("drawingNote"))+'</p></div><span class="pro-visual-tag">'+esc(r.tag||"")+'</span></div>';
-    html+='<div class="pro-visual-grid"><article class="pro-blueprint">'+(r.drawingSvg||"")+'</article><article class="pro-symbol-card"><h4>'+esc(tr("symbol"))+'</h4>'+(r.symbolSvg||"")+'<p>'+esc(r.symbolIsIsaBubble?tr("tagNote"):tr("equipNote"))+'</p></article></div></section>';
+    html+='<section class="pro-visual-identification"><div class="pro-visual-heading"><div><h4>'+esc(etr("drawing"))+'</h4><p>'+esc(etr("drawingNote"))+'</p></div><span class="pro-visual-tag">'+esc(r.tag||"")+'</span></div>';
+    html+='<div class="pro-visual-grid"><article class="pro-blueprint">'+(r.drawingSvg||"")+'</article><article class="pro-symbol-card"><h4>'+esc(etr("symbol"))+'</h4>'+(r.symbolSvg||"")+'<p>'+esc(r.symbolIsIsaBubble?etr("tagNote"):etr("equipNote"))+'</p></article></div></section>';
     if(parts.length){
-      html+='<section class="pro-parts-section"><div class="pro-subheading"><h4>'+esc(tr("parts"))+'</h4><span>'+parts.length+' '+(lang()==="ar"?"جزء":"parts")+'</span></div><div class="pro-parts-grid">';
-      html+=parts.map(part=>'<article class="pro-part-card"><span class="pro-part-number">'+esc(part.number)+'</span><div class="pro-part-name"><b>'+esc(part.ar||tr("notTranslated"))+'</b><small>'+esc(part.en)+'</small></div><div class="pro-part-function"><p>'+esc(lang()==="ar"?(part.functionAr||part.functionEn||""):part.functionEn||part.functionAr||"")+'</p></div></article>').join("");
+      html+='<section class="pro-parts-section"><div class="pro-subheading"><h4>'+esc(etr("parts"))+'</h4><span>'+parts.length+' '+(lang()==="ar"?"جزء":"parts")+'</span></div><div class="pro-parts-grid">';
+      html+=parts.map(part=>'<article class="pro-part-card"><span class="pro-part-number">'+esc(part.number)+'</span><div class="pro-part-name"><b>'+esc(part.ar||etr("notTranslated"))+'</b><small>'+esc(part.en)+'</small></div><div class="pro-part-function"><p>'+esc(lang()==="ar"?(part.functionAr||part.functionEn||""):part.functionEn||part.functionAr||"")+'</p></div></article>').join("");
       html+='</div></section>';
     }
     if(r.comparisonNote){
-      html+='<section class="pro-comparison-note"><h4>'+esc(tr("comparison"))+'</h4><p>'+esc(r.comparisonNote[lang()]||r.comparisonNote.en||r.comparisonNote.ar)+'</p></section>';
+      html+='<section class="pro-comparison-note"><h4>'+esc(etr("comparison"))+'</h4><p>'+esc(r.comparisonNote[lang()]||r.comparisonNote.en||r.comparisonNote.ar)+'</p></section>';
     }
     if(r.relatedIds?.length){
       const related=r.relatedIds.map(id=>state.records.find(x=>x.id===id)).filter(Boolean);
-      html+='<section class="pro-related-section"><h4>'+esc(tr("related"))+'</h4><div class="pro-related-grid">'+related.map(item=>'<button type="button" class="pro-related-card" data-related-record="'+esc(item.id)+'"><b>'+esc(item.tag||"")+'</b><strong>'+esc(displayName(item))+'</strong><small>'+esc(categoryNames[item.category]?.[lang()]||item.category||"")+'</small></button>').join("")+'</div></section>';
+      html+='<section class="pro-related-section"><h4>'+esc(etr("related"))+'</h4><div class="pro-related-grid">'+related.map(item=>'<button type="button" class="pro-related-card" data-related-record="'+esc(item.id)+'"><b>'+esc(item.tag||"")+'</b><strong>'+esc(displayName(item))+'</strong><small>'+esc(categoryNames[item.category]?.[lang()]||item.category||"")+'</small></button>').join("")+'</div></section>';
     }
     html+='<div class="pro-photo-block"><div><h4>'+esc(tr("photos"))+'</h4><p>'+esc(tr("photosNote"))+'</p></div><a class="pro-action-link" href="'+imagesUrl+'" target="_blank" rel="noopener noreferrer">'+esc(tr("searchImages"))+'</a></div>';
     if(r.photos?.length){
       html+='<div class="pro-photo-gallery">'+r.photos.map((photo,index)=>{
-        const kind=photo.kind==="specific-model"?tr("imageExact"):photo.kind==="product-family"?tr("imageFamily"):photo.kind==="application"?tr("imageApplication"):tr("imageOther");
+        const kind=photo.kind==="specific-model"?etr("imageExact"):photo.kind==="product-family"?etr("imageFamily"):photo.kind==="application"?etr("imageApplication"):etr("imageOther");
         return '<figure class="pro-photo-card"><a href="'+esc(photo.url)+'" target="_blank" rel="noopener noreferrer"><img data-catalogue-photo="'+index+'" src="'+esc(photo.url)+'" alt="'+esc(photo.alt)+'" loading="lazy"></a><figcaption><span class="pro-photo-kind">'+esc(kind)+'</span><b>'+esc(photo.caption)+'</b><small>'+esc(photo.source)+' · '+esc(photo.license)+'</small><a href="'+esc(photo.sourceUrl)+'" target="_blank" rel="noopener noreferrer">'+(lang()==="ar"?"صفحة المصدر والترخيص":"Source and licence page")+' ↗</a></figcaption></figure>';
-      }).join("")+'</div><p class="pro-photo-caution">'+esc(tr("photoCaution"))+'</p>';
+      }).join("")+'</div><p class="pro-photo-caution">'+esc(etr("photoCaution"))+'</p>';
     }
     html+='<div class="pro-order-note"><b>'+esc(tr("orderCode"))+'</b><p>'+esc(tr("orderNote"))+'</p></div>';
     html+='<div class="pro-reference-list"><h4>'+esc(tr("refs"))+'</h4>';
