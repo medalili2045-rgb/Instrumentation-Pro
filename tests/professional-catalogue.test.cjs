@@ -114,7 +114,7 @@ test("priority records load reviewed Arabic technical explanations without chang
     { filename: "professional-arabic-enrichment.js" }
   );
   const layer = sandbox.window.InstrumentationArabicTechnicalContent;
-  assert.ok(layer && layer.translatedRecordCount >= 20);
+  assert.ok(layer && layer.translatedRecordCount >= 48);
   for (const id of [
     "pressure-pt","pressure-pdt","pressure-pg","pressure-ps",
     "temperature-te-rtd","temperature-te-tc","level-lt-radar","level-lt-dp",
@@ -127,6 +127,28 @@ test("priority records load reviewed Arabic technical explanations without chang
     assert.ok(record.arabicTechnical, "missing Arabic technical fields "+id);
     for (const key of ["principle","components","inspection","faults","safety"]) {
       assert.ok(record.arabicTechnical[key]?.trim().length >= 70, id+" missing detailed Arabic field "+key);
+    }
+  }
+});
+
+
+test("second Arabic technical batch covers field-critical devices and assemblies", () => {
+  const layer=sandbox.window.InstrumentationArabicTechnicalContent;
+  assert.ok(layer.translatedRecordCount >= 48);
+  for(const id of [
+    "pressure-psh-psl","pressure-dpg","pressure-vac",
+    "temperature-tt","temperature-tw","temperature-ts","temperature-ir",
+    "level-lt-gwr","level-lt-ult","level-ls-float","level-ls-vib","level-lg",
+    "flow-ft-vortex","flow-ft-turb","flow-ft-ult","flow-ft-dp",
+    "analysis-ait-ph","analysis-ait-cond","analysis-ait-o2",
+    "switches-dpsw","switches-pickup","valves-aov","piping-flg-wn",
+    "mechanical-pump-cent","bolting-stud-b7m","bolting-nut-2h",
+    "automation-ai","automation-di-do"
+  ]) {
+    const record=records.find(item=>item.id===id);
+    assert.ok(record?.arabicTechnical, "missing Arabic coverage: "+id);
+    for(const key of ["principle","components","inspection","faults","safety"]) {
+      assert.ok(record.arabicTechnical[key]?.trim().length>=70,id+" incomplete "+key);
     }
   }
 });

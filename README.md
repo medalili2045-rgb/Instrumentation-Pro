@@ -154,3 +154,12 @@ These are general educational playbooks, not model-specific work instructions. N
 - In Arabic mode, records not yet translated are explicitly marked as showing the original English text instead of silently presenting English as Arabic.
 - Added the layer to the PWA cache, offline asset validation and Android web bundle; cache key is now instr-pro-v3.11.0.
 - This is a first priority bilingual batch, not a claim that all 127 records are fully translated or manufacturer-specific. Model ratings, terminal assignments and exact procedures remain subject to exact datasheets and approved project documents.
+
+
+## Release follow-up — v1.9.1 expanded Arabic technical layer
+
+- Extended the reviewed Arabic technical layer from 20 to 48 records across pressure switches and DP gauges, vacuum instruments, temperature transmitters/thermowells/switches/IR pyrometers, guided-wave and ultrasonic level, float/fork switches, vortex/turbine/ultrasonic/DP flow, pH/conductivity/oxygen analysis, speed pickups, pneumatic actuators, weld-neck flanges, centrifugal pumps, bolting grades/nuts and PLC I/O.
+- Each newly translated record includes the operating principle, principal components, inspection points, common fault patterns and safety boundaries.
+- Preserved model-specific values, order codes and wiring details as unfilled unless supported by exact documentation. Added no universal voltage, pressure, torque or test interval.
+- Service Worker cache key updated to instr-pro-v3.12.0. The new batch is covered by the existing Arabic enrichment tests.
+- The 48 translated records are a growing subset of the 127-record catalogue; remaining records still need the same review and bilingual treatment.
