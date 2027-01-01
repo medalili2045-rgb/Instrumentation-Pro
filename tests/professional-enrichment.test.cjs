@@ -54,7 +54,22 @@ test("priority field instruments include detailed bilingual component labels", (
     ["valves-pos", 6, "I/P transducer"],
     ["piping-flange-joint", 5, "Stud bolts"],
     ["bolting-stud-b7", 4, "Grade / heat identification"],
-    ["automation-plc", 6, "CPU"]
+    ["automation-plc", 6, "CPU"],
+    ["flow-fe-orifice", 6, "Orifice plate body"],
+    ["flow-ft-coriolis", 5, "Measuring tube(s)"],
+    ["switches-px-cap", 4, "Sensing electrode"],
+    ["switches-px-photo", 4, "Emitter / light source"],
+    ["level-ls-vib", 4, "Vibrating fork tines"],
+    ["valves-cv-bfly", 5, "Disc"],
+    ["valves-cv-gate", 5, "Gate / wedge"],
+    ["valves-cv-check", 4, "Disc / flap / ball"],
+    ["piping-flg-wn", 5, "Weld neck"],
+    ["piping-flg-bl", 4, "Blind flange body"],
+    ["piping-gsk-sw", 5, "Metal winding"],
+    ["analysis-gd", 5, "Sensor element"],
+    ["analysis-ait-ph", 5, "Glass measuring electrode"],
+    ["automation-ao", 4, "Output channel"],
+    ["automation-barrier", 4, "Field-side terminals"]
   ];
   for (const [id, minimum, label] of expectations) {
     const record = byId(id);
@@ -87,7 +102,7 @@ test("priority comparisons distinguish similar measurement principles", () => {
 });
 
 test("curated images carry traceable source, caption and licence metadata", () => {
-  for (const id of ["pressure-pg", "valves-fcv", "switches-px-ind", "flow-ft-mag",
+  for (const id of ["pressure-pg", "pressure-pdt", "valves-fcv", "switches-px-ind", "flow-ft-mag", "flow-ft-coriolis", "flow-fe-orifice", "temperature-te-tc",
     "piping-flange-joint", "mechanical-pump-cent"]) {
     const record = byId(id);
     assert.ok(record.photos.length > 0, "missing curated visual: " + id);
@@ -106,6 +121,25 @@ test("manufacturer and standards links are retained as labelled references", () 
     assert.ok(record.manufacturerPages.length > 0, "missing manufacturer/standard links: " + id);
     for (const [, url] of record.manufacturerPages) assert.match(url, /^https:\/\//);
   }
+});
+
+test("common mechanical and electrical part names are translated when mapped", () => {
+  const partMap = [
+    ["body", "جسم الجهاز"], ["shaft", "العمود"], ["cable gland", "جلاند الكابل"],
+    ["terminal box", "صندوق أطراف التوصيل"], ["studs", "مسامير الربط الملولبة"],
+    ["nuts", "الصواميل"], ["washers", "الوردات"], ["gearbox", "علبة التروس"],
+    ["coalescing filter", "مرشح تجميعي"], ["backplane", "اللوحة الخلفية"]
+  ];
+  for (const [source, expected] of partMap) {
+    assert.equal(enrichment.translatePart(source), expected, "missing Arabic part label: " + source);
+  }
+});
+
+test("additional photos are correctly typed as family or application visuals", () => {
+  assert.equal(byId("pressure-pdt").photos.at(-1).kind, "product-family");
+  assert.equal(byId("temperature-te-tc").photos.at(-1).kind, "application");
+  assert.equal(byId("flow-ft-coriolis").photos.at(-1).kind, "product-family");
+  assert.equal(byId("flow-fe-orifice").photos.at(-1).kind, "specific-model");
 });
 
 test("simplified instrument bubble is not mislabelled as an official ISA drawing", () => {
