@@ -18,7 +18,7 @@
 <div class="quick-stats"><span><b id="deviceCount">0</b><small data-i18n="devicesCount">جهاز</small></span><span><b id="tagCount">0</b><small data-i18n="tagsCount">رمز</small></span><span><b>4–20</b><small data-i18n="maLoop">mA Loop</small></span><span><b>AR / EN</b><small data-i18n="languages">لغتان</small></span></div>
 </section>
 <nav id="nav" aria-label="Main navigation">
-<button class="active" data-tab="home" data-i18n="navHome">الرئيسية</button><button data-tab="devices" data-i18n="navDevices">الأجهزة</button><button data-tab="catalogue" data-pro-i18n="catalogue">الموسوعة التقنية</button><button data-tab="calculators" data-i18n="navCalc">الحاسبات</button><button data-tab="fieldlab" data-lab-text="navCal">المعايرة والمختبر</button><button data-tab="pid" data-i18n="navPid">P&ID</button><button data-tab="faults" data-i18n="navFaults">الأعطال</button><button data-tab="training" data-i18n="navTraining">التدريب</button><button data-tab="checklist" data-i18n="navChecklist">قائمة الفحص</button><button data-tab="visuals">الصور والمخططات</button><button data-tab="fieldguides" data-guide-ar="الأدلة الميدانية" data-guide-en="Field Guides">الأدلة الميدانية</button><button data-tab="references" data-i18n="navRefs">المراجع</button><button data-tab="vayron" data-observer-ar="مراقب Vayron" data-observer-en="Vayron Observer">مراقب Vayron</button>
+<button data-tab="workpack" data-wp-ar="ملف المشروع" data-wp-en="Workpack">ملف المشروع</button><button class="active" data-tab="home" data-i18n="navHome">الرئيسية</button><button data-tab="devices" data-i18n="navDevices">الأجهزة</button><button data-tab="catalogue" data-pro-i18n="catalogue">الموسوعة التقنية</button><button data-tab="calculators" data-i18n="navCalc">الحاسبات</button><button data-tab="fieldlab" data-lab-text="navCal">المعايرة والمختبر</button><button data-tab="pid" data-i18n="navPid">P&ID</button><button data-tab="faults" data-i18n="navFaults">الأعطال</button><button data-tab="training" data-i18n="navTraining">التدريب</button><button data-tab="checklist" data-i18n="navChecklist">قائمة الفحص</button><button data-tab="visuals">الصور والمخططات</button><button data-tab="fieldguides" data-guide-ar="الأدلة الميدانية" data-guide-en="Field Guides">الأدلة الميدانية</button><button data-tab="references" data-i18n="navRefs">المراجع</button><button data-tab="vayron" data-observer-ar="مراقب Vayron" data-observer-en="Vayron Observer">مراقب Vayron</button>
 </nav>
 <section id="home" class="view active">
 <div class="section-head"><div><small data-i18n="knowledgeCenter">KNOWLEDGE CENTER</small><h2 data-i18n="homeHeading">اختر مجال العمل</h2></div><span class="tag" data-i18n="bilingualTag">ARABIC / ENGLISH</span></div>
@@ -138,7 +138,98 @@
 <div class="observer-actions"><button type="button" data-observer-action="export" data-observer-ar="تصدير ملف الملاحظات JSON" data-observer-en="Export observations JSON">تصدير ملف الملاحظات JSON</button><button type="button" data-observer-action="clear" data-observer-ar="إيقاف ومسح الملاحظات" data-observer-en="Stop and clear observations">إيقاف ومسح الملاحظات</button></div>
 <p class="observer-warning" data-observer-ar="لا يوجد اتصال حي مع Vayron في هذه النسخة. يتم التصدير يدوياً إلى ملف فقط. لا يوجد تدريب آلي أو تعديل للأوزان أو استيراد تلقائي للمعرفة. يلزم نقل الملف ومراجعته يدوياً داخل مستودع Vayron قبل أي استخدام." data-observer-en="This release has no live Vayron connection. It exports a file manually only. There is no automatic training, weight update or knowledge import. The file must be transferred and manually reviewed inside the Vayron repository before any use.">لا يوجد اتصال حي مع Vayron في هذه النسخة. يتم التصدير يدوياً إلى ملف فقط. لا يوجد تدريب آلي أو تعديل للأوزان أو استيراد تلقائي للمعرفة. يلزم نقل الملف ومراجعته يدوياً داخل مستودع Vayron قبل أي استخدام.</p>
 </div></section>
+<section id="workpack" class="view">
+  <div class="section-head"><div><small>FIELD ENGINEERING • COMMISSIONING DOSSIER</small><h2 data-wp-ar="ملف المشروع الميداني" data-wp-en="Field Workpack">ملف المشروع الميداني</h2><p class="muted" data-wp-ar="سجل موحد للأجهزة والحلقات والتحقق من المعايرة والملاحظات." data-wp-en="A unified dossier for instrument assets, loop checks, calibration verification and punch items.">سجل موحد للأجهزة والحلقات والتحقق من المعايرة والملاحظات.</p></div><span class="tag">LOCAL • AR / EN</span></div>
+  <div class="workpack-safety"><strong data-wp-ar="تنبيه السلامة وحدود الاستخدام" data-wp-en="Safety and scope">تنبيه السلامة وحدود الاستخدام</strong><p data-wp-ar="هذا سجل توثيق وتدريب محلي فقط، وليس شهادة معايرة معتمدة أو إذناً بالعمل. لا تنفذ فحصاً على عملية حية أو وظيفة حماية دون تصريح وعزل LOTO وإجراء الموقع ودليل الموديل وإشراف مؤهل. لا تُدخل معلومات سرية أو بيانات تشغيل حساسة." data-wp-en="This is a local documentation and training log, not an approved calibration certificate or work authorization. Never test live process equipment or protective functions without permits, LOTO, site procedures, the exact model manual and qualified supervision. Do not enter confidential or sensitive process data.">هذا سجل توثيق وتدريب محلي فقط، وليس شهادة معايرة معتمدة أو إذناً بالعمل. لا تنفذ فحصاً على عملية حية أو وظيفة حماية دون تصريح وعزل LOTO وإجراء الموقع ودليل الموديل وإشراف مؤهل. لا تُدخل معلومات سرية أو بيانات تشغيل حساسة.</p></div>
+  <form id="wpMetaForm" class="workpack-meta">
+    <label><span data-wp-ar="اسم المشروع" data-wp-en="Project">اسم المشروع</span><input name="project" maxlength="120" data-wp-placeholder-ar="مثال: وحدة المعالجة" data-wp-placeholder-en="e.g. Process unit"></label>
+    <label><span data-wp-ar="المنطقة / الوحدة" data-wp-en="Area / Unit">المنطقة / الوحدة</span><input name="area" maxlength="120" data-wp-placeholder-ar="Area / Unit" data-wp-placeholder-en="Area / Unit"></label>
+    <label><span data-wp-ar="أعدّه" data-wp-en="Prepared by">أعدّه</span><input name="preparedBy" maxlength="120"></label>
+  </form>
+  <div class="workpack-toolbar">
+    <button type="button" id="wpExportJSON" class="primary" data-wp-ar="تصدير نسخة JSON" data-wp-en="Export JSON backup">تصدير نسخة JSON</button>
+    <button type="button" id="wpExportCSV" class="ghost" data-wp-ar="تصدير CSV" data-wp-en="Export CSV">تصدير CSV</button>
+    <button type="button" id="wpPrint" class="ghost" data-wp-ar="طباعة الملف" data-wp-en="Print workpack">طباعة الملف</button>
+  </div>
+  <p id="wpStatus" class="workpack-status" role="status" aria-live="polite" data-wp-ar="يتم حفظ السجلات محلياً على هذا الجهاز." data-wp-en="Records are stored locally on this device.">يتم حفظ السجلات محلياً على هذا الجهاز.</p>
+
+  <div class="workpack-grid">
+    <article class="workpack-panel">
+      <div class="workpack-panel-head"><h3 data-wp-ar="01 · سجل الأجهزة والأصول" data-wp-en="01 · Instrument / Asset Register">01 · سجل الأجهزة والأصول</h3><span id="wpCount-assets" class="tag">0</span></div>
+      <p class="muted" data-wp-ar="اربط Tag بالخدمة والموقع والإشارة والموديل." data-wp-en="Link a tag to its service, location, signal and model.">اربط Tag بالخدمة والموقع والإشارة والموديل.</p>
+      <form id="wpAssetForm" class="workpack-form">
+        <label><span>Tag *</span><input name="tag" required maxlength="80" placeholder="PT-101"></label>
+        <label><span data-wp-ar="وصف الخدمة *" data-wp-en="Service description *">وصف الخدمة *</span><input name="description" required maxlength="160"></label>
+        <label><span data-wp-ar="المنطقة / الموقع" data-wp-en="Area / Location">المنطقة / الموقع</span><input name="area" maxlength="100"></label>
+        <label><span data-wp-ar="نوع الإشارة" data-wp-en="Signal">نوع الإشارة</span><input name="signal" maxlength="80" placeholder="4–20 mA / HART"></label>
+        <label><span data-wp-ar="المدى والوحدة" data-wp-en="Range and unit">المدى والوحدة</span><input name="range" maxlength="100" placeholder="0–10 bar"></label>
+        <label><span data-wp-ar="الشركة المصنعة" data-wp-en="Manufacturer">الشركة المصنعة</span><input name="manufacturer" maxlength="100"></label>
+        <label><span>Model</span><input name="model" maxlength="100"></label>
+        <label><span>Serial No.</span><input name="serial" maxlength="100"></label>
+        <button class="primary" type="submit" data-wp-ar="إضافة إلى السجل" data-wp-en="Add to register">إضافة إلى السجل</button>
+      </form>
+      <div id="wpList-assets" class="workpack-record-list"></div>
+    </article>
+
+    <article class="workpack-panel">
+      <div class="workpack-panel-head"><h3 data-wp-ar="02 · فحص حلقة القياس Loop Check" data-wp-en="02 · Loop Check Record">02 · فحص حلقة القياس Loop Check</h3><span id="wpCount-loopChecks" class="tag">0</span></div>
+      <p class="muted" data-wp-ar="وثّق المسار المتوقع والملاحظ والنتيجة لكل حلقة." data-wp-en="Document the intended path, observed state and outcome for each loop.">وثّق المسار المتوقع والملاحظ والنتيجة لكل حلقة.</p>
+      <form id="wpLoopForm" class="workpack-form">
+        <label><span>Tag *</span><input name="tag" required maxlength="80" placeholder="LT-101"></label>
+        <label><span>Loop ID *</span><input name="loopId" required maxlength="80"></label>
+        <label><span data-wp-ar="نوع الإشارة *" data-wp-en="Signal type *">نوع الإشارة *</span><select name="signalType" required><option value="">—</option><option>AI</option><option>AO</option><option>DI</option><option>DO</option><option>RTD</option><option>HART</option><option>Fieldbus</option><option>Other</option></select></label>
+        <label><span data-wp-ar="المصدر / From" data-wp-en="Source / From">المصدر / From</span><input name="source" maxlength="120" placeholder="Field transmitter"></label>
+        <label><span data-wp-ar="الوجهة / To" data-wp-en="Destination / To">الوجهة / To</span><input name="destination" maxlength="120" placeholder="DCS AI channel"></label>
+        <label><span data-wp-ar="المتوقع" data-wp-en="Expected">المتوقع</span><input name="expected" maxlength="120"></label>
+        <label><span data-wp-ar="الملاحظ" data-wp-en="Observed">الملاحظ</span><input name="observed" maxlength="120"></label>
+        <label><span data-wp-ar="النتيجة" data-wp-en="Result">النتيجة</span><select name="result"><option value="hold" data-wp-option-ar="لم يُختبر / Hold" data-wp-option-en="Not tested / Hold">لم يُختبر / Hold</option><option value="pass" data-wp-option-ar="مطابق / Pass" data-wp-option-en="Pass">مطابق / Pass</option><option value="fail" data-wp-option-ar="غير مطابق / Fail" data-wp-option-en="Fail">غير مطابق / Fail</option></select></label>
+        <label class="full"><span data-wp-ar="ملاحظات" data-wp-en="Notes">ملاحظات</span><textarea name="notes" rows="2" maxlength="500"></textarea></label>
+        <button class="primary" type="submit" data-wp-ar="حفظ فحص الحلقة" data-wp-en="Save loop check">حفظ فحص الحلقة</button>
+      </form>
+      <div id="wpList-loopChecks" class="workpack-record-list"></div>
+    </article>
+
+    <article class="workpack-panel">
+      <div class="workpack-panel-head"><h3 data-wp-ar="03 · التحقق من المعايرة بخمس نقاط" data-wp-en="03 · Five-point Calibration Verification">03 · التحقق من المعايرة بخمس نقاط</h3><span id="wpCount-calibrations" class="tag">0</span></div>
+      <p class="muted" data-wp-ar="أدخل السماحية المعتمدة من المستند الصحيح بنفس وحدة القياس؛ لا توجد سماحية افتراضية." data-wp-en="Enter the approved tolerance from the correct document in the same engineering unit; no default tolerance is assumed.">أدخل السماحية المعتمدة من المستند الصحيح بنفس وحدة القياس؛ لا توجد سماحية افتراضية.</p>
+      <form id="wpCalibrationForm" class="workpack-form">
+        <label><span>Tag *</span><input name="tag" required maxlength="80" placeholder="PT-101"></label>
+        <label><span data-wp-ar="الوحدة الهندسية *" data-wp-en="Engineering unit *">الوحدة الهندسية *</span><input name="unit" required maxlength="30" placeholder="bar"></label>
+        <label><span>LRV *</span><input name="lrv" type="number" step="any" required></label>
+        <label><span>URV *</span><input name="urv" type="number" step="any" required></label>
+        <label><span data-wp-ar="السماحية (بنفس الوحدة) *" data-wp-en="Tolerance (same unit) *">السماحية (بنفس الوحدة) *</span><input name="tolerance" type="number" min="0" step="any" required></label>
+        <label><span data-wp-ar="المرجع المعاير المستخدم *" data-wp-en="Reference standard used *">المرجع المعاير المستخدم *</span><input name="reference" required maxlength="160"></label>
+        <div class="workpack-point-grid">
+          <label><span>0%</span><input name="point0" type="number" step="any" required></label>
+          <label><span>25%</span><input name="point1" type="number" step="any" required></label>
+          <label><span>50%</span><input name="point2" type="number" step="any" required></label>
+          <label><span>75%</span><input name="point3" type="number" step="any" required></label>
+          <label><span>100%</span><input name="point4" type="number" step="any" required></label>
+        </div>
+        <label class="full"><span data-wp-ar="ملاحظة As-left (اختياري)" data-wp-en="As-left note (optional)">ملاحظة As-left (اختياري)</span><textarea name="asLeft" rows="2" maxlength="500"></textarea></label>
+        <div id="wpCalibrationPreview" class="workpack-preview full" aria-live="polite"><p class="workpack-empty">أدخل بيانات الاختبار لعرض النتائج.</p></div>
+        <button class="primary" type="submit" data-wp-ar="حفظ سجل التحقق" data-wp-en="Save verification record">حفظ سجل التحقق</button>
+      </form>
+      <div id="wpList-calibrations" class="workpack-record-list"></div>
+    </article>
+
+    <article class="workpack-panel">
+      <div class="workpack-panel-head"><h3 data-wp-ar="04 · قائمة الملاحظات Punch List" data-wp-en="04 · Punch / Defect List">04 · قائمة الملاحظات Punch List</h3><span id="wpCount-punchItems" class="tag">0</span></div>
+      <p class="muted" data-wp-ar="تابع النواقص والملاحظات حتى الإغلاق والتسليم." data-wp-en="Track outstanding findings through closure and handover.">تابع النواقص والملاحظات حتى الإغلاق والتسليم.</p>
+      <form id="wpPunchForm" class="workpack-form">
+        <label><span>Tag</span><input name="tag" maxlength="80"></label>
+        <label><span data-wp-ar="الأولوية" data-wp-en="Severity">الأولوية</span><select name="severity"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option><option value="critical">Critical</option></select></label>
+        <label class="full"><span data-wp-ar="وصف الملاحظة *" data-wp-en="Finding *">وصف الملاحظة *</span><textarea name="finding" required rows="3" maxlength="700"></textarea></label>
+        <label class="full"><span data-wp-ar="الإجراء المقترح" data-wp-en="Proposed action">الإجراء المقترح</span><textarea name="action" rows="2" maxlength="500"></textarea></label>
+        <label><span data-wp-ar="حالة البند" data-wp-en="Item status">حالة البند</span><select name="itemStatus"><option value="open">Open</option><option value="in-progress">In progress</option><option value="closed">Closed</option></select></label>
+        <button class="primary" type="submit" data-wp-ar="إضافة الملاحظة" data-wp-en="Add punch item">إضافة الملاحظة</button>
+      </form>
+      <div id="wpList-punchItems" class="workpack-record-list"></div>
+    </article>
+  </div>
+  <p class="workpack-footnote" data-wp-ar="النتائج المحفوظة وسجلات الفحص توثيق محلي قابل للتصدير والمراجعة فقط. لا تمثل شهادة معايرة أو قبولاً من العميل أو تصريح تشغيل." data-wp-en="Saved results and inspection logs are local records for export and review only. They are not calibration certificates, client acceptance or operating authorization.">النتائج المحفوظة وسجلات الفحص توثيق محلي قابل للتصدير والمراجعة فقط. لا تمثل شهادة معايرة أو قبولاً من العميل أو تصريح تشغيل.</p>
+</section>
 <footer><b>Instrumentation Pro</b><span data-i18n="footerText">مرجع تعليمي ثنائي اللغة · راجع دليل الموديل وإجراءات الموقع</span><span>v1.8.0</span></footer>
-</main><script src="app.js"></script><script src="field-lab-core.js"></script><script src="extended-instruments.js"></script><script src="field-lab.js"></script><script src="advanced-calculators.js"></script><script src="field-guides.js"></script><script src="visual-library.js"></script><script src="engineering-visuals.js"></script><script src="vayron-observer.js"></script><script src="professional-catalogue-data.js"></script><script src="professional-enrichment.js"></script><script src="professional-arabic-enrichment.js"></script><script src="professional-catalogue.js"></script>
+</main><script src="app.js"></script><script src="field-lab-core.js"></script><script src="extended-instruments.js"></script><script src="field-lab.js"></script><script src="advanced-calculators.js"></script><script src="field-guides.js"></script><script src="visual-library.js"></script><script src="engineering-visuals.js"></script><script src="vayron-observer.js"></script><script src="professional-catalogue-data.js"></script><script src="professional-enrichment.js"></script><script src="professional-arabic-enrichment.js"></script><script src="professional-catalogue.js"></script><script src="field-workpack-core.js"></script><script src="field-workpack.js"></script>
 <dialog id="recordDialog" class="record-dialog" aria-labelledby="recordDialogTitle"><div class="record-dialog-top"><strong id="recordDialogTitle">التفاصيل الفنية</strong><button type="button" id="recordDialogClose" class="record-dialog-close" aria-label="إغلاق">×</button></div><div id="recordDialogContent" class="record-dialog-content"></div></dialog>
 </body></html>

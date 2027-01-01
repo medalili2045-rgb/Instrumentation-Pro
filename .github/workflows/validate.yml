@@ -18,6 +18,8 @@ jobs:
       - name: Check JavaScript syntax
         run: |
           node --check app.js
+          node --check field-workpack-core.js
+          node --check field-workpack.js
           node --check field-lab-core.js
           node --check field-lab.js
           node --check extended-instruments.js
@@ -58,6 +60,8 @@ jobs:
             './visual-library.js',
             './engineering-visuals.js',
             './vayron-observer.js',
+            './field-workpack-core.js',
+            './field-workpack.js',
             './professional-catalogue-data.js',
             './professional-enrichment.js',
             './professional-arabic-enrichment.js',
