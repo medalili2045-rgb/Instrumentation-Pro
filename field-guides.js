@@ -894,6 +894,8 @@ if (typeof module !== "undefined" && module.exports) module.exports = FIELD_GUID
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
   })[char]);
   const currentLang = () => document.documentElement.lang === "en" ? "en" : "ar";
+  let activeGuideId = null;
+  document.getElementById("recordDialog")?.addEventListener("close", () => { activeGuideId = null; });
   const openGuide = id => {
     const guide = FIELD_GUIDES.find(item => item.id === id);
     const dialog = document.getElementById("recordDialog");
@@ -901,6 +903,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = FIELD_GUID
     const title = document.getElementById("recordDialogTitle");
     if (!guide || !dialog || !content || typeof dialog.showModal !== "function") return;
     const lang = currentLang();
+    activeGuideId = id;
     const sources = (guide.sources || []).map(source =>
       '<a href="' + escapeHtml(source.url) + '" target="_blank" rel="noopener noreferrer">' +
       escapeHtml(source.title) + ' ↗</a>'
@@ -969,7 +972,11 @@ if (typeof module !== "undefined" && module.exports) module.exports = FIELD_GUID
 
   search.addEventListener("input", render);
   if (typeof MutationObserver !== "undefined") {
-    new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+    new MutationObserver(() => {
+      render();
+      const content = document.getElementById("recordDialogContent");
+      if (activeGuideId && content?.dataset.contentType === "field-guide") openGuide(activeGuideId);
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
   }
   render();
 })();
