@@ -114,7 +114,7 @@ test("priority records load reviewed Arabic technical explanations without chang
     { filename: "professional-arabic-enrichment.js" }
   );
   const layer = sandbox.window.InstrumentationArabicTechnicalContent;
-  assert.ok(layer && layer.translatedRecordCount >= 48);
+  assert.ok(layer && layer.translatedRecordCount >= 76);
   for (const id of [
     "pressure-pt","pressure-pdt","pressure-pg","pressure-ps",
     "temperature-te-rtd","temperature-te-tc","level-lt-radar","level-lt-dp",
@@ -144,6 +144,26 @@ test("second Arabic technical batch covers field-critical devices and assemblies
     "switches-dpsw","switches-pickup","valves-aov","piping-flg-wn",
     "mechanical-pump-cent","bolting-stud-b7m","bolting-nut-2h",
     "automation-ai","automation-di-do"
+  ]) {
+    const record=records.find(item=>item.id===id);
+    assert.ok(record?.arabicTechnical, "missing Arabic coverage: "+id);
+    for(const key of ["principle","components","inspection","faults","safety"]) {
+      assert.ok(record.arabicTechnical[key]?.trim().length>=70,id+" incomplete "+key);
+    }
+  }
+});
+
+
+test("valve, piping, mechanical and bolting Arabic references are complete", () => {
+  const layer=sandbox.window.InstrumentationArabicTechnicalContent;
+  assert.ok(layer.translatedRecordCount >= 76);
+  for(const id of [
+    "valves-cv-globe","valves-cv-ball","valves-cv-gate","valves-cv-check",
+    "valves-cv-prv","valves-cv-psv","valves-cv-sol","valves-mov",
+    "piping-flg-so","piping-flg-bl","piping-gsk-sw","piping-gsk-rtj","piping-str","piping-trap",
+    "mechanical-pump-pd","mechanical-comp-recip","mechanical-comp-screw","mechanical-motor","mechanical-gearbox","mechanical-hx-st",
+    "bolting-stud-l7","bolting-stud-b16","bolting-stud-b8","bolting-nut-4",
+    "bolting-bolt-f3125","bolting-washer-f436","bolting-anchor","bolting-bolt-types"
   ]) {
     const record=records.find(item=>item.id===id);
     assert.ok(record?.arabicTechnical, "missing Arabic coverage: "+id);
