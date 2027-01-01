@@ -143,6 +143,7 @@
     if (Core.normalize(q).length < 2) {
       host.classList.add("hidden");
       host.innerHTML = "";
+      host.classList.remove("global-search-open");
       count.textContent = "";
       return;
     }
@@ -150,6 +151,7 @@
     if (!results.length) {
       count.textContent = isEnglish() ? "No matches in the indexed reference." : "لا توجد نتائج مطابقة في المرجع المفهرس.";
       host.innerHTML = "";
+      host.classList.add("global-search-open");
       host.classList.remove("hidden");
       return;
     }
@@ -172,6 +174,7 @@
     count.textContent = isEnglish()
       ? results.length + " matches across " + groups.length + " knowledge areas"
       : results.length + " نتيجة عبر " + groups.length + " مجالات معرفية";
+    host.classList.add("global-search-open");
     host.classList.remove("hidden");
   }
 
