@@ -151,7 +151,11 @@
     html+='</div>';
     const parts=r.detailedParts||[];
     html+='<section class="pro-visual-identification"><div class="pro-visual-heading"><div><h4>'+esc(etr("drawing"))+'</h4><p>'+esc(etr("drawingNote"))+'</p></div><span class="pro-visual-tag">'+esc(r.tag||"")+'</span></div>';
-    html+='<div class="pro-visual-grid"><article class="pro-blueprint">'+(r.drawingSvg||"")+'</article><article class="pro-symbol-card"><h4>'+esc(etr("symbol"))+'</h4>'+(r.symbolSvg||"")+'<p>'+esc(r.symbolIsIsaBubble?etr("tagNote"):etr("equipNote"))+'</p></article></div></section>';
+    html+='<div class="pro-visual-grid"><article class="pro-blueprint">'+(r.drawingSvg||"")+'</article><article class="pro-symbol-card"><h4>'+esc(etr("symbol"))+'</h4>'+(r.symbolSvg||"")+'<p>'+esc(r.symbolIsIsaBubble?etr("tagNote"):etr("equipNote"))+'</p></article></div>';
+    if(r.drawingConcept){
+      html+='<div class="pro-drawing-concept"><b>'+(lang()==="ar"?"مسار العمل / مبدأ الرسم":"Operating path / drawing concept")+'</b><p>'+esc(r.drawingConcept[lang()]||r.drawingConcept.en||"")+'</p></div>';
+    }
+    html+='</section>';
     if(parts.length){
       html+='<section class="pro-parts-section"><div class="pro-subheading"><h4>'+esc(etr("parts"))+'</h4><span>'+parts.length+' '+(lang()==="ar"?"جزء":"parts")+'</span></div><div class="pro-parts-grid">';
       html+=parts.map(part=>'<article class="pro-part-card"><span class="pro-part-number">'+esc(part.number)+'</span><div class="pro-part-name"><b>'+esc(part.ar||etr("notTranslated"))+'</b><small>'+esc(part.en)+'</small></div><div class="pro-part-function"><p>'+esc(lang()==="ar"?(part.functionAr||part.functionEn||""):part.functionEn||part.functionAr||"")+'</p></div></article>').join("");
