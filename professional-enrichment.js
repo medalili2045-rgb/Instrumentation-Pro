@@ -1260,8 +1260,13 @@
     r.symbolIsIsaBubble=["pressure","temperature","level","flow","analysis","switches"].includes(r.category);
     r.manufacturerPages=manufacturerPages[r.id]||[];
     const photoCandidates=[...(r.photos||[]),...inlinePhotos,...(photos[r.id]||[])];
-    const seenPhotoUrls=new Set();
-    r.photos=photoCandidates.filter(photo=>photo&&typeof photo.url==="string"&&!seenPhotoUrls.has(photo.url)&&seenPhotoUrls.add(photo.url));
+    const seenPhotoRecords=new Set();
+    r.photos=photoCandidates.filter(photo=>{
+      if(!photo||typeof photo.url!=="string")return false;
+      const identity=[photo.url,photo.sourceUrl||"",photo.source||"",photo.kind||""].join("|");
+      if(seenPhotoRecords.has(identity))return false;
+      seenPhotoRecords.add(identity);return true;
+    });
     r.visualSearchTerms=[r.name?.en,r.tag,...(r.models||[])].filter(Boolean).join(" ");
     r.recordCompleteness={namedParts:r.detailedParts.filter(p=>p.ar).length,partsTotal:r.detailedParts.length,hasPhoto:r.photos.length>0,hasModelPages:r.manufacturerPages.length>0||r.references.length>0,hasComparison:!!r.comparisonNote||r.relatedIds.length>0};
     return r;
