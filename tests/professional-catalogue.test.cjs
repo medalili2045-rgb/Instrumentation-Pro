@@ -310,6 +310,18 @@ test("official manufacturer product photos are labelled and traceable to their p
 });
 
 
+test("new specialist profiles include model-labelled manufacturer photographs",()=>{
+  for(const [id,host] of [
+    ["pressure-ps","danfoss.com"],["level-ls-vib","endress.com"],["flow-ft-ult","endress.com"],
+    ["level-ls-float","endress.com"],["level-ls-cap","endress.com"],["flow-ft-thermal","sierrainstruments.com"]
+  ]){
+    const record=records.find(item=>item.id===id);assert.ok(record,id+" missing");
+    const photo=record.photos.find(item=>item.kind==="specific-model"&&item.sourceUrl.includes(host));
+    assert.ok(photo,"missing model-labelled manufacturer photo for "+id);
+    assert.ok(photo.url.startsWith("https://")&&photo.alt&&photo.caption&&photo.license);
+  }
+});
+
 test("manufacturer image metadata is kept in photo galleries, not rendered as device components", () => {
   vm.runInContext(
     fs.readFileSync(path.join(__dirname, "../professional-enrichment.js"), "utf8"),
