@@ -1,0 +1,30 @@
+/* Unified multi-domain search */
+#unifiedSearchResults.global-search-open{display:block;max-height:min(64vh,680px);overflow:auto;padding:2px 2px 8px}
+.global-search-group{margin:10px 0 16px}
+.global-search-group>h3{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px 8px;padding-bottom:7px;border-bottom:1px solid var(--line);color:var(--cyan);font-size:12px}
+.global-search-group>h3 span{color:var(--muted);font-size:10px}
+.global-search-items{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+.global-search-hit{min-width:0;min-height:100px}
+.global-search-hit .pro-result-model{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;line-height:1.65}
+.global-search-hit:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.global-detail-section{margin:14px 0;padding:13px;background:#0b1926;border:1px solid var(--line);border-radius:10px}
+.global-detail-section h4{margin:0 0 8px;color:var(--cyan);font-size:13px}
+.global-detail-section p,.global-detail-section li{font-size:12px;line-height:1.85;color:var(--text)}
+.global-detail-section ul{padding-inline-start:22px;margin:8px 0}
+.global-detail-section li{padding:3px 0;color:#c7d3dc}
+.global-detail-warning{margin:14px 0;padding:12px;border:1px solid #725b36;border-inline-start:3px solid var(--gold);border-radius:9px;background:#282116}
+.global-detail-warning b{color:var(--gold);font-size:12px}
+.global-detail-warning p{margin:5px 0 0;color:#e4d6b9;font-size:12px;line-height:1.8}
+.global-detail-links{display:grid;gap:8px;margin-top:8px}
+.global-detail-links a{color:var(--cyan);font-size:12px;overflow-wrap:anywhere}
+.global-detail-fields{display:grid;gap:7px}
+.global-detail-field{display:grid;grid-template-columns:minmax(90px,.35fr) minmax(0,1fr);gap:10px;padding:9px;background:#0b1926;border:1px solid var(--line);border-radius:8px}
+.global-detail-field b{color:var(--cyan);font-size:11px;overflow-wrap:anywhere}
+.global-detail-field span{font-size:11px;line-height:1.7;overflow-wrap:anywhere}
+.global-search-focus{outline:2px solid var(--cyan);outline-offset:3px;transition:outline-color .2s}
+@media(max-width:600px){
+  #unifiedSearchResults.global-search-open{max-height:58vh}
+  .global-search-items{grid-template-columns:minmax(0,1fr)}
+  .global-search-hit{min-height:84px}
+  .global-detail-field{grid-template-columns:minmax(0,1fr);gap:4px}
+}
