@@ -249,3 +249,26 @@ html[dir="ltr"] .guide-section ul{padding:0 0 12px 20px}
  .record-dialog-top{padding-top:max(10px,env(safe-area-inset-top));}
  .record-dialog-content{padding:12px 14px max(22px,env(safe-area-inset-bottom))}
 }
+
+
+/* Field guides open as focused records in the shared modal */
+.field-guide-card{display:flex;flex-direction:column;gap:8px;min-width:0}
+.field-guide-card .guide-card-meta{font-size:11px;color:var(--muted);margin-top:auto}
+.guide-open-button{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:44px;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:#102c3b;color:var(--cyan);font:inherit;font-weight:700;text-align:start}
+.guide-dialog-record{max-width:900px;margin:0 auto}
+.guide-dialog-heading{padding:4px 0 16px;border-bottom:1px solid var(--line)}
+.guide-dialog-heading>small{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:.08em}
+.guide-dialog-heading h2{font-size:clamp(19px,3vw,28px);line-height:1.45;margin:7px 0}
+.guide-dialog-heading p{font-size:13px;line-height:1.9;color:var(--muted);margin:0}
+.guide-dialog-sections{display:grid;gap:12px;margin:16px 0}
+.guide-detail-section{padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.guide-detail-section h3{display:flex;align-items:flex-start;gap:10px;font-size:14px;line-height:1.65;color:var(--cyan);margin:0 0 9px}
+.guide-detail-section h3 span{flex:0 0 auto;font-size:11px;opacity:.7;direction:ltr}
+.guide-detail-section ul{margin:0;padding-inline-start:22px}
+.guide-detail-section li{font-size:12px;line-height:1.95;color:var(--text);padding:3px 0;overflow-wrap:anywhere}
+.guide-warning{padding:14px;border:1px solid #806238;border-radius:11px;background:#292317}
+.guide-warning b{color:var(--gold);font-size:13px}
+.guide-warning p{color:var(--text);font-size:12px;line-height:1.9;margin:6px 0 0}
+.guide-dialog-sources{display:grid;gap:8px;margin-top:16px;padding:14px;border:1px solid var(--line);border-radius:11px}
+.guide-dialog-sources h3{font-size:14px;margin:0 0 4px}
+.guide-dialog-sources a{font-size:12px;line-height:1.7;color:var(--cyan);overflow-wrap:anywhere}
