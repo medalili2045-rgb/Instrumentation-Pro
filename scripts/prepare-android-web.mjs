@@ -9,7 +9,7 @@ const files = [
   "icon-192.png", "icon-512.png", "sw.js", "field-lab-core.js", "field-lab.js",
   "extended-instruments.js", "advanced-calculators.js", "field-guides.js",
   "visual-library.js", "engineering-visuals.js", "vayron-observer.js",
-  "professional-catalogue-data.js", "professional-catalogue.js"
+  "professional-catalogue-data.js", "professional-enrichment.js", "professional-catalogue.js"
 ];
 
 const html = await readFile(resolve(root, "index.html"), "utf8");
