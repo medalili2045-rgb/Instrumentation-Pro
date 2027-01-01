@@ -37,10 +37,21 @@
   const textValue = (v) => typeof v === "string" ? v : (v && typeof v === "object" ? (v[lang()] || v.en || v.ar || "") : "");
   const normalize = (value) => String(value ?? "")
     .normalize("NFKD")
+    .replace(/[\\u0300-\\u036f]/g,"")
     .toLocaleLowerCase()
     .replace(/[\u064B-\u065F\u0670]/g,"")
     .replace(/[^\p{L}\p{N}]+/gu," ")
     .trim();
+
+  const QUERY_SYNONYMS = {
+    "pression":["pressure"], "niveau":["level"], "debit":["flow","flowmeter"],
+    "transmetteur":["transmitter"], "capteur":["sensor"], "vanne":["valve"],
+    "positionneur":["positioner"], "etalonnage":["calibration"], "defaut":["fault","failure"],
+    "panne":["failure","fault"], "diagnostic":["diagnostics"], "courant":["current"],
+    "ضغط":["pressure"], "مستوى":["level"], "تدفق":["flow"], "حرارة":["temperature"],
+    "صمام":["valve"], "معايرة":["calibration"], "عطل":["fault","failure"],
+    "تشخيص":["diagnostics"], "مرسل":["transmitter"]
+  };
 
   function buildIndex() {
     const result = [];
@@ -78,27 +89,36 @@
     })).join(" ");
   }
 
+  function linkedDossierText(record) {
+    return window.InstrumentationTechnicalDossiers?.searchText(record?.id)||"";
+  }
+
   function scoreRecord(record, query) {
     const q=normalize(query);
     if(!q) return 0;
-    const tokens=q.split(" ").filter(Boolean);
+    const tokens=q.split(" ").filter(Boolean).map(token=>({
+      token, variants:[token,...(QUERY_SYNONYMS[token]||[])]
+    }));
     const fields=[
       normalize(record.tag),
       normalize(record.name?.ar), normalize(record.name?.en),
       normalize((record.aliases||[]).join(" ")),
       normalize([...(record.models||[]),...(record.modelCodes||[]),...(record.manufacturers||[]),...(record.partNumbers||[]),...(record.orderCodes||[])].join(" ")),
       normalize([record.principle,record.components,record.inspection,record.faults,record.safety].join(" ")),
-      normalize(linkedDiagnosticText(record))
+      normalize(linkedDiagnosticText(record)),
+      normalize(linkedDossierText(record))
     ];
     if(fields.some(f=>f===q)) return 100;
     let score=0;
-    for(const token of tokens){
-      if(fields[0].split(" ").some(x=>x===token)) score+=14;
-      else if(fields[1].includes(token)||fields[2].includes(token)) score+=10;
-      else if(fields[3].includes(token)) score+=9;
-      else if(fields[4].includes(token)) score+=11;
-      else if(fields[5].includes(token)) score+=2;
-      else if(fields[6].includes(token)) score+=5;
+    for(const item of tokens){
+      const has=field=>item.variants.some(term=>field.includes(term));
+      if(fields[0].split(" ").some(x=>item.variants.includes(x))) score+=14;
+      else if(has(fields[1])||has(fields[2])) score+=10;
+      else if(has(fields[3])) score+=9;
+      else if(has(fields[4])) score+=11;
+      else if(has(fields[5])) score+=2;
+      else if(has(fields[6])) score+=5;
+      else if(has(fields[7])) score+=5;
       else return 0;
     }
     if(fields[0].startsWith(q)) score+=12;
