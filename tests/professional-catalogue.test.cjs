@@ -172,3 +172,17 @@ test("valve, piping, mechanical and bolting Arabic references are complete", () 
     }
   }
 });
+
+
+test("all 127 catalogue records have full Arabic technical base fields", () => {
+  const layer=sandbox.window.InstrumentationArabicTechnicalContent;
+  assert.equal(records.length,127);
+  assert.equal(layer.translatedRecordCount,records.length);
+  assert.equal(new Set(layer.recordIds).size,records.length);
+  for(const record of records) {
+    assert.ok(record.arabicTechnical, "Arabic field coverage missing for "+record.id);
+    for(const key of ["principle","components","inspection","faults","safety"]) {
+      assert.ok(record.arabicTechnical[key]?.trim().length>=70,record.id+" incomplete "+key);
+    }
+  }
+});
