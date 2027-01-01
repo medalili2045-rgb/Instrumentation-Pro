@@ -190,3 +190,11 @@ These are general educational playbooks, not model-specific work instructions. N
 - Added official manufacturer references for Rosemount 3051S high-static pressure, WIKA 232.50/233.50 pressure gauges and datasheet, Rosemount 5408 radar ordering guide, Endress+Hauser Prosonic FMU90 product/manual, Proline Promag P 300 product family, and Fisher FIELDVUE DVC6200 product and Quick Start Guide.
 - Source links identify the product family or exact manual scope; they do not imply that all equipment at a particular site is that model.
 - Updated PWA cache to instr-pro-v3.15.0. Added automated tests for 20 new component breakdowns and official source links.
+
+
+### Official product images — release v2.1.1
+
+- Added manufacturer-hosted product images for Rosemount 3051S, Rosemount 5408, Fisher FIELDVUE DVC6200 and Endress+Hauser Promag P 300.
+- Every image is tagged as a model/product-specific reference, includes a caption describing configuration caveats, and links to its manufacturer product page.
+- Manufacturer-hosted images are loaded remotely; reuse remains subject to each manufacturer's terms and internet access is needed to fetch them. They are not presented as proof that a field-installed device is that exact model.
+- Service Worker cache bumped to instr-pro-v3.16.0 and automated tests now check image attribution and model-source linkage.
