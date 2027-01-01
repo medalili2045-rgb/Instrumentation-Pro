@@ -11,11 +11,12 @@
     pid: { ar: "رموز P&ID", en: "P&ID tags" },
     calculator: { ar: "الحاسبات الهندسية", en: "Engineering calculators" },
     reference: { ar: "المعايير والمراجع", en: "Standards & references" },
+    visual: { ar: "الصور والرسومات الهندسية", en: "Photos & engineering visuals" },
     training: { ar: "التدريب", en: "Training" },
     workpack: { ar: "سجلات المشروع المحلية", en: "Local project records" },
     checklist: { ar: "قوائم الفحص", en: "Checklists" }
   };
-  const typeOrder = ["device","guide","fault","pid","calculator","reference","training","workpack","checklist"];
+  const typeOrder = ["device","guide","fault","pid","calculator","reference","visual","training","workpack","checklist"];
   const isEnglish = () => document.documentElement.lang === "en";
   const label = key => typeLabels[key]?.[isEnglish() ? "en" : "ar"] || key;
   const esc = value => String(value ?? "").replace(/[&<>"']/g, ch => ({
