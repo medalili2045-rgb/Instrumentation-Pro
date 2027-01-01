@@ -1,7 +1,7 @@
 name: Validate Instrumentation Pro
 on:
   push:
-    branches: [main, field-lab-expansion, 'research-field-guides-*', visual-online-library, android-observer-3d-20270101]
+    branches: [main, field-lab-expansion, 'research-field-guides-*', visual-online-library]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -27,7 +27,6 @@ jobs:
           node --check field-guides.js
           node --check visual-library.js
           node --check engineering-visuals.js
-          node --check vayron-observer.js
           node --check professional-catalogue-data.js
           node --check professional-enrichment.js
           node --check professional-arabic-enrichment.js
@@ -62,7 +61,6 @@ jobs:
             './field-guides.js',
             './visual-library.js',
             './engineering-visuals.js',
-            './vayron-observer.js',
             './field-workpack-core.js',
             './field-workpack.js',
             './professional-catalogue-data.js',

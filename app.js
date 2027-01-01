@@ -1,4 +1,5 @@
 "use strict";
+try { globalThis.localStorage?.removeItem("instrumentationpro.vayron-observer.v1"); } catch (_) {}
 const T=(ar,en)=>({ar,en});
 const tr={
 subtitle:T("المرجع العملي للقياس والتحكم الصناعي","Practical industrial measurement & control reference"),

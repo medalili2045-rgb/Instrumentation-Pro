@@ -16,7 +16,7 @@ test("Capacitor project is pinned and targets the Android wrapper app", () => {
 
 test("Android web bundle copies the complete existing technical application", () => {
   const script = fs.readFileSync(path.join(__dirname, "../scripts/prepare-android-web.mjs"), "utf8");
-  for (const file of ["index.html", "styles.css", "app.js", "field-guides.js", "visual-library.js", "engineering-visuals.js", "vayron-observer.js", "icon-192.png", "icon-512.png"]) {
+  for (const file of ["index.html", "styles.css", "app.js", "field-guides.js", "visual-library.js", "engineering-visuals.js", "icon-192.png", "icon-512.png"]) {
     assert.ok(script.includes(file), "missing packaged asset " + file);
   }
 });
