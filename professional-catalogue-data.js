@@ -166,6 +166,24 @@
     references:(r[11]||"").split("|").filter(Boolean).map(url=>({label:sourceLabels[url]||"Manufacturer / standards reference",url}))
   }));
   const photoMap = {
+    "pressure-ps":[
+      {url:"https://designcenter.danfoss.com/_next/image?url=https%3A%2F%2Fassets.danfoss.com%2Fphotos%2Fpreview%2Flatest%2F573061%2FID553531273816-0101.jpg&w=1920&q=75",alt:"Danfoss KP pressure switch",caption:"Danfoss KP pressure switch — manufacturer product photograph",source:"Danfoss official product image",sourceUrl:"https://designcenter.danfoss.com/products/climate-solutions-for-cooling/switches/pressure-switches/kp?tab=products",license:"Official product image; subject to Danfoss website terms",kind:"specific-model"}
+    ],
+    "level-ls-vib":[
+      {url:"https://www.endress.com/__image/a/7345410/k/160944c57bea464bcc48a380ae2f5bd7879b08cb/ar/1-1/w/180/t/jpg/b/ffffff/n/true/fn/FTL51B_with_BT_module.jpg",alt:"Endress+Hauser Liquiphant FTL51B with Bluetooth module",caption:"Liquiphant FTL51B variant — confirm exact electronics and order code",source:"Endress+Hauser official product image",sourceUrl:"https://www.endress.com/en/support-overview/contact-support/support-liquiphant-m-ftl51",license:"Official product image; subject to manufacturer website terms",kind:"specific-model"}
+    ],
+    "flow-ft-ult":[
+      {url:"https://www.endress.com/__image/a/21813/k/4ac372dac3a815a146cd719d8f2af428029fb855/ar/1-1/w/299/t/jpg/b/ffffff/n/true/fn/Proline%20Prosonic%20Flow%2092F%20with%20flange%20connections%20for%20the%20chemical%20and%20petrochemical%20industry%20-%20PP01.jpg",alt:"Endress+Hauser Proline Prosonic Flow 92F inline ultrasonic flowmeter",caption:"Prosonic Flow 92F inline flanged version — verify model variant",source:"Endress+Hauser official product image",sourceUrl:"https://www.endress.com/en/support-overview/contact-support/support-prosonic-flow-92f-inline",license:"Official product image; subject to manufacturer website terms",kind:"specific-model"}
+    ],
+    "level-ls-float":[
+      {url:"https://www.endress.com/__image/a/39022/k/0aea9c0cce9e62f5a1a1dd334fb49ca516556a94/ar/1-1/w/299/t/jpg/b/ffffff/n/true/fn/Liquifloat_FTS20_PP.jpg",alt:"Endress+Hauser Liquifloat FTS20 float level switch",caption:"Liquifloat FTS20 point-level float switch",source:"Endress+Hauser official product image",sourceUrl:"https://www.endress.com/en/support-overview/contact-support/support-liquifloat-t-fts20-ac-dc-pp-csm-5m",license:"Official product image; subject to manufacturer website terms",kind:"specific-model"}
+    ],
+    "level-ls-cap":[
+      {url:"https://www.endress.com/__image/a/38202/k/15b5d1bec87f269fcfaf6c83cbd72b19254d7679/ar/1-1/w/299/t/jpg/b/ffffff/n/true/fn/Liquicap_FTI51_aluminium_PP_1.jpg",alt:"Endress+Hauser Liquicap M FTI51 capacitive level switch",caption:"Liquicap M FTI51 aluminium housing variant",source:"Endress+Hauser official product image",sourceUrl:"https://www.endress.com/en/support-overview/contact-support/support-liquicap-m-fti51",license:"Official product image; subject to manufacturer website terms",kind:"specific-model"}
+    ],
+    "flow-ft-thermal":[
+      {url:"https://www.sierrainstruments.com/userfiles/image/HiRes/tm100_insertion_high.jpg",alt:"Sierra AdvantageMass TM100 insertion thermal mass flowmeter",caption:"AdvantageMass TM100 insertion version — exact inline/insertion build varies",source:"Sierra Instruments official product photograph",sourceUrl:"https://www.sierrainstruments.com/prnews/prphoto.html",license:"Official product photograph; subject to Sierra Instruments website terms",kind:"specific-model"}
+    ],
     "pressure-pt": [
       {url:"https://www.emerson.com/is/image/emerson/1-dl-rmt-3051t-rt-inline-family?fmt=webp-alpha&qlt=95",alt:"Rosemount 3051 pressure transmitter",caption:"Rosemount 3051 — manufacturer product image",source:"Emerson official product image",sourceUrl:"https://www.emerson.com/en/measurement-instrumentation/products/rosemount-3051-pressure-transmitter-family",license:"Official product image; subject to manufacturer website terms",kind:"manufacturer"},
       {url:"https://commons.wikimedia.org/wiki/Special:FilePath/Vessel_pressure_instrumentation.jpg",alt:"Pressure instruments installed on a process vessel",caption:"Typical pressure instrumentation installation — not a model-specific image",source:"Alnitak3 · CC BY-SA 4.0",sourceUrl:"https://commons.wikimedia.org/wiki/File:Vessel_pressure_instrumentation.jpg",license:"CC BY-SA 4.0",kind:"application"}
