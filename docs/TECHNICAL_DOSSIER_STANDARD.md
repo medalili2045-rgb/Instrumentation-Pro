@@ -25,6 +25,8 @@ Prioritise pressure/DP, temperature, level, flow, control valves/positioners, sw
 - A diagnostic case should carry structured symptom, likely causes, verification steps and corrective action fields, with bilingual values where available.
 - Search indexing must include diagnostic symptom, cause, verification and corrective-action text, not only equipment names and model numbers.
 - Search indexing must also include bilingual specialist dossier content so fault and verification guidance for temperature, level, flow, valves, gas detection and other families resolves to its owning equipment profile.
+- Every structured fault case must carry bilingual symptom, likely causes, verification, corrective action, safety boundary and evidence scope; render these cases inside the owning equipment dossier and index every field for reverse search.
+- The diagnostic case schema is not a substitute for model-specific evidence: manufacturer, model, firmware, electronic insert and protocol scope must remain explicit where a manual or code applies only to a variant.
 - Common Arabic and French field terms may map to canonical English equipment terms for discovery, without fabricating translated technical instructions or changing the dossier evidence scope.
 - Reuse one shared renderer for the equipment detail view so transmitter and non-transmitter records do not display duplicated or conflicting fault panels.
 - Preserve evidence scope: a family-level case is not an exact-model procedure. Exact terminal checks, configuration changes, trims, pressure-boundary work and hazardous-area actions require the matching manual and approved site documents.
