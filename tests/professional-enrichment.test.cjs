@@ -139,7 +139,7 @@ test("priority comparisons distinguish similar measurement principles", () => {
 
 test("curated images carry traceable source, caption and licence metadata", () => {
   for (const id of ["pressure-pg", "pressure-pdt", "temperature-te-rtd", "valves-fcv", "switches-px-ind", "flow-ft-mag", "flow-ft-coriolis", "flow-fe-orifice", "temperature-te-tc",
-    "piping-flange-joint", "mechanical-pump-cent"]) {
+    "piping-flange-joint", "mechanical-pump-cent", "level-lt-dp", "level-lt-radar", "bolting-stud-b7", "bolting-nut-2h", "valves-pos"]) {
     const record = byId(id);
     assert.ok(record.photos.length > 0, "missing curated visual: " + id);
     for (const photo of record.photos) {
@@ -180,6 +180,13 @@ test("additional photos are correctly typed as family or application visuals", (
   assert.equal(byId("flow-ft-coriolis").photos.at(-1).kind, "product-family");
   assert.equal(byId("flow-fe-orifice").photos.at(-1).kind, "specific-model");
   assert.equal(byId("valves-pos").photos.at(-1).kind, "diagram");
+  assert.ok(byId("pressure-pt").photos.some(photo => photo.source === "Hannes Grobe" && photo.kind === "specific-model"));
+  assert.ok(byId("pressure-pdt").photos.some(photo => photo.source === "Bitjungle" && photo.kind === "product-family"));
+  assert.ok(byId("level-lt-dp").photos.some(photo => photo.source === "Bitjungle" && photo.kind === "application"));
+  assert.ok(byId("level-lt-radar").photos.some(photo => photo.source === "Steve Mueller 1919"));
+  assert.ok(byId("valves-pos").photos.some(photo => photo.source === "Bitjungle" && photo.kind === "product-family"));
+  assert.ok(byId("bolting-stud-b7").photos.some(photo => photo.source === "Jibiki" && photo.license === "Public domain"));
+  assert.ok(byId("bolting-nut-2h").photos.some(photo => photo.source === "Gausanchennai"));
 });
 
 test("simplified instrument bubble is not mislabelled as an official ISA drawing", () => {
