@@ -2,7 +2,7 @@
 const test=require("node:test"),assert=require("node:assert/strict"),fs=require("node:fs"),vm=require("node:vm"),path=require("node:path");
 const sandbox={window:{}};vm.createContext(sandbox);vm.runInContext(fs.readFileSync(path.join(__dirname,"../technical-dossiers.js"),"utf8"),sandbox);
 const api=sandbox.window.InstrumentationTechnicalDossiers;
-test("specialist dossiers are unique and bilingual",()=>{assert.equal(api.version,"1.0.0");assert.ok(api.count>=22);assert.equal(new Set(api.profileIds).size,api.profileIds.length);for(const id of api.profileIds){const p=api.get(id);assert.ok(p[0]&&p[1]&&p[2]&&p[3]);assert.ok(p[4].length>=2);for(const s of p[4])assert.ok(s[0]&&s[1]&&s[2]&&s[3]);}});
+test("specialist dossiers are unique and bilingual",()=>{assert.equal(api.version,"1.0.0");assert.ok(api.count>=25);assert.equal(new Set(api.profileIds).size,api.profileIds.length);for(const id of api.profileIds){const p=api.get(id);assert.ok(p[0]&&p[1]&&p[2]&&p[3]);assert.ok(p[4].length>=2);for(const s of p[4])assert.ok(s[0]&&s[1]&&s[2]&&s[3]);}});
 test("expanded pressure-switch, vibrating-fork, vortex and ultrasonic dossiers remain bilingual and evidence-scoped",()=>{
   for(const id of ["pressure-ps","level-ls-vib","flow-ft-vortex","flow-ft-ult"]){
     const p=api.get(id);assert.ok(p,id+" dossier missing");assert.ok(p[0]&&p[1]&&p[2]&&p[3]);
@@ -11,6 +11,17 @@ test("expanded pressure-switch, vibrating-fork, vortex and ultrasonic dossiers r
   }
   assert.match(api.searchText("flow-ft-vortex"),/signal strength/i);
   assert.match(api.searchText("level-ls-vib"),/vibration/i);
+});
+
+test("float, capacitance and thermal-flow dossiers include bilingual field guidance",()=>{
+  for(const id of ["level-ls-float","level-ls-cap","flow-ft-thermal"]){
+    const p=api.get(id);assert.ok(p,id+" dossier missing");assert.ok(p[0]&&p[1]&&p[2]&&p[3]);
+    assert.ok(p[4].length>=2,id+" dossier needs practical sections");
+    for(const section of p[4])assert.ok(section[0]&&section[1]&&section[2]&&section[3]);
+  }
+  assert.match(api.searchText("level-ls-float"),/float/i);
+  assert.match(api.searchText("level-ls-cap"),/capacitance/i);
+  assert.match(api.searchText("flow-ft-thermal"),/sensor/i);
 });
 
 test("specialist view distinguishes family explanation from exact-model instruction",()=>{const html=api.render({id:"pressure-pt"},"ar");assert.match(html,/مرسل الضغط/);assert.match(html,/عائلة المنتج/);assert.match(html,/لكل موديل/);assert.match(html,/(رمز|رقم) الطلب/);assert.match(html,/LOTO/);});
