@@ -33,3 +33,24 @@ test("Field Workpack exposes safe local-only and non-certificate scope", () => {
   assert.doesNotMatch(ui, /fetch\s*\(/);
   assert.match(html, /ليست? شهادة معايرة|ليس شهادة معايرة|not an approved calibration certificate/i);
 });
+
+
+test("print view includes project identity and prepared-by details outside editable forms", () => {
+  const html = read("index.html");
+  const css = read("styles.css");
+  assert.match(html, /id="wpPrintMeta"/);
+  assert.match(css, /workpack-print-meta/);
+});
+
+test("saved workpack records expose their structured fields for review and handover", () => {
+  const ui = read("field-workpack.js");
+  assert.match(ui, /workpack-record-details/);
+  assert.match(ui, /fieldLabel/);
+});
+
+test("CSV export carries project, area and preparer metadata with every row", () => {
+  const ui = read("field-workpack.js");
+  assert.match(ui, /project: state\.data\.meta\.project/);
+  assert.match(ui, /area: state\.data\.meta\.area/);
+  assert.match(ui, /preparedBy: state\.data\.meta\.preparedBy/);
+});
