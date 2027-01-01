@@ -12,6 +12,10 @@
       T("Process connection / flange","وصلة العملية / الفلنجة","Connects the pressure boundary to the process tapping.","تربط حدود الضغط بنقطة أخذ الضغط."),
       T("Nameplate","لوحة البيانات","Identifies model, serial, range, approvals and electrical limits.","توضح الموديل والرقم التسلسلي والمدى والاعتمادات والحدود الكهربائية.")
     ],
+    "temperature-te-rtd":[
+      {url:"https://commons.wikimedia.org/wiki/Special:FilePath/Pt-100_temperature_sensor.jpg",alt:"Pt-100 industrial temperature sensor",caption:"Photograph of a Pt100 temperature sensor; product-family example, not a complete ordering code.",source:"Bitjungle",sourceUrl:"https://commons.wikimedia.org/wiki/File:Pt-100_temperature_sensor.jpg",license:"CC BY-SA 4.0",kind:"product-family"},
+      {url:"https://commons.wikimedia.org/wiki/Special:FilePath/3_wire_PT100_Sensor.jpg",alt:"Three-wire PT100 resistance temperature sensor",caption:"Three-wire Pt100 RTD sensor photograph; wiring configuration is visible in the sensor leads.",source:"Suyash Dwivedi",sourceUrl:"https://commons.wikimedia.org/wiki/File:3_wire_PT100_Sensor.jpg",license:"CC BY-SA 4.0",kind:"specific-model"}
+    ],
     "pressure-pdt":[
       T("High-pressure port (HP)","منفذ الضغط العالي HP","Receives high-side pressure; confirm port marking and installation.","يستقبل ضغط الجهة العالية؛ تحقّق من علامة المنفذ والتركيب."),
       T("Low-pressure port (LP)","منفذ الضغط المنخفض LP","Receives low-side pressure; orientation is model-specific.","يستقبل ضغط الجهة المنخفضة؛ اتجاهه خاص بالموديل."),
