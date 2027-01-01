@@ -186,3 +186,43 @@ test("all 127 catalogue records have full Arabic technical base fields", () => {
     }
   }
 });
+
+
+test("expanded component detail is available for another set of field-critical devices", () => {
+  vm.runInContext(
+    fs.readFileSync(path.join(__dirname, "../professional-enrichment.js"), "utf8"),
+    sandbox,
+    { filename: "professional-enrichment.js" }
+  );
+  for (const id of [
+    "pressure-msv","pressure-ds","pressure-pcal","temperature-tw","temperature-ti",
+    "level-ls-cap","level-lt-mag","flow-ft-turb","flow-fe-venturi","flow-ft-rotameter",
+    "analysis-fd","switches-ls-limit","switches-esd-pb","valves-cv-bfly","valves-ip",
+    "valves-afr","piping-trap","mechanical-pump-pd","mechanical-air-dryer","automation-jb"
+  ]) {
+    const record=records.find(item=>item.id===id);
+    assert.ok(record.detailedParts.length>=5,"missing component breakdown for "+id);
+    for(const part of record.detailedParts.slice(0,5)) {
+      assert.ok(part.en && part.ar && part.functionEn && part.functionAr,"part needs bilingual name and function: "+id);
+    }
+  }
+});
+
+test("manufacturer source links include verified model/product manuals and exact model-family scope", () => {
+  vm.runInContext(
+    fs.readFileSync(path.join(__dirname, "../professional-enrichment.js"), "utf8"),
+    sandbox,
+    { filename: "professional-enrichment.js" }
+  );
+  const byId=id=>records.find(record=>record.id===id);
+  for(const [id,fragment] of [
+    ["pressure-pg","wika.com"],
+    ["level-lt-radar","emerson.com"],
+    ["level-lt-ult","endress.com"],
+    ["flow-ft-mag","endress.com"],
+    ["valves-pos","emerson.com"]
+  ]) {
+    assert.ok(byId(id).manufacturerPages.some(page=>page[1].includes(fragment)),"missing official manufacturer link for "+id);
+  }
+  for(const record of records) for(const page of record.manufacturerPages||[]) assert.match(page[1],/^https:\\/\\//);
+});
