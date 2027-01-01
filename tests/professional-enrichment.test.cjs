@@ -138,7 +138,7 @@ test("priority comparisons distinguish similar measurement principles", () => {
 });
 
 test("curated images carry traceable source, caption and licence metadata", () => {
-  for (const id of ["pressure-pg", "pressure-pdt", "valves-fcv", "switches-px-ind", "flow-ft-mag", "flow-ft-coriolis", "flow-fe-orifice", "temperature-te-tc",
+  for (const id of ["pressure-pg", "pressure-pdt", "temperature-te-rtd", "valves-fcv", "switches-px-ind", "flow-ft-mag", "flow-ft-coriolis", "flow-fe-orifice", "temperature-te-tc",
     "piping-flange-joint", "mechanical-pump-cent"]) {
     const record = byId(id);
     assert.ok(record.photos.length > 0, "missing curated visual: " + id);
@@ -173,6 +173,9 @@ test("common mechanical and electrical part names are translated when mapped", (
 
 test("additional photos are correctly typed as family or application visuals", () => {
   assert.equal(byId("pressure-pdt").photos.at(-1).kind, "product-family");
+  assert.equal(byId("temperature-te-rtd").photos.length,2);
+  assert.equal(byId("temperature-te-rtd").photos[0].source,"Bitjungle");
+  assert.equal(byId("temperature-te-rtd").photos[1].source,"Suyash Dwivedi");
   assert.equal(byId("temperature-te-tc").photos.at(-1).kind, "application");
   assert.equal(byId("flow-ft-coriolis").photos.at(-1).kind, "product-family");
   assert.equal(byId("flow-fe-orifice").photos.at(-1).kind, "specific-model");
