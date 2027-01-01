@@ -181,3 +181,20 @@ These are general educational playbooks, not model-specific work instructions. N
 - Every catalogue record now includes Arabic operating principle, principal components, inspection points, common fault patterns and safety boundaries, while preserving the English technical fields and identifiers.
 - Automated tests assert all 127 records and all 635 Arabic technical fields. Service Worker cache key updated to instr-pro-v3.14.0.
 - This completes the baseline bilingual explanation layer, not every manufacturer-specific detail. Exact model photographs, exploded views, terminal schedules, ratings, order codes, calibration procedures and project/site-approved methods still require exact source documentation.
+
+
+## Release follow-up — v2.1.0 component detail and manufacturer documentation
+
+- Expanded named, bilingual component breakdowns with function descriptions for 20 additional catalogue records: manifolds, diaphragm seals, pressure calibrators, thermowells, dial thermometers, capacitive and magnetostrictive level, turbine/Venturi/rotameter flow, flame detection, limit and ESD pushbuttons, butterfly valves, I/P and air-filter regulators, steam traps, positive-displacement pumps, air dryers and junction boxes.
+- Each additional component entry now presents an English and Arabic name plus an English and Arabic function. Exact part numbers and terminal locations remain intentionally unfilled unless sourced to a specific model.
+- Added official manufacturer references for Rosemount 3051S high-static pressure, WIKA 232.50/233.50 pressure gauges and datasheet, Rosemount 5408 radar ordering guide, Endress+Hauser Prosonic FMU90 product/manual, Proline Promag P 300 product family, and Fisher FIELDVUE DVC6200 product and Quick Start Guide.
+- Source links identify the product family or exact manual scope; they do not imply that all equipment at a particular site is that model.
+- Updated PWA cache to instr-pro-v3.15.0. Added automated tests for 20 new component breakdowns and official source links.
+
+
+### Official product images — release v2.1.1
+
+- Added manufacturer-hosted product images for Rosemount 3051S, Rosemount 5408, Fisher FIELDVUE DVC6200 and Endress+Hauser Promag P 300.
+- Every image is tagged as a model/product-specific reference, includes a caption describing configuration caveats, and links to its manufacturer product page.
+- Manufacturer-hosted images are loaded remotely; reuse remains subject to each manufacturer's terms and internet access is needed to fetch them. They are not presented as proof that a field-installed device is that exact model.
+- Service Worker cache bumped to instr-pro-v3.16.0 and automated tests now check image attribution and model-source linkage.
