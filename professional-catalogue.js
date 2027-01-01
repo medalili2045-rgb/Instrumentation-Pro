@@ -182,8 +182,8 @@
     html+=manufacturerPages.map(ref=>'<a href="'+esc(ref[1])+'" target="_blank" rel="noopener noreferrer">'+esc(ref[0])+' ↗</a>').join("");
     html+='<a href="'+webUrl+'" target="_blank" rel="noopener noreferrer">'+esc(tr("searchWeb"))+' ↗</a></div>';
     html+='<p class="pro-disclaimer">'+esc(tr("disclaimer"))+'</p>';
-    panel.classList.remove("hidden");
     panel.innerHTML=html;
+    const dialog=$("recordDialog");if(dialog&&!dialog.open)dialog.showModal();
     panel.querySelectorAll("[data-catalogue-photo]").forEach(img=>{
       img.addEventListener("error",()=>{
         img.closest("figure")?.classList.add("image-unavailable");
@@ -194,7 +194,7 @@
       button.addEventListener("click",()=>openRecord(button.dataset.relatedRecord,false));
     });
     $("proBack")?.addEventListener("click",()=>{
-      panel.classList.add("hidden");
+      const dialog=$("recordDialog");if(dialog?.open)dialog.close();
       if(returnToSearch)$("professionalResults")?.scrollIntoView({behavior:"smooth",block:"start"});
     });
     
