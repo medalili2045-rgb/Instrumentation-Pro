@@ -50,3 +50,11 @@ test("field guides render as dedicated modal records rather than expanding below
   assert.match(source, /showModal\(\)/);
   assert.match(source, /guide-dialog-sections/);
 });
+
+
+test("open field guide remains bilingual when interface language changes", () => {
+  const fs = require("node:fs");
+  const source = fs.readFileSync(require.resolve("../field-guides.js"), "utf8");
+  assert.match(source, /activeGuideId/);
+  assert.match(source, /content\?\.dataset\.contentType === "field-guide"/);
+});
