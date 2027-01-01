@@ -27,6 +27,7 @@ jobs:
           node --check engineering-visuals.js
           node --check vayron-observer.js
           node --check professional-catalogue-data.js
+          node --check professional-enrichment.js
           node --check professional-catalogue.js
           node --check sw.js
           node --check scripts/prepare-android-web.mjs
@@ -57,6 +58,7 @@ jobs:
             './engineering-visuals.js',
             './vayron-observer.js',
             './professional-catalogue-data.js',
+            './professional-enrichment.js',
             './professional-catalogue.js'
           ];
           const pngSignature = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
@@ -88,6 +90,9 @@ jobs:
           }
           if (!html.includes('src="professional-catalogue.js"') || !html.includes('id="catalogue"') || !html.includes('id="professionalSearch"')) {
             throw new Error('Expanded catalogue UI is not wired into index.html');
+          }
+          if (!html.includes('src="professional-enrichment.js"')) {
+            throw new Error('Technical enrichment layer is not wired into index.html');
           }
           if (!html.includes('src="professional-catalogue-data.js"')) {
             throw new Error('Expanded catalogue data is not wired into index.html');
