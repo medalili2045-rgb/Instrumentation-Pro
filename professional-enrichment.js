@@ -192,6 +192,104 @@
       T("Digital output module","وحدة الإخراج الرقمي DO","Drives discrete loads through the specified interface.","تقود الأحمال الرقمية عبر الواجهة المحددة."),
       T("Analog I/O module","وحدة الإدخال / الإخراج التماثلي","Interfaces with process signals such as 4–20 mA or 0–10 V.","تتعامل مع إشارات العملية مثل 4–20 mA أو 0–10 V."),
       T("Communication port","منفذ الاتصال","Connects to engineering stations, networks or remote I/O.","يربط بمحطات الهندسة أو الشبكات أو وحدات الإدخال البعيدة.")
+    ],"flow-fe-orifice":[
+      T("Orifice plate body","جسم صفيحة الأوريفيس","A precision plate installed in the pipe to create a defined restriction.","صفيحة دقيقة تركب في الأنبوب لإنشاء اختناق محدد."),
+      T("Bore / orifice","فتحة الأوريفيس","The machined opening; its diameter and geometry are essential to the calculation.","الفتحة المشغولة؛ قطرها وشكلها أساسيان للحساب."),
+      T("Upstream face / sharp edge","الوجه العلوي / الحافة الحادة","The upstream edge condition affects the discharge coefficient.","تؤثر حالة الحافة العلوية في معامل التصريف."),
+      T("Pressure tapping points","نقاط أخذ الضغط","Transmit upstream and downstream static pressures to the DP system.","تنقل الضغط الساكن قبل الصفيحة وبعدها إلى منظومة DP."),
+      T("Carrier / orifice flange assembly","حامل / مجموعة فلنجات الأوريفيس","Holds and aligns the plate and provides tapping connections where designed.","تثبت الصفيحة وتحاذيها وتوفر نقاط أخذ الضغط حسب التصميم."),
+      T("Flow direction marking","علامة اتجاه التدفق","Identifies the intended installation direction where marked.","تحدد اتجاه التركيب المقصود عند وجود علامة.")
+    ],
+    "flow-ft-coriolis":[
+      T("Measuring tube(s)","أنبوب أو أنابيب القياس","Vibrate at a controlled frequency while process fluid passes through.","تهتز بتردد مضبوط أثناء مرور مائع العملية."),
+      T("Drive coil / exciter","ملف القيادة / الإثارة","Maintains the specified tube oscillation.","يحافظ على اهتزاز الأنبوب المحدد."),
+      T("Pickoff coils / sensors","ملفات / حساسات الالتقاط","Measure phase or time difference used to calculate mass flow.","تقيس فرق الطور أو الزمن المستخدم لحساب التدفق الكتلي."),
+      T("Temperature sensor","حساس الحرارة","Supports temperature compensation and density functions according to model.","يدعم تعويض الحرارة ووظائف الكثافة حسب الموديل."),
+      T("Transmitter / signal processor","المرسل / معالج الإشارة","Calculates mass flow, density and other supported variables.","يحسب التدفق الكتلي والكثافة والمتغيرات المدعومة.")
+    ],
+    "switches-px-cap":[
+      T("Sensing electrode","قطب الاستشعار","Forms the sensing capacitance with the target and surrounding reference.","يشكل سعة الاستشعار مع الهدف والمرجع المحيط."),
+      T("Oscillator / evaluation circuit","دائرة المذبذب والتقييم","Detects capacitance change and switches the output.","تكشف تغير السعة وتبدل الخرج."),
+      T("Sensitivity adjustment","ضبط الحساسية","Sets the detection response within the manufacturer's permitted range.","يضبط استجابة الكشف ضمن مدى الشركة المصنعة."),
+      T("Output stage","مرحلة الخرج","Provides the specified PNP/NPN, relay or other output.","توفر خرج PNP/NPN أو مرحل أو نوعاً آخر حسب الموديل.")
+    ],
+    "switches-px-photo":[
+      T("Emitter / light source","الباعث / مصدر الضوء","Emits the optical beam used for detection.","يبعث الشعاع الضوئي المستخدم في الكشف."),
+      T("Receiver / photodetector","المستقبل / الكاشف الضوئي","Detects received or interrupted light.","يكشف الضوء المستقبَل أو انقطاعه."),
+      T("Lens / optical window","العدسة / النافذة البصرية","Shapes and protects the optical path.","تشكل المسار البصري وتحميه."),
+      T("Sensitivity / mode control","ضبط الحساسية / نمط التشغيل","Configures the sensing mode for diffuse, retroreflective or through-beam designs.","يضبط نمط الكشف للأنواع الانعكاسية أو المباشرة أو العاكسة.")
+    ],
+    "level-ls-vib":[
+      T("Vibrating fork tines","شوكتا الاهتزاز","Vibrate at a resonant frequency when uncovered; damping indicates product contact.","تهتزان عند تردد رنيني عند عدم الغمر؛ ويشير التخميد إلى ملامسة المنتج."),
+      T("Piezoelectric drive","محرك كهرضغطي","Excites the fork vibration.","يحفز اهتزاز الشوكة."),
+      T("Receiver / evaluation electronics","إلكترونيات الاستقبال والتقييم","Detects the change in vibration and switches the output.","تكشف تغير الاهتزاز وتبدل الخرج."),
+      T("Process connection","وصلة العملية","Mounts the fork into the vessel or pipe.","تثبت الشوكة في الوعاء أو الأنبوب.")
+    ],
+    "valves-cv-bfly":[
+      T("Valve body","جسم الصمام","Contains the disc and defines the pressure boundary.","يحتوي القرص ويشكل حدود الضغط."),
+      T("Disc","قرص الصمام","Rotates across the flow path to throttle or isolate.","يدور عبر مسار التدفق للخنق أو العزل."),
+      T("Stem / shaft","الساق / العمود","Transfers actuator torque to the disc.","ينقل عزم المشغّل إلى القرص."),
+      T("Seat / liner","المقعد / البطانة","Provides sealing and may define pressure/temperature limits.","توفر الإحكام وقد تحدد حدود الضغط والحرارة."),
+      T("Actuator / gearbox","المشغّل / علبة التروس","Provides the required operating torque and travel.","يوفر عزم التشغيل والمشوار المطلوب.")
+    ],
+    "valves-cv-gate":[
+      T("Body","جسم الصمام","Contains the gate and pressure boundary.","يحتوي البوابة ويشكل حدود الضغط."),
+      T("Gate / wedge","البوابة / الإسفين","Moves perpendicular to flow to open or shut the passage.","يتحرك عمودياً على التدفق لفتح المجرى أو إغلاقه."),
+      T("Seat rings","حلقات المقاعد","Provide the sealing surfaces against the gate.","توفر أسطح الإحكام مقابل البوابة."),
+      T("Stem","الساق","Moves the gate through the bonnet.","تحرك البوابة عبر الغطاء."),
+      T("Bonnet and packing","الغطاء والحشوة","Close the body and seal around the stem.","يغلقان الجسم ويمنعان التسرب حول الساق.")
+    ],
+    "valves-cv-check":[
+      T("Body","جسم الصمام","Contains the internal closure element and pressure boundary.","يحتوي عنصر الإغلاق الداخلي ويشكل حدود الضغط."),
+      T("Disc / flap / ball","القرص / الرفرف / الكرة","Moves under flow or reverse-flow force to permit or block flow.","يتحرك بفعل التدفق أو رجوعه للسماح بالتدفق أو منعه."),
+      T("Seat","المقعد","Provides the backflow sealing surface.","يوفر سطح إحكام منع الرجوع."),
+      T("Hinge / spring (design dependent)","مفصل / نابض حسب التصميم","Guides or biases the moving closure element.","يوجه عنصر الإغلاق المتحرك أو يحدد اتجاهه.")
+    ],
+    "piping-flg-wn":[
+      T("Weld neck","رقبة اللحام","Provides a butt-weld transition from flange to pipe.","توفر انتقال لحام تناكبي من الفلنجة إلى الأنبوب."),
+      T("Flange hub","عنق / كتف الفلنجة","Transfers load toward the flange body.","ينقل الحمل باتجاه جسم الفلنجة."),
+      T("Flange face","وجه الفلنجة","Provides the specified gasket contact finish.","يوفر تشطيب سطح التماس المحدد للحشية."),
+      T("Bolt circle / holes","دائرة البراغي / الثقوب","Defines the mating bolting pattern.","تحدد نمط ثقوب الربط المتقابل."),
+      T("Bore","التجويف الداخلي","Must match the pipe bore and piping class requirements.","يجب أن يطابق تجويف الأنبوب ومتطلبات فئة الأنابيب.")
+    ],
+    "piping-flg-bl":[
+      T("Blind flange body","جسم الفلنجة العمياء","Closes the end of a flanged connection.","يغلق نهاية الوصلة ذات الفلنجة."),
+      T("Flange face","وجه الفلنجة","Provides the gasket contact surface.","يوفر سطح تماس الحشية."),
+      T("Bolt holes","ثقوب البراغي","Match the specified flange drilling pattern.","تطابق نمط ثقوب الفلنجة المحدد."),
+      T("Pressure class / marking","فئة الضغط / العلامات","Identifies size, class, material and traceability markings where present.","تحدد المقاس والفئة والمادة وعلامات التتبع عند وجودها.")
+    ],
+    "piping-gsk-sw":[
+      T("Metal winding","اللف المعدني","Provides the resilient spiral-wound sealing element.","يوفر عنصر الإحكام المعدني الحلزوني المرن."),
+      T("Filler material","مادة الحشو","Fills the spiral winding and contributes to sealing.","تملأ اللف الحلزوني وتساهم في الإحكام."),
+      T("Inner ring","الحلقة الداخلية","Supports the winding and controls the inner diameter where fitted.","تدعم اللف وتضبط القطر الداخلي عند وجودها."),
+      T("Outer centering ring","حلقة التمركز الخارجية","Centers the gasket and can act as a compression stop where specified.","توسّط الحشية وقد تعمل محدداً للضغط حسب المواصفة."),
+      T("Gasket dimensions / identification","أبعاد الحشية / تعريفها","Must match flange standard, size, class and service.","يجب أن تطابق معيار الفلنجة والمقاس والفئة والخدمة.")
+    ],
+    "analysis-gd":[
+      T("Sensor element","عنصر الاستشعار","Detects the target gas using the specified technology.","يكشف الغاز المستهدف باستخدام التقنية المحددة."),
+      T("Sensor head / housing","رأس الحساس / الهيكل","Protects the sensor and provides environmental ingress protection.","يحمي الحساس ويوفر درجة الحماية البيئية."),
+      T("Diffusion opening / filter","فتحة الانتشار / المرشح","Allows gas to reach the sensor while limiting contaminants as designed.","تسمح بوصول الغاز إلى الحساس مع الحد من الملوثات حسب التصميم."),
+      T("Transmitter electronics","إلكترونيات المرسل","Processes the sensor signal and drives analogue/digital outputs.","تعالج إشارة الحساس وتقود المخارج التماثلية والرقمية."),
+      T("Local display / status LEDs","الشاشة المحلية / مؤشرات الحالة","Indicate gas level, fault and status according to device design.","تبين مستوى الغاز والعطل والحالة حسب تصميم الجهاز.")
+    ],
+    "analysis-ait-ph":[
+      T("Glass measuring electrode","قطب القياس الزجاجي","Develops a pH-sensitive potential across the glass membrane.","يولد جهداً حساساً لـpH عبر الغشاء الزجاجي."),
+      T("Reference electrode","القطب المرجعي","Provides a stable reference potential.","يوفر جهداً مرجعياً مستقراً."),
+      T("Temperature element","عنصر قياس الحرارة","Provides temperature compensation for the pH measurement.","يوفر تعويض الحرارة لقياس pH."),
+      T("Electrolyte / junction","الإلكتروليت / الوصلة","Maintains ionic contact with the process sample.","يحافظ على التلامس الأيوني مع عينة العملية."),
+      T("Cable / preamplifier","الكابل / المضخم الأولي","Carries the high-impedance electrode signal with suitable conditioning.","ينقل إشارة القطب عالية الممانعة مع التهيئة المناسبة.")
+    ],
+    "automation-ao":[
+      T("Output channel","قناة الخرج","Generates the configured current or voltage output.","تولد خرج التيار أو الجهد المضبوط."),
+      T("DAC / output driver","محول رقمي-تماثلي / سائق الخرج","Converts controller data into an electrical output.","يحول بيانات المتحكم إلى خرج كهربائي."),
+      T("Output protection","حماية الخرج","Protects the channel against specified faults and overloads.","تحمي القناة من الأعطال والحمل الزائد المحددين."),
+      T("Field terminals","أطراف الحقل","Connect the output channel to the final element or loop.","تربط قناة الخرج بالعنصر النهائي أو الحلقة.")
+    ],
+    "automation-barrier":[
+      T("Field-side terminals","أطراف جهة الحقل","Connect the intrinsically safe field circuit.","تربط دائرة الحقل ذات الأمان الجوهري."),
+      T("Safe-side terminals","أطراف جهة المنطقة الآمنة","Connect the associated apparatus to the control system.","تربط الجهاز المرتبط بنظام التحكم."),
+      T("Isolation / zener elements","عناصر العزل / زينر","Limit transferred energy according to the barrier type and certification.","تحد من الطاقة المنقولة حسب نوع الحاجز واعتماده."),
+      T("Earth connection (zener type)","وصلة التأريض (نوع زينر)","Requires the certified low-impedance earth arrangement specified by the manufacturer.","تتطلب ترتيب تأريض منخفض الممانعة وفق شهادة المصنع.")
     ]
   };
 
