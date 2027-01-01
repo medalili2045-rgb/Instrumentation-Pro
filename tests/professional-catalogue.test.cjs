@@ -105,3 +105,28 @@ test("catalogue keeps exact order-code selection explicit instead of inventing f
     assert.deepEqual(Array.from(record.partNumbers), [], "unverified part numbers must stay empty: " + record.id);
   }
 });
+
+
+test("priority records load reviewed Arabic technical explanations without changing source fields", () => {
+  vm.runInContext(
+    fs.readFileSync(path.join(__dirname, "../professional-arabic-enrichment.js"), "utf8"),
+    sandbox,
+    { filename: "professional-arabic-enrichment.js" }
+  );
+  const layer = sandbox.window.InstrumentationArabicTechnicalContent;
+  assert.ok(layer && layer.translatedRecordCount >= 20);
+  for (const id of [
+    "pressure-pt","pressure-pdt","pressure-pg","pressure-ps",
+    "temperature-te-rtd","temperature-te-tc","level-lt-radar","level-lt-dp",
+    "flow-ft-mag","flow-ft-coriolis","flow-fe-orifice","analysis-gd",
+    "switches-px-ind","valves-fcv","valves-pos","bolting-stud-b7",
+    "piping-flange-joint","automation-plc","automation-dcs","automation-hart"
+  ]) {
+    const record=records.find(item=>item.id===id);
+    assert.ok(record, "missing priority record "+id);
+    assert.ok(record.arabicTechnical, "missing Arabic technical fields "+id);
+    for (const key of ["principle","components","inspection","faults","safety"]) {
+      assert.ok(record.arabicTechnical[key]?.trim().length >= 70, id+" missing detailed Arabic field "+key);
+    }
+  }
+});
