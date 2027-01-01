@@ -5,7 +5,7 @@
   const T = (en, ar, fnEn, fnAr) => ({en,ar,functionEn:fnEn,functionAr:fnAr});
   const detailed = {
     "pressure-pt":[
-      T("Transmitter head / housing","رأس المرسل / الهيكل","Contains electronics, display and terminals.","يحتوي على الإلكترونيات والشاشة وأطراف التوصيل."),
+      {url:"https://www.emerson.com/is/image/emerson/rosemount-3051s-coplanar-pressure-transmitter-1-5-valve-4?fmt=webp-alpha&qlt=95",alt:"Emerson Rosemount 3051S coplanar pressure transmitter with five-valve manifold",caption:"Official Emerson product image for the Rosemount 3051S coplanar transmitter assembly; verify the exact model and manifold code against the device nameplate.",source:"Emerson",sourceUrl:"https://www.emerson.com/en/measurement-instrumentation/products/rosemount-3051-pressure-transmitter-family",license:"Manufacturer-hosted remote image; reuse subject to Emerson terms",kind:"specific-model"},      T("Transmitter head / housing","رأس المرسل / الهيكل","Contains electronics, display and terminals.","يحتوي على الإلكترونيات والشاشة وأطراف التوصيل."),
       T("LCD / local display","شاشة العرض المحلية","Shows PV, units, status and diagnostics.","تعرض القيمة والوحدة والحالة والتشخيص."),
       T("Terminal compartment","حجرة أطراف التوصيل","Houses loop power and signal terminals; exact terminals vary by model.","تضم أطراف التغذية والإشارة؛ تختلف حسب الموديل."),
       T("Sensor module / diaphragm","وحدة القياس / غشاء الاستشعار","Responds to process pressure and converts it to an electrical measurement.","تستجيب لضغط العملية وتحوله إلى قياس كهربائي."),
@@ -47,7 +47,7 @@
       T("Housing / display","الهيكل / الشاشة","Protects electronics and provides local indication where fitted.","يحمي الإلكترونيات ويوفر قراءة محلية عند وجود شاشة.")
     ],
     "level-lt-radar":[
-      T("Transmitter electronics","إلكترونيات المرسل","Generate, receive and evaluate the radar signal.","تولد إشارة الرادار وتستقبلها وتعالجها."),
+      {url:"https://www.emerson.com/is/image/emerson/rosemount-5408-level-transmitter-non-contacting-radar-10?fmt=webp-alpha&qlt=95",alt:"Emerson Rosemount 5408 non-contacting radar level transmitter",caption:"Official Emerson Rosemount 5408 product image. The actual antenna, flange and process connection vary by ordered configuration.",source:"Emerson",sourceUrl:"https://www.emerson.com/en/measurement-instrumentation/products/rosemount-5408-non-contacting-radar-transmitter",license:"Manufacturer-hosted remote image; reuse subject to Emerson terms",kind:"specific-model"},      T("Transmitter electronics","إلكترونيات المرسل","Generate, receive and evaluate the radar signal.","تولد إشارة الرادار وتستقبلها وتعالجها."),
       T("Antenna / lens","الهوائي / العدسة","Radiates the microwave pulse toward the product surface.","توجه نبضة الميكروويف نحو سطح المنتج."),
       T("Process connection / nozzle","وصلة العملية / الفوهة","Defines the mounting reference; check nozzle effects.","تحدد مرجع التركيب؛ تحقق من تأثير الفوهة."),
       T("Product surface","سطح المنتج","Reflects part of the transmitted energy.","يعكس جزءاً من الطاقة المرسلة."),
@@ -72,7 +72,7 @@
       T("Manifold / impulse lines","المانيفولد / خطوط الضغط","Provide installation-specific pressure paths and isolation.","توفر مسارات الضغط والعزل الخاصة بالتركيب.")
     ],
     "flow-ft-mag":[
-      T("Meter tube / liner","أنبوب القياس / البطانة","Provides the flow passage and electrical isolation from the pipe.","يوفر ممر الجريان والعزل الكهربائي عن الأنبوب."),
+      {url:"https://www.us.endress.com/__image/a/1582801/k/ca9d82debba7235c585cce9ff6f22bd98d56bcad/ar/1-1/w/448/t/jpg/b/ffffff/n/true/fn/Proline%20Promag%20P%20300%20%285P3B%29%20with%20flange%20connections%20for%20process%20applications%20-%20PP01.jpg",alt:"Endress+Hauser Proline Promag P 300 electromagnetic flowmeter with flanged connections",caption:"Official Endress+Hauser Promag P 300 product-family image; liner, electrode and connection material depend on the ordered version.",source:"Endress+Hauser",sourceUrl:"https://www.us.endress.com/en/field-instruments-overview/flow-measurement-product-overview/electromagnetic-flowmeter-Promag-p300-5p3b",license:"Manufacturer-hosted remote image; reuse subject to Endress+Hauser terms",kind:"specific-model"},      T("Meter tube / liner","أنبوب القياس / البطانة","Provides the flow passage and electrical isolation from the pipe.","يوفر ممر الجريان والعزل الكهربائي عن الأنبوب."),
       T("Excitation coils","ملفات الإثارة","Create the magnetic field across the measuring tube.","تولد المجال المغناطيسي عبر أنبوب القياس."),
       T("Measuring electrodes","أقطاب القياس","Pick up voltage induced in the conductive fluid.","تلتقط الجهد المستحث في السائل الموصل."),
       T("Transmitter","المرسل","Converts electrode signal into flow and diagnostic outputs.","يحول إشارة الأقطاب إلى تدفق ومخرجات تشخيصية."),
@@ -114,7 +114,7 @@
       T("Body and process flanges","جسم الصمام وفلنجات العملية","Contain pressure and connect the valve to the line.","تحتوي الضغط وتربط الصمام بخط العملية.")
     ],
     "valves-pos":[
-      T("Positioner electronics","إلكترونيات المموضع","Compare commanded position with measured travel.","تقارن أمر الموضع بحركة الصمام الفعلية."),
+      {url:"https://www.emerson.com/is/image/emerson/a_prod-fish-fisher-dvc6200-controller-x0338-3?fmt=png-alpha",alt:"Emerson Fisher FIELDVUE DVC6200 digital valve controller",caption:"Official Emerson Fisher DVC6200 controller product image. Enclosure, air ports and gauges vary by option and configuration.",source:"Emerson",sourceUrl:"https://www.emerson.com/en/final-control/products/fisher-dvc6200",license:"Manufacturer-hosted remote image; reuse subject to Emerson terms",kind:"specific-model"},      T("Positioner electronics","إلكترونيات المموضع","Compare commanded position with measured travel.","تقارن أمر الموضع بحركة الصمام الفعلية."),
       T("Travel feedback sensor","حساس رجوع الحركة","Measures stem travel or rotary angle.","يقيس مشوار الساق أو زاوية الدوران."),
       T("I/P transducer","محول تيار إلى ضغط","Converts input current to pneumatic control pressure in electro-pneumatic designs.","يحول تيار الدخل إلى ضغط تحكم هوائي في التصميم الكهروهوائي."),
       T("Pneumatic relay","مرحل هوائي","Supplies or exhausts actuator air to correct valve travel.","يزود أو يفرغ هواء المشغّل لتصحيح الحركة."),
