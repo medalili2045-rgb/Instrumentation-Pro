@@ -114,7 +114,7 @@ test("priority records load reviewed Arabic technical explanations without chang
     { filename: "professional-arabic-enrichment.js" }
   );
   const layer = sandbox.window.InstrumentationArabicTechnicalContent;
-  assert.ok(layer && layer.translatedRecordCount >= 76);
+  assert.ok(layer && layer.translatedRecordCount >= 127);
   for (const id of [
     "pressure-pt","pressure-pdt","pressure-pg","pressure-ps",
     "temperature-te-rtd","temperature-te-tc","level-lt-radar","level-lt-dp",
@@ -169,6 +169,18 @@ test("valve, piping, mechanical and bolting Arabic references are complete", () 
     assert.ok(record?.arabicTechnical, "missing Arabic coverage: "+id);
     for(const key of ["principle","components","inspection","faults","safety"]) {
       assert.ok(record.arabicTechnical[key]?.trim().length>=70,id+" incomplete "+key);
+    }
+  }
+});
+
+
+test("complete Arabic technical field coverage for all remaining catalogue entries", () => {
+  const layer=sandbox.window.InstrumentationArabicTechnicalContent;
+  assert.equal(layer.translatedRecordCount, records.length);
+  for(const record of records) {
+    assert.ok(record.arabicTechnical, "Arabic field coverage missing for "+record.id);
+    for(const key of ["principle","components","inspection","faults","safety"]) {
+      assert.ok(record.arabicTechnical[key]?.trim().length>=70,record.id+" incomplete "+key);
     }
   }
 });
