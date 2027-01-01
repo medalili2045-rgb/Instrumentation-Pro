@@ -40,3 +40,13 @@ test("field guide content marks safety functions and live-process boundaries", (
   assert.ok(safety.warning.ar.includes("تجاوز") || safety.warning.ar.includes("تعطيل"));
   assert.ok(loop.warning.ar.includes("حية"));
 });
+
+
+test("field guides render as dedicated modal records rather than expanding below the list", () => {
+  const fs = require("node:fs");
+  const source = fs.readFileSync(require.resolve("../field-guides.js"), "utf8");
+  assert.match(source, /data-open-guide/);
+  assert.match(source, /recordDialogContent/);
+  assert.match(source, /showModal\(\)/);
+  assert.match(source, /guide-dialog-sections/);
+});
