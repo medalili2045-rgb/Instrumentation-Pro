@@ -8,6 +8,7 @@
 - Added curated photo/source records for selected pressure transmitters/gauges, thermocouple applications, control valves, inductive proximity sensors, electromagnetic and Coriolis flowmeters, orifice plates, flange joints and centrifugal pumps. Captions distinguish exact-model photos from general application or comparison images.
 - Added more direct manufacturer/standards reference links for selected models and material families.
 - Component diagrams are original educational schematics, not manufacturer-specific CAD, wiring or installation drawings. Simplified instrument bubbles are not a substitute for the project-adopted ISA-5.1 symbol set.
+- Five priority instrument records reuse deeper cutaway models already in the application (pressure transmitter, control valve, positioner, magnetic flowmeter and radar level) and show their operating path in both languages.
 - Detailed bilingual part labels are curated for selected high-priority device families; other records use mapped general component labels where available. Unreviewed Arabic component names remain marked for exact-manual verification.
 - This is a major improvement to the record presentation, not yet an exhaustive equipment encyclopedia: many model families still need exact manufacturer photographs, exploded views, complete part naming, datasheets and model-specific comparison material.
 
