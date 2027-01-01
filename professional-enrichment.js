@@ -490,11 +490,8 @@
     "tuning fork":["الشوكة الاهتزازية","Vibrates and detects damping when covered by product."],
     "optical window":["النافذة البصرية","Protects the optical path while allowing light transmission."],
     "bluff body":["الجسم المعيق للتدفق","Sheds vortices whose frequency is related to flow velocity."],
-    "orifice plate/nozzle/venturi":["صفيحة أوريفيس / فوهة / فنتوري","Primary flow element that creates a differential pressure."]
-  };
-
-  
-    "transmitter":["المرسل","Converts the sensing or process signal into the configured output and diagnostics."],
+    "orifice plate/nozzle/venturi":["صفيحة أوريفيس / فوهة / فنتوري","Primary flow element that creates a differential pressure."],
+"transmitter":["المرسل","Converts the sensing or process signal into the configured output and diagnostics."],
     "terminals":["أطراف التوصيل","Provide electrical connections for field wiring and power."],
     "seals":["مانعات التسرب","Prevent process or lubricant leakage at the specified sealing interfaces."],
     "filters":["المرشحات","Remove contaminants or particles from the process stream or utility supply."],
@@ -687,7 +684,9 @@
     "rings":["الحلقات","Seal or guide a piston or rotating component according to design."],
     "suction/discharge valves":["صمامات السحب والطرد","Control intake and discharge flow in the compressor or pump."],
     "crankshaft":["عمود المرفق","Converts rotary motion into reciprocating piston movement."]
-const similar = {
+  };
+
+  const similar = {
     "pressure-pt":["pressure-pdt","pressure-pg","pressure-ps","pressure-dpg"],
     "pressure-pdt":["pressure-pt","pressure-dpg","level-lt-dp","flow-ft-dp"],
     "pressure-pg":["pressure-dpg","pressure-pt","pressure-ps"],
