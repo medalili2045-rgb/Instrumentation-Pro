@@ -894,6 +894,40 @@ if (typeof module !== "undefined" && module.exports) module.exports = FIELD_GUID
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
   })[char]);
   const currentLang = () => document.documentElement.lang === "en" ? "en" : "ar";
+  const openGuide = id => {
+    const guide = FIELD_GUIDES.find(item => item.id === id);
+    const dialog = document.getElementById("recordDialog");
+    const content = document.getElementById("recordDialogContent");
+    const title = document.getElementById("recordDialogTitle");
+    if (!guide || !dialog || !content || typeof dialog.showModal !== "function") return;
+    const lang = currentLang();
+    const sources = (guide.sources || []).map(source =>
+      '<a href="' + escapeHtml(source.url) + '" target="_blank" rel="noopener noreferrer">' +
+      escapeHtml(source.title) + ' ↗</a>'
+    ).join("");
+    const sections = guide.sections.map((section, index) =>
+      '<section class="guide-detail-section"><h3><span>' + String(index + 1).padStart(2,"0") +
+      '</span>' + escapeHtml(section.heading[lang]) + '</h3><ul>' +
+      section.points[lang].map(point => '<li>' + escapeHtml(point) + '</li>').join("") +
+      '</ul></section>'
+    ).join("");
+    content.dataset.contentType = "field-guide";
+    delete content.dataset.tag;
+    content.innerHTML =
+      '<article class="guide-dialog-record">' +
+      '<header class="guide-dialog-heading"><small>' + escapeHtml(guide.id.toUpperCase()) +
+      '</small><h2>' + escapeHtml(guide.title[lang]) + '</h2><p>' +
+      escapeHtml(guide.summary[lang]) + '</p></header>' +
+      '<div class="guide-dialog-sections">' + sections + '</div>' +
+      '<aside class="guide-warning"><b>' + (lang === "ar" ? "حدود السلامة" : "Safety boundary") +
+      '</b><p>' + escapeHtml(guide.warning[lang]) + '</p></aside>' +
+      '<section class="guide-dialog-sources"><h3>' +
+      (lang === "ar" ? "المراجع الفنية" : "Technical references") +
+      '</h3>' + sources + '</section></article>';
+    if (title) title.textContent = guide.title[lang];
+    if (!dialog.open) dialog.showModal();
+  };
+
   const render = () => {
     const lang = currentLang();
     document.querySelectorAll("[data-guide-ar][data-guide-en]").forEach(el => {
@@ -913,25 +947,24 @@ if (typeof module !== "undefined" && module.exports) module.exports = FIELD_GUID
       return !query || haystack.includes(query);
     });
 
-    host.innerHTML = rows.map(guide => {
-      const sections = guide.sections.map(section =>
-        '<details class="guide-section"><summary>' + escapeHtml(section.heading[lang]) + '</summary><ul>' +
-        section.points[lang].map(point => "<li>" + escapeHtml(point) + "</li>").join("") +
-        "</ul></details>"
-      ).join("");
-      const sources = guide.sources.map(source =>
-        '<a href="' + escapeHtml(source.url) + '" target="_blank" rel="noopener noreferrer">' +
-        escapeHtml(source.title) + " ↗</a>"
-      ).join("");
-      return '<article class="field-guide-card" id="guide-' + escapeHtml(guide.id) + '">' +
-        '<div class="guide-card-head"><small>' + escapeHtml(guide.id.toUpperCase()) + '</small>' +
-        '<h3>' + escapeHtml(guide.title[lang]) + '</h3><p>' + escapeHtml(guide.summary[lang]) + '</p></div>' +
-        '<div class="guide-section-list">' + sections + '</div>' +
-        '<div class="guide-warning"><b>' + (lang === "ar" ? "حدود السلامة" : "Safety boundary") + '</b><p>' +
-        escapeHtml(guide.warning[lang]) + '</p></div>' +
-        '<div class="guide-sources"><b>' + (lang === "ar" ? "مصادر فنية" : "Technical sources") + '</b>' + sources + '</div>' +
-        "</article>";
-    }).join("") || '<p class="empty">' + (lang === "ar" ? "لا توجد نتائج مطابقة." : "No matching guides.") + "</p>";
+    host.innerHTML = rows.map(guide =>
+      '<article class="field-guide-card" id="guide-' + escapeHtml(guide.id) + '">' +
+      '<div class="guide-card-head"><small>' + escapeHtml(guide.id.toUpperCase()) + '</small>' +
+      '<h3>' + escapeHtml(guide.title[lang]) + '</h3><p>' +
+      escapeHtml(guide.summary[lang]) + '</p></div>' +
+      '<div class="guide-card-meta">' + guide.sections.length + ' ' +
+      (lang === "ar" ? "محاور تفصيلية" : "technical sections") + ' · ' +
+      (guide.sources || []).length + ' ' + (lang === "ar" ? "مراجع" : "references") +
+      '</div><button type="button" class="guide-open-button" data-open-guide="' +
+      escapeHtml(guide.id) + '">' +
+      (lang === "ar" ? "فتح الدليل الكامل" : "Open full guide") + ' <span aria-hidden="true">↗</span>' +
+      '</button></article>'
+    ).join("") || '<p class="empty">' +
+      (lang === "ar" ? "لا توجد نتائج مطابقة." : "No matching guides.") + "</p>";
+
+    host.querySelectorAll("[data-open-guide]").forEach(button => {
+      button.addEventListener("click", () => openGuide(button.dataset.openGuide));
+    });
   };
 
   search.addEventListener("input", render);
