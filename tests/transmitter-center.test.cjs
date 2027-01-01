@@ -5,7 +5,11 @@ const fs = require("node:fs");
 const vm = require("node:vm");
 const path = require("node:path");
 const root = path.join(__dirname, "..");
-const sandbox = { window: {}, console };
+const sandbox = {
+  window: {},
+  document: { documentElement: { lang: "ar" }, readyState: "loading", addEventListener() {} },
+  console
+};
 vm.createContext(sandbox);
 for (const file of ["professional-catalogue-data.js","professional-arabic-enrichment.js","professional-enrichment.js","transmitter-center.js"]) {
   vm.runInContext(fs.readFileSync(path.join(root, file), "utf8"), sandbox, { filename:file });
