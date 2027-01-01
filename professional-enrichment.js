@@ -592,6 +592,9 @@
     "valves-fcv":[
       {url:"https://commons.wikimedia.org/wiki/Special:FilePath/Control_valves.jpg",alt:"Three Fisher control valves with positioners",caption:"Three control-valve assemblies with positioners; model details vary.",source:"Bitjungle",sourceUrl:"https://commons.wikimedia.org/wiki/File:Control_valves.jpg",license:"CC BY-SA 4.0",kind:"application"}
     ],
+    "valves-pos":[
+      {url:"https://commons.wikimedia.org/wiki/Special:FilePath/Actuator_positioner.jpg",alt:"Actuator positioner setpoint actual-value and feedback illustration",caption:"Positioner function illustration: setpoint, actual position and feedback path. This is a schematic illustration, not a specific current product model.",source:"Khepster",sourceUrl:"https://commons.wikimedia.org/wiki/File:Actuator_positioner.jpg",license:"CC BY 3.0",kind:"diagram"}
+    ],
     "switches-px-ind":[
       {url:"https://commons.wikimedia.org/wiki/Special:FilePath/Pepperl%2BFuchs_inductive_proximity_switch_3RG4113-3AG33-PF.jpg",alt:"Pepperl+Fuchs M18 inductive proximity switch",caption:"Pepperl+Fuchs 3RG4113 M18 sensor; Commons description states an 8 mm operating distance.",source:"Lucasbosch",sourceUrl:"https://commons.wikimedia.org/wiki/File:Pepperl%2BFuchs_inductive_proximity_switch_3RG4113-3AG33-PF.jpg",license:"CC BY-SA 3.0",kind:"specific-model"}
     ],
@@ -652,7 +655,7 @@
       drawingNote:"رسم تعليمي تخطيطي مولّد للتعريف، وليس رسماً تصنيعياً أو تركيبياً خاصاً بموديل بعينه.",
       parts:"الأجزاء والتسميات",
       function:"الوظيفة",
-      related:"أجهزة ومعدات مشابهة للمقارنة",
+      related:"أجهزة قريبة أو من الفئة نفسها للمقارنة",
       comparison:"الفروق المهمة",
       sources:"صفحات الشركات والمراجع",
       notTranslated:"التسمية العربية التفصيلية غير مراجعة بعد؛ طابقها مع دليل الشركة للموديل المحدد.",
@@ -669,7 +672,7 @@
       drawingNote:"Original educational schematic; not a manufacturer drawing or model-specific installation drawing.",
       parts:"Parts and labels",
       function:"Function",
-      related:"Similar devices and equipment",
+      related:"Similar devices or records in the same category",
       comparison:"Important differences",
       sources:"Manufacturer and reference pages",
       notTranslated:"Arabic wording has not been reviewed; match this part to the exact manufacturer manual.",
@@ -740,7 +743,10 @@
       const m=partNames[clean(en)]||partNames[clean(en.replace(/\.$/,""))];
       return {number:i+1,en,ar:m?.[0]||"",functionEn:m?.[1]||"",functionAr:"",verifiedArabic:!!m};
     })).map((p,i)=>({...p,number:p.number||i+1}));
-    r.relatedIds=(similar[r.id]||[]).filter(id=>byId.has(id));
+    const curatedRelated=(similar[r.id]||[]).filter(id=>byId.has(id));
+    const sameCategory=records.filter(item=>item.category===r.category && item.id!==r.id).slice(0,4).map(item=>item.id);
+    r.relatedIds=[...new Set([...curatedRelated,...sameCategory])].slice(0,6);
+    r.relatedSource=curatedRelated.length?"curated-similarity":"same-category";
     r.comparisonNote=comparisonNotes[r.id]||null;
     r.drawingSvg=drawingSvg(r);
     r.symbolSvg=symbolSvg(r);
