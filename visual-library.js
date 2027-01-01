@@ -28,10 +28,30 @@ const diagrams=[
 {id:"dp-manifold",title:t("مبدأ DP Manifold ثلاثي الصمامات","Three-valve DP manifold concept"),desc:t("يوضح HP/LP وEqualize كمكونات فقط، وليس ترتيب تشغيل. اتبع إجراء الموقع ودليل الموديل.","Shows HP/LP and equalize components only, not valve sequencing. Follow approved site procedure."),svg:'<svg viewBox="0 0 720 220"><g fill="#142638" stroke="#4bd1df" stroke-width="2"><rect x="280" y="60" width="160" height="100" rx="12"/><rect x="40" y="85" width="105" height="55" rx="8"/><rect x="575" y="85" width="105" height="55" rx="8"/></g><g stroke="#e0b66c" stroke-width="4" fill="none"><path d="M145 112H280M440 112H575M360 60V25M195 112V70M525 112V70M360 160V195"/></g><g fill="#eaf2f7" font-size="17" text-anchor="middle"><text x="92" y="119">HP</text><text x="627" y="119">LP</text><text x="360" y="100">DP</text><text x="360" y="125">Transmitter</text><text x="195" y="58" font-size="13">Block</text><text x="525" y="58" font-size="13">Block</text><text x="360" y="216" font-size="13">Equalize</text></g></svg>'}
 ];
 function lang(){return document.documentElement.lang==="en"?"en":"ar"}
+function escapeVisual(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function openVisual(type,id){
+ const dialog=$("recordDialog"),content=$("recordDialogContent"),title=$("recordDialogTitle");if(!dialog||!content)return;
+ const l=lang();let html="",heading="";
+ if(type==="diagram"){
+  const d=diagrams.find(x=>x.id===id);if(!d)return;heading=d.title[l];
+  html='<article class="visual-dialog-record"><div class="visual-dialog-stage">'+d.svg+'</div><p>'+escapeVisual(d.desc[l])+'</p><p class="micro">'+(l==="ar"?"رسم تعليمي مفاهيمي، وليس مخطط توصيل أو تركيب خاصاً بموديل.":"Conceptual educational diagram, not a model-specific wiring or installation drawing.")+'</p></article>';
+ }else if(type==="photo"){
+  const p=photos.find(x=>x.id===id);if(!p)return;heading=p.title[l];
+  html='<article class="visual-dialog-record"><img class="visual-dialog-photo" src="'+escapeVisual(p.src)+'" alt="'+escapeVisual(p.alt)+'"><p>'+escapeVisual(p.credit)+' · CC BY-SA 4.0</p><a href="'+escapeVisual(p.page)+'" target="_blank" rel="noopener noreferrer">'+(l==="ar"?"صفحة الصورة والترخيص":"Image and licence page")+' ↗</a></article>';
+ }else if(type==="source"){
+  const s=sources[Number(id)];if(!s)return;heading=s[0];
+  html='<article class="visual-dialog-record"><small>'+escapeVisual(s[1])+'</small><p>'+escapeVisual(s[3])+'</p><a href="'+escapeVisual(s[2])+'" target="_blank" rel="noopener noreferrer">'+(l==="ar"?"فتح المرجع الأصلي":"Open original reference")+' ↗</a></article>';
+ }else return;
+ content.dataset.contentType="visual";
+ delete content.dataset.tag;
+ content.innerHTML=html;if(title)title.textContent=heading;if(!dialog.open)dialog.showModal();
+}
 function render(){
-const l=lang(),host=$("visualLibrary");if(!host)return;
-$("networkStatus").textContent=navigator.onLine?(l==="ar"?"متصل بالشبكة — الصور والمراجع الخارجية متاحة":"Online — external images and references available"):(l==="ar"?"غير متصل — الرسومات المحلية متاحة":"Offline — local diagrams remain available");
-host.innerHTML='<div class="visual-block"><h3>'+(l==="ar"?"مخططات تعليمية":"Technical diagrams")+'</h3><div class="visual-grid">'+diagrams.map(d=>'<article class="visual-card"><h4>'+d.title[l]+'</h4><div class="diagram">'+d.svg+'</div><p>'+d.desc[l]+'</p></article>').join("")+'</div></div><div class="visual-block"><h3>'+(l==="ar"?"صور معدات حقيقية":"Real equipment photographs")+'</h3><div class="photo-grid">'+photos.map(p=>'<article class="visual-card photo-card"><a href="'+p.page+'" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="'+p.src+'" alt="'+p.alt+'"></a><h4>'+p.title[l]+'</h4><p><a href="'+p.page+'" target="_blank" rel="noopener noreferrer">'+p.credit+'</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank">CC BY-SA 4.0</a></p></article>').join("")+'</div></div><div class="visual-block"><h3>'+(l==="ar"?"مكتبة المراجع العالمية":"Global technical reference library")+'</h3><div class="source-grid">'+sources.map(s=>'<article class="reference"><small>'+s[1]+'</small><h4>'+s[0]+'</h4><p>'+s[3]+'</p><a href="'+s[2]+'" target="_blank" rel="noopener noreferrer">'+(l==="ar"?"فتح المصدر":"Open source")+' ↗</a></article>').join("")+'</div></div>';
+ const l=lang(),host=$("visualLibrary");if(!host)return;
+ $("networkStatus").textContent=navigator.onLine?(l==="ar"?"متصل بالشبكة — الصور والمراجع الخارجية متاحة":"Online — external images and references available"):(l==="ar"?"غير متصل — الرسومات المحلية متاحة":"Offline — local diagrams remain available");
+ const openLabel=l==="ar"?"افتح العرض الكامل":"Open full view";
+ host.innerHTML='<div class="visual-block"><h3>'+(l==="ar"?"مخططات تعليمية":"Technical diagrams")+'</h3><div class="visual-grid">'+diagrams.map(d=>'<article class="visual-card"><h4>'+d.title[l]+'</h4><button type="button" class="visual-open-button" data-open-visual="diagram|'+d.id+'" aria-label="'+openLabel+' '+d.title[l]+'"><div class="diagram">'+d.svg+'</div><span>'+openLabel+' ↗</span></button><p>'+d.desc[l]+'</p></article>').join("")+'</div></div><div class="visual-block"><h3>'+(l==="ar"?"صور معدات حقيقية":"Real equipment photographs")+'</h3><div class="photo-grid">'+photos.map(p=>'<article class="visual-card photo-card"><button type="button" class="visual-open-button" data-open-visual="photo|'+p.id+'" aria-label="'+openLabel+' '+p.title[l]+'"><img loading="lazy" src="'+p.src+'" alt="'+p.alt+'"><span>'+openLabel+' ↗</span></button><h4>'+p.title[l]+'</h4><p><a href="'+p.page+'" target="_blank" rel="noopener noreferrer">'+p.credit+'</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></p></article>').join("")+'</div></div><div class="visual-block"><h3>'+(l==="ar"?"مكتبة المراجع العالمية":"Global technical reference library")+'</h3><div class="source-grid">'+sources.map((s,i)=>'<article class="reference"><small>'+s[1]+'</small><h4>'+s[0]+'</h4><p>'+s[3]+'</p><button type="button" class="visual-open-button" data-open-visual="source|'+i+'">'+(l==="ar"?"تفاصيل المرجع":"Reference details")+' ↗</button></article>').join("")+'</div></div>';
+ host.querySelectorAll("[data-open-visual]").forEach(button=>button.addEventListener("click",()=>{const [type,id]=button.dataset.openVisual.split("|");openVisual(type,id)}));
 }
 function searchOnline(){const q=$("onlineSearch").value.trim();if(!q)return;window.open("https://www.google.com/search?q="+encodeURIComponent(q+" instrumentation datasheet manual wiring diagram calibration"),"_blank","noopener");}
 document.addEventListener("DOMContentLoaded",()=>{

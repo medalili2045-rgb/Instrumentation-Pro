@@ -183,6 +183,8 @@
     html+='<a href="'+webUrl+'" target="_blank" rel="noopener noreferrer">'+esc(tr("searchWeb"))+' ↗</a></div>';
     html+='<p class="pro-disclaimer">'+esc(tr("disclaimer"))+'</p>';
     panel.innerHTML=html;
+    panel.dataset.contentType="catalogue";delete panel.dataset.tag;
+    const dialogTitle=$("recordDialogTitle");if(dialogTitle)dialogTitle.textContent=displayName(r);
     const dialog=$("recordDialog");if(dialog&&!dialog.open)dialog.showModal();
     panel.querySelectorAll("[data-catalogue-photo]").forEach(img=>{
       img.addEventListener("error",()=>{

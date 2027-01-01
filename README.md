@@ -123,3 +123,25 @@ Added a separate, searchable bilingual field-guide library with eleven researche
 Each guide is bilingual and links to manufacturer, ISA, IEC or FieldComm Group references. The new guide library is included in the PWA offline asset list (cache v3.2.2). Automated tests check topic coverage, bilingual completeness, source URLs and safety-boundary wording.
 
 These are general educational playbooks, not model-specific work instructions. No universal manifold valve sequence, gas-detector test interval, SIS proof-test interval, valve fail action or hazardous-area wiring rule is prescribed. Use the exact model manual, approved drawings, SRS/Cause & Effect, site permits and qualified supervision.
+
+
+## Release follow-up — v1.8.1 modal field guides
+
+- Field-guide results are now compact searchable cards; selecting a guide opens the complete bilingual guide in the shared full-screen-capable technical dialog instead of expanding a long article beneath the results.
+- The dialog includes all guide sections, safety boundaries and source links; the native dialog retains Escape dismissal and focus-return behavior.
+- Updated the Service Worker cache key to instr-pro-v3.9.0 so installed clients can fetch the changed field-guide renderer and styles.
+- Automated coverage now checks that the field-guide renderer routes selected guides into the shared dialog. Browser/device visual acceptance is still required; this change does not claim an Android manual test.
+
+
+## Release follow-up — v1.8.2 visual reference dialogs
+
+- Technical diagrams, curated equipment photographs, source-reference cards and the five educational cutaway models now have dedicated full-view actions.
+- Full-view records reuse the shared responsive modal, preserve bilingual descriptions, and retain traceable source/licence links for photographs and references.
+- Bumped the Service Worker cache to instr-pro-v3.10.0; added automated source-level checks for visual and cutaway modal actions.
+- Diagrams remain educational illustrations, not manufacturer CAD or field wiring instructions. External images and source pages still require internet access.
+
+
+### Modal behavior refinement
+
+- Field-guide detail stays in the selected language when the app language changes while its dialog is open.
+- Core-device and specialist-catalogue dialogs now label the shared window with the selected record name instead of a generic title.
