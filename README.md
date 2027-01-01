@@ -139,3 +139,9 @@ These are general educational playbooks, not model-specific work instructions. N
 - Full-view records reuse the shared responsive modal, preserve bilingual descriptions, and retain traceable source/licence links for photographs and references.
 - Bumped the Service Worker cache to instr-pro-v3.10.0; added automated source-level checks for visual and cutaway modal actions.
 - Diagrams remain educational illustrations, not manufacturer CAD or field wiring instructions. External images and source pages still require internet access.
+
+
+### Modal behavior refinement
+
+- Field-guide detail stays in the selected language when the app language changes while its dialog is open.
+- Core-device and specialist-catalogue dialogs now label the shared window with the selected record name instead of a generic title.
