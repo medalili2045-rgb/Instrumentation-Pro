@@ -80,6 +80,21 @@
       const input = form.elements.namedItem(field);
       if (input) input.value = state.data.meta[field] || "";
     }
+    renderPrintMeta();
+  }
+
+  function renderPrintMeta() {
+    const node = $("wpPrintMeta");
+    if (!node) return;
+    const labels = [
+      ["project", t("المشروع: ", "Project: ")],
+      ["area", t("المنطقة: ", "Area: ")],
+      ["preparedBy", t("أعدّه: ", "Prepared by: ")]
+    ];
+    node.textContent = labels
+      .filter(([field]) => state.data.meta[field])
+      .map(([field, label]) => label + state.data.meta[field])
+      .join("  |  ");
   }
 
   function addMetaListeners() {
@@ -89,6 +104,7 @@
       for (const field of ["project", "area", "preparedBy"]) {
         state.data.meta[field] = value(form, field);
       }
+      renderPrintMeta();
       persist();
     });
   }
@@ -127,6 +143,41 @@
     return [item.tag, item.severity, item.finding, item.itemStatus].filter(Boolean).join(" · ");
   }
 
+  function fieldLabel(field) {
+    const labels = {
+      tag: ["Tag", "Tag"], description: ["الوصف / الخدمة", "Description / Service"],
+      area: ["المنطقة", "Area"], signal: ["الإشارة", "Signal"], range: ["المدى", "Range"],
+      manufacturer: ["الشركة المصنعة", "Manufacturer"], model: ["الموديل", "Model"],
+      serial: ["الرقم التسلسلي", "Serial number"], loopId: ["رقم الحلقة", "Loop ID"],
+      signalType: ["نوع الإشارة", "Signal type"], source: ["المصدر", "Source"],
+      destination: ["الوجهة", "Destination"], expected: ["المتوقع", "Expected"],
+      observed: ["الملاحظ", "Observed"], result: ["النتيجة", "Result"],
+      notes: ["ملاحظات", "Notes"], unit: ["الوحدة", "Unit"], lrv: ["الحد الأدنى LRV", "LRV"],
+      urv: ["الحد الأعلى URV", "URV"], tolerance: ["السماحية المدخلة", "Entered tolerance"],
+      reference: ["المرجع المستخدم", "Reference standard"], maxAbsError: ["أقصى خطأ مطلق", "Maximum absolute error"],
+      status: ["حالة التحقق", "Verification status"], asFound: ["قراءات As-found", "As-found readings"],
+      finding: ["الملاحظة", "Finding"], severity: ["الأولوية", "Severity"],
+      action: ["الإجراء المقترح", "Proposed action"], itemStatus: ["حالة البند", "Item status"],
+      asLeft: ["ملاحظة As-left", "As-left note"]
+    };
+    const pair = labels[field] || [field, field];
+    return t(pair[0], pair[1]);
+  }
+
+  function renderRecordDetails(collection, item) {
+    const values = fieldsFor(collection).map(field => {
+      let raw = item[field];
+      if (raw === null || raw === undefined || raw === "") return "";
+      if (Array.isArray(raw)) raw = raw.join(" / ");
+      if (field === "status") raw = raw === "pass" ? t("مطابق ضمن السماحية المدخلة", "Within entered tolerance") : t("خارج السماحية المدخلة", "Outside entered tolerance");
+      if (field === "result") raw = ({pass:t("مطابق","Pass"),fail:t("غير مطابق","Fail"),hold:t("لم يختبر","Hold")})[raw] || raw;
+      if (field === "itemStatus") raw = ({"open":t("مفتوح","Open"),"in-progress":t("قيد المعالجة","In progress"),"closed":t("مغلق","Closed")})[raw] || raw;
+      return { field, raw };
+    }).filter(row => row.raw !== "");
+    if (!values.length) return "";
+    return `<details open class="workpack-record-details"><summary>${esc(t("عرض جميع الحقول","View all fields"))}</summary><dl>${values.map(row => `<div><dt>${esc(fieldLabel(row.field))}</dt><dd>${esc(row.raw)}</dd></div>`).join("")}</dl></details>`;
+  }
+
   function renderRecords() {
     for (const collection of COLLECTIONS) {
       const list = $("wpList-" + collection);
@@ -136,7 +187,7 @@
       if (!list) continue;
       list.innerHTML = rows.length ? rows.map(item => `
         <article class="workpack-record">
-          <div class="workpack-record-copy"><strong>${esc(item.tag || item.loopId || titleFor(collection))}</strong><p>${esc(recordSummary(collection, item))}</p><small>${esc(item.createdAt ? new Date(item.createdAt).toLocaleString(state.language === "en" ? "en-GB" : "ar-DZ") : "")}</small></div>
+          <div class="workpack-record-copy"><strong>${esc(item.tag || item.loopId || titleFor(collection))}</strong><p>${esc(recordSummary(collection, item))}</p><small>${esc(item.createdAt ? new Date(item.createdAt).toLocaleString(state.language === "en" ? "en-GB" : "ar-DZ") : "")}</small>${renderRecordDetails(collection, item)}</div>
           <button type="button" class="workpack-delete" data-wp-delete data-collection="${collection}" data-id="${esc(item.id)}" aria-label="${esc(t("حذف السجل","Delete record"))}">×</button>
         </article>`).join("") : `<p class="workpack-empty">${esc(t("لا توجد سجلات بعد.","No records yet."))}</p>`;
     }
@@ -273,6 +324,10 @@
       for (const item of state.data[collection]) {
         rows.push({
           recordType: titleFor(collection), ...item,
+          project: state.data.meta.project,
+          area: state.data.meta.area,
+          preparedBy: state.data.meta.preparedBy,
+          assetArea: collection === "assets" ? item.area : "",
           asFound: item.asFound ? item.asFound.join(" | ") : "",
           results: item.results ? item.results.map(point => point.error).join(" | ") : ""
         });
@@ -280,8 +335,11 @@
     }
     const fields = [
       { key: "recordType", label: t("نوع السجل","Record type") },
+      { key: "project", label: t("المشروع","Project") },
+      { key: "area", label: t("منطقة المشروع","Project area") },
+      { key: "preparedBy", label: t("أعدّه","Prepared by") },
       { key: "tag", label: "Tag" }, { key: "loopId", label: "Loop ID" },
-      { key: "description", label: t("الوصف","Description") }, { key: "area", label: t("المنطقة","Area") },
+      { key: "description", label: t("الوصف","Description") }, { key: "assetArea", label: t("منطقة الجهاز","Asset area") },
       { key: "signal", label: t("الإشارة","Signal") }, { key: "signalType", label: t("نوع الإشارة","Signal type") },
       { key: "range", label: t("المدى","Range") }, { key: "manufacturer", label: t("الشركة","Manufacturer") },
       { key: "model", label: "Model" }, { key: "serial", label: "Serial" },

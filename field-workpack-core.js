@@ -100,7 +100,7 @@
   function toCSV(rows, fields) {
     const columns = Array.isArray(fields) ? fields : [];
     const data = Array.isArray(rows) ? rows : [];
-    const header = columns.map(field => csvCell(field.label || field.key || "")).join(",");
+    const header = columns.map(field => csvCell(typeof field === "string" ? field : field.label || field.key || "")).join(",");
     const lines = data.map(row => columns.map(field => {
       const key = typeof field === "string" ? field : field.key;
       return csvCell(key ? row?.[key] : "");
