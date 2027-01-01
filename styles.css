@@ -229,3 +229,23 @@ html[dir="ltr"] .guide-section ul{padding:0 0 12px 20px}
 .pro-drawing-concept{margin-top:10px;padding:12px 14px;border-inline-start:3px solid var(--cyan);background:#102335;border-radius:9px}
 .pro-drawing-concept b{font-size:12px;color:var(--cyan)}
 .pro-drawing-concept p{font-size:11px;line-height:1.9;color:var(--text);margin:6px 0 0}
+
+
+/* PRO record dialog: open technical records above the catalogue, never below it */
+.record-dialog{width:min(1040px,calc(100vw - 28px));max-width:none;max-height:min(92dvh,980px);padding:0;border:1px solid var(--line);border-radius:18px;background:var(--bg);color:var(--text);box-shadow:0 24px 90px #000b;overflow:hidden}
+.record-dialog::backdrop{background:#02070dcc;backdrop-filter:blur(5px)}
+.record-dialog[open]{display:flex;flex-direction:column}
+.record-dialog-top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;background:#0b1825f5;border-bottom:1px solid var(--line)}
+.record-dialog-top strong{font-size:14px;color:var(--cyan)}
+.record-dialog-close{width:40px;height:40px;border:1px solid var(--line);border-radius:11px;background:var(--panel2);color:var(--text);font-size:25px;line-height:1}
+.record-dialog-content{overflow:auto;overscroll-behavior:contain;padding:clamp(12px,2.5vw,24px);min-height:0}
+.record-dialog-content .pro-detail-heading{position:relative;top:auto}
+.record-dialog-content .pro-detail-heading #proBack{display:none}
+.record-dialog-content .pro-detail,.record-dialog-content .detail{display:block}
+.record-dialog-content .pro-detail-grid,.record-dialog-content .detail-grid{min-width:0}
+.record-dialog-content img{max-width:100%;height:auto}
+@media(max-width:640px){
+ .record-dialog{width:100vw;height:100dvh;max-height:100dvh;margin:0;border:0;border-radius:0}
+ .record-dialog-top{padding-top:max(10px,env(safe-area-inset-top));}
+ .record-dialog-content{padding:12px 14px max(22px,env(safe-area-inset-bottom))}
+}
