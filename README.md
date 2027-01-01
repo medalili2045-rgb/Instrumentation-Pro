@@ -163,3 +163,12 @@ These are general educational playbooks, not model-specific work instructions. N
 - Preserved model-specific values, order codes and wiring details as unfilled unless supported by exact documentation. Added no universal voltage, pressure, torque or test interval.
 - Service Worker cache key updated to instr-pro-v3.12.0. The new batch is covered by the existing Arabic enrichment tests.
 - The 48 translated records are a growing subset of the 127-record catalogue; remaining records still need the same review and bilingual treatment.
+
+
+## Release follow-up — v1.9.2 Arabic valves, piping, machinery and bolting
+
+- Expanded Arabic technical detail to 76 of the 127 catalogue records, adding eight valve/actuator types, six piping joint/accessory types, six rotating/static equipment types and eight bolting/anchor/washer references.
+- Each new record includes Arabic explanations of operating principle, components, inspection, fault patterns and safety boundaries.
+- Distinguished pressure-process fasteners from structural bolting, pressure regulators from safety relief devices, and check valves from positive isolation devices.
+- Added no universal torque, voltage or pressure ratings. Selection remains dependent on the current standard edition, project material class and exact manufacturer documents.
+- Updated Service Worker cache to instr-pro-v3.13.0 and expanded automated regression tests to cover 76 Arabic records.
