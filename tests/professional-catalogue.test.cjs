@@ -85,6 +85,13 @@ test("fault symptoms, causes, diagnostic checks and corrective actions find thei
   assert.ok(search.scoreRecord(pt, "loop supply") > 0, "loop-supply cause must find its pressure transmitter");
 });
 
+test("float, capacitance and thermal-flow dossier content is searchable",()=>{
+  const byId=id=>records.find(record=>record.id===id);
+  assert.ok(search.scoreRecord(byId("level-ls-float"),"float switch")>0);
+  assert.ok(search.scoreRecord(byId("level-ls-cap"),"capacitance")>0);
+  assert.ok(search.scoreRecord(byId("flow-ft-thermal"),"sensor dirty")>0);
+});
+
 test("new pressure-switch, vibrating-fork and flow dossiers are searchable",()=>{
   const byId=id=>records.find(record=>record.id===id);
   assert.ok(search.scoreRecord(byId("pressure-ps"),"CUT-IN")>0);
