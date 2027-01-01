@@ -85,6 +85,14 @@ test("fault symptoms, causes, diagnostic checks and corrective actions find thei
   assert.ok(search.scoreRecord(pt, "loop supply") > 0, "loop-supply cause must find its pressure transmitter");
 });
 
+test("new pressure-switch, vibrating-fork and flow dossiers are searchable",()=>{
+  const byId=id=>records.find(record=>record.id===id);
+  assert.ok(search.scoreRecord(byId("pressure-ps"),"CUT-IN")>0);
+  assert.ok(search.scoreRecord(byId("level-ls-vib"),"vibration")>0);
+  assert.ok(search.scoreRecord(byId("flow-ft-vortex"),"signal strength")>0);
+  assert.ok(search.scoreRecord(byId("flow-ft-ult"),"sound velocity")>0);
+});
+
 test("specialist dossier symptoms and checks are searchable from non-transmitter equipment profiles", () => {
   const byId = id => records.find(record => record.id === id);
   assert.ok(search.scoreRecord(byId("temperature-te-tc"), "CJC") > 0, "thermocouple CJC diagnostics must find the thermocouple profile");
