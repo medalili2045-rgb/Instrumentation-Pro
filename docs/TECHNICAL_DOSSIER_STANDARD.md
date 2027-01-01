@@ -24,6 +24,8 @@ Prioritise pressure/DP, temperature, level, flow, control valves/positioners, sw
 - Maintain bidirectional links: equipment profile → relevant fault cases, and fault/symptom/cause/test/remedy search → applicable equipment profiles.
 - A diagnostic case should carry structured symptom, likely causes, verification steps and corrective action fields, with bilingual values where available.
 - Search indexing must include diagnostic symptom, cause, verification and corrective-action text, not only equipment names and model numbers.
+- Search indexing must also include bilingual specialist dossier content so fault and verification guidance for temperature, level, flow, valves, gas detection and other families resolves to its owning equipment profile.
+- Common Arabic and French field terms may map to canonical English equipment terms for discovery, without fabricating translated technical instructions or changing the dossier evidence scope.
 - Reuse one shared renderer for the equipment detail view so transmitter and non-transmitter records do not display duplicated or conflicting fault panels.
 - Preserve evidence scope: a family-level case is not an exact-model procedure. Exact terminal checks, configuration changes, trims, pressure-boundary work and hazardous-area actions require the matching manual and approved site documents.
 - Each corrective action must follow from the diagnostic result and include post-repair verification; avoid presenting an unverified first response as a confirmed repair.
