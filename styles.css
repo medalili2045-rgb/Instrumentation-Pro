@@ -291,6 +291,7 @@ html[dir="ltr"] .guide-section ul{padding:0 0 12px 20px}
 
 
 /* Local-first field engineering workpack */
+.workpack-print-meta{display:none;font-size:12px;line-height:1.8;padding:10px 0;border-bottom:1px solid var(--line);margin:8px 0 14px}
 .workpack-safety,.workpack-footnote{padding:13px 15px;border:1px solid #745c31;border-radius:12px;background:#241f16;color:var(--text);font-size:12px;line-height:1.9;margin:14px 0}
 .workpack-safety strong{display:block;color:var(--gold);margin-bottom:5px}
 .workpack-safety p{margin:0}
@@ -342,6 +343,13 @@ html[dir="ltr"] .guide-section ul{padding:0 0 12px 20px}
  main>.view{display:none!important}
  #workpack{display:block!important;color:#111!important;background:#fff!important}
  #workpack .workpack-toolbar,#workpack form,#workpack .workpack-delete{display:none!important}
+ #workpack .workpack-print-meta{display:block!important;color:#111!important}
+ #workpack .workpack-record-details{margin-top:8px;font-size:11px}
+ #workpack .workpack-record-details summary{cursor:pointer;color:#111!important}
+ #workpack .workpack-record-details dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 12px;margin:7px 0}
+ #workpack .workpack-record-details dl>div{display:flex;gap:7px;min-width:0;border-bottom:1px solid #ddd;padding:3px 0}
+ #workpack .workpack-record-details dt{font-weight:700;flex:0 0 38%;overflow-wrap:anywhere}
+ #workpack .workpack-record-details dd{margin:0;min-width:0;overflow-wrap:anywhere}
  #workpack .workpack-grid{display:block!important}
  #workpack .workpack-panel{break-inside:avoid;margin:10px 0;background:#fff!important;color:#111!important;border:1px solid #bbb!important;box-shadow:none!important}
  #workpack .workpack-record{break-inside:avoid;background:#fff!important;color:#111!important;border-color:#bbb!important}
@@ -349,3 +357,10 @@ html[dir="ltr"] .guide-section ul{padding:0 0 12px 20px}
  #workpack .workpack-safety{background:#fff!important;border-color:#777!important}
  #workpack .tag{color:#111!important;border-color:#777!important}
 }
+
+.workpack-record-details{margin-top:7px;font-size:10px;color:var(--muted)}
+.workpack-record-details summary{cursor:pointer;color:var(--cyan);font-weight:700;padding:4px 0}
+.workpack-record-details dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 12px;margin:6px 0}
+.workpack-record-details dl>div{display:flex;gap:7px;min-width:0;border-bottom:1px solid var(--line);padding:4px 0}
+.workpack-record-details dt{font-weight:700;flex:0 0 38%;overflow-wrap:anywhere}
+.workpack-record-details dd{margin:0;min-width:0;overflow-wrap:anywhere;color:var(--text)}
