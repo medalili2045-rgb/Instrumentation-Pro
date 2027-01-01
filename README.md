@@ -5,7 +5,7 @@
 ## Release v1.8.0 — visual technical records and comparison layer
 
 - Added an enrichment layer to the 127-record catalogue: generated identification diagrams, simplified instrument/function marks, named component cards, component functions, related-device navigation, and focused comparison notes for key instrument families.
-- Added curated photo/source records for selected pressure gauges, control valves, inductive proximity sensors, electromagnetic flowmeters, flange joints and centrifugal pumps. Captions distinguish exact-model photos from general application or comparison images.
+- Added curated photo/source records for selected pressure transmitters/gauges, thermocouple applications, control valves, inductive proximity sensors, electromagnetic and Coriolis flowmeters, orifice plates, flange joints and centrifugal pumps. Captions distinguish exact-model photos from general application or comparison images.
 - Added more direct manufacturer/standards reference links for selected models and material families.
 - Component diagrams are original educational schematics, not manufacturer-specific CAD, wiring or installation drawings. Simplified instrument bubbles are not a substitute for the project-adopted ISA-5.1 symbol set.
 - Detailed bilingual part labels are curated for selected high-priority device families; other records use mapped general component labels where available. Unreviewed Arabic component names remain marked for exact-manual verification.
