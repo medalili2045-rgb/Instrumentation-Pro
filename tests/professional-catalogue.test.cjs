@@ -17,6 +17,11 @@ vm.runInContext(
   { filename: "professional-catalogue-data.js" }
 );
 vm.runInContext(
+  fs.readFileSync(path.join(__dirname, "../technical-dossiers.js"), "utf8"),
+  sandbox,
+  { filename: "technical-dossiers.js" }
+);
+vm.runInContext(
   fs.readFileSync(path.join(__dirname, "../professional-catalogue.js"), "utf8"),
   sandbox,
   { filename: "professional-catalogue.js" }
@@ -78,6 +83,24 @@ test("fault symptoms, causes, diagnostic checks and corrective actions find thei
   const pt = byId("pressure-pt");
   assert.ok(search.scoreRecord(pt, "0 mA") > 0, "zero-current symptom must find its pressure transmitter");
   assert.ok(search.scoreRecord(pt, "loop supply") > 0, "loop-supply cause must find its pressure transmitter");
+});
+
+test("specialist dossier symptoms and checks are searchable from non-transmitter equipment profiles", () => {
+  const byId = id => records.find(record => record.id === id);
+  assert.ok(search.scoreRecord(byId("temperature-te-tc"), "CJC") > 0, "thermocouple CJC diagnostics must find the thermocouple profile");
+  assert.ok(search.scoreRecord(byId("level-lt-radar"), "Echo diagnostics") > 0, "radar echo diagnostics must find the radar profile");
+  assert.ok(search.scoreRecord(byId("analysis-gd"), "Bump test") > 0, "gas detector bump-test guidance must find the gas detector profile");
+  assert.ok(search.scoreRecord(byId("valves-fcv"), "fail action") > 0, "control-valve fail-action guidance must find the valve profile");
+  assert.ok(search.scoreRecord(byId("flow-ft-mag"), "débit") > 0, "French flow terminology must find a flowmeter profile");
+  assert.ok(search.scoreRecord(byId("valves-fcv"), "vanne") > 0, "French valve terminology must find a control-valve profile");
+  assert.ok(search.scoreRecord(byId("pressure-pt"), "ضغط") > 0, "Arabic pressure terminology must find a pressure profile");
+});
+
+test("specialist dossier search text is bilingual and preserves family-level evidence scope", () => {
+  const dossier = sandbox.window.InstrumentationTechnicalDossiers;
+  assert.ok(dossier.searchText("temperature-te-tc").includes("CJC"));
+  assert.ok(dossier.searchText("temperature-te-tc").includes("التحقق والتشخيص"));
+  assert.equal(dossier.searchText("not-a-dossier"), "");
 });
 
 test("search matches product families, model identifiers, aliases and equipment grades", () => {
