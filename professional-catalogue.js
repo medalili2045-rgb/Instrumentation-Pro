@@ -145,6 +145,7 @@
     const hasArabicGaps=lang()==="ar"&&["principle","components","inspection","faults","safety"].some(key=>r[key]&&!r.arabicTechnical?.[key]);
     let html='<div class="pro-detail-heading"><div><small>'+esc(category)+' · '+esc(tr("tag"))+': '+esc(r.tag||"—")+'</small><h3>'+esc(displayName(r))+'</h3></div><button type="button" class="ghost" id="proBack">'+esc(tr("back"))+'</button></div>';
     html+='<div class="pro-detail-models"><b>'+esc(tr("models"))+'</b><p>'+esc(models.join(" · ")||"—")+'</p></div>';
+    html+=window.InstrumentationTechnicalDossiers?.renderCoverage(r,lang())||"";
     if(hasArabicGaps)html+='<p class="pro-language-note">بعض الحقول التفصيلية لهذا الجهاز ما زالت معروضة بالنص الإنجليزي الأصلي، ويُشار إليها بوضوح في عنوان الحقل.</p>';
     html+='<div class="pro-detail-grid">';
     if(r.principle)html+='<article><h4>'+esc(technicalHeading("principle"))+'</h4><p>'+esc(technicalValue("principle"))+'</p></article>';
@@ -185,6 +186,7 @@
     html+=refs.length?refs.map(ref=>'<a href="'+esc(ref.url)+'" target="_blank" rel="noopener noreferrer">'+esc(ref.label||ref.url)+' ↗</a>').join(""):'<p>'+esc(tr("searchWeb"))+'</p>';
     html+=manufacturerPages.map(ref=>'<a href="'+esc(ref[1])+'" target="_blank" rel="noopener noreferrer">'+esc(ref[0])+' ↗</a>').join("");
     html+='<a href="'+webUrl+'" target="_blank" rel="noopener noreferrer">'+esc(tr("searchWeb"))+' ↗</a></div>';
+    html+=window.InstrumentationTechnicalDossiers?.render(r,lang())||"";
     html+='<p class="pro-disclaimer">'+esc(tr("disclaimer"))+'</p>';
     panel.innerHTML=html;
     panel.dataset.contentType="catalogue";delete panel.dataset.tag;
