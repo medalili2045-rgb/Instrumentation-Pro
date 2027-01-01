@@ -90,6 +90,13 @@ test("similar-device links point to existing catalogue records", () => {
   assert.ok(byId("pressure-pt").relatedIds.includes("pressure-pdt"));
   assert.ok(byId("switches-px-ind").relatedIds.includes("switches-px-cap"));
   assert.ok(byId("bolting-stud-b7").relatedIds.includes("bolting-stud-b7m"));
+  const categoryCounts = new Map();
+  for (const record of records) categoryCounts.set(record.category, (categoryCounts.get(record.category)||0)+1);
+  for (const record of records) {
+    if (categoryCounts.get(record.category)>1) {
+      assert.ok(record.relatedIds.length>0, "same-category comparison links missing: " + record.id);
+    }
+  }
 });
 
 test("priority comparisons distinguish similar measurement principles", () => {
@@ -110,7 +117,7 @@ test("curated images carry traceable source, caption and licence metadata", () =
       assert.match(photo.url, /^https:\/\//);
       assert.match(photo.sourceUrl, /^https:\/\//);
       assert.ok(photo.alt && photo.caption && photo.source && photo.license);
-      assert.ok(["specific-model", "product-family", "application", "comparison-only"].includes(photo.kind));
+      assert.ok(["specific-model", "product-family", "application", "comparison-only", "diagram"].includes(photo.kind));
     }
   }
 });
@@ -140,6 +147,7 @@ test("additional photos are correctly typed as family or application visuals", (
   assert.equal(byId("temperature-te-tc").photos.at(-1).kind, "application");
   assert.equal(byId("flow-ft-coriolis").photos.at(-1).kind, "product-family");
   assert.equal(byId("flow-fe-orifice").photos.at(-1).kind, "specific-model");
+  assert.equal(byId("valves-pos").photos.at(-1).kind, "diagram");
 });
 
 test("simplified instrument bubble is not mislabelled as an official ISA drawing", () => {
