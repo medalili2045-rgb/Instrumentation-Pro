@@ -21,3 +21,12 @@ test("engineering visual atlas is wired into the existing visual section and And
   assert.match(sw, /\.\/engineering-visuals\.js/);
   assert.match(css, /\.engineering-model/);
 });
+
+
+test("engineering cutaway models expose a dedicated modal detail action", () => {
+  const fs = require("node:fs");
+  const source = fs.readFileSync(require.resolve("../engineering-visuals.js"), "utf8");
+  assert.match(source, /data-open-model/);
+  assert.match(source, /recordDialogContent/);
+  assert.match(source, /showModal\(\)/);
+});
