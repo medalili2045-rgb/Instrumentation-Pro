@@ -37,7 +37,7 @@
   const textValue = (v) => typeof v === "string" ? v : (v && typeof v === "object" ? (v[lang()] || v.en || v.ar || "") : "");
   const normalize = (value) => String(value ?? "")
     .normalize("NFKD")
-    .replace(/[\\u0300-\\u036f]/g,"")
+    .replace(/[\u0300-\u036f]/g,"")
     .toLocaleLowerCase()
     .replace(/[\u064B-\u065F\u0670]/g,"")
     .replace(/[^\p{L}\p{N}]+/gu," ")
