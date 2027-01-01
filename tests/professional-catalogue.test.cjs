@@ -21,6 +21,11 @@ vm.runInContext(
   sandbox,
   { filename: "professional-catalogue.js" }
 );
+vm.runInContext(
+  fs.readFileSync(path.join(__dirname, "../transmitter-center.js"), "utf8"),
+  sandbox,
+  { filename: "transmitter-center.js" }
+);
 const records = sandbox.window.InstrumentationProfessionalCatalogue;
 const search = sandbox.window.InstrumentationCatalogueSearch;
 
@@ -62,6 +67,17 @@ test("unified index removes exact duplicate entries across existing catalogues",
   const merged=search.buildIndex();
   const matches=merged.filter(record=>record.tag==="PT" && record.name?.en?.toLowerCase()==="pressure transmitter");
   assert.equal(matches.length,1,"matching base/specialist records should not appear twice");
+});
+
+test("fault symptoms, causes, diagnostic checks and corrective actions find their exact equipment profile", () => {
+  const byId = id => records.find(record => record.id === id);
+  const dp = byId("pressure-pdt");
+  assert.ok(search.scoreRecord(dp, "Equalizing path") > 0, "DP equalizing-path symptom/cause must find its transmitter");
+  assert.ok(search.scoreRecord(dp, "HP LP crossed") > 0, "HP/LP fault must find its DP transmitter");
+  assert.ok(search.scoreRecord(dp, "zero trim") > 0, "corrective-action caution must be searchable");
+  const pt = byId("pressure-pt");
+  assert.ok(search.scoreRecord(pt, "0 mA") > 0, "zero-current symptom must find its pressure transmitter");
+  assert.ok(search.scoreRecord(pt, "loop supply") > 0, "loop-supply cause must find its pressure transmitter");
 });
 
 test("search matches product families, model identifiers, aliases and equipment grades", () => {
