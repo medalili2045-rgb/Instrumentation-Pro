@@ -190,5 +190,24 @@
     ]
   };
   for (const record of entries) record.photos = photoMap[record.id] || [];
+  const additionalManuals = {
+    "pressure-ps":[
+      {label:"Danfoss KP pressure switch — official datasheet (KP family)",url:"https://assets.danfoss.com/documents/latest/571562/AI552626450143en-000101.pdf"},
+      {label:"Danfoss KP pressure switch — official setting instructions",url:"https://assets.danfoss.com/documents/latest/207508/AI213186439478en-001203.pdf"}
+    ],
+    "level-ls-vib":[
+      {label:"Endress+Hauser Liquiphant FTL51 — official support and document index",url:"https://www.endress.com/en/support-overview/contact-support/support-liquiphant-m-ftl51"},
+      {label:"Endress+Hauser Liquiphant FTL51B with QML51 — exact-variant diagnostics manual",url:"https://bdih-download.endress.com/file/381d5b361d265648f1060bffcf0d6171/BA02593FEN_0326-00.pdf"}
+    ],
+    "flow-ft-vortex":[
+      {label:"Emerson Rosemount 8800D HART — official reference manual, troubleshooting section",url:"https://www.emerson.com/is/content/emerson/en/measurement-instrumentation/technical/products/flow--vortex/documents/doc-rosemount-8800-00809-0100-4004.pdf"},
+      {label:"Emerson Rosemount 8800D FOUNDATION Fieldbus — official reference manual",url:"https://www.emerson.com/is/content/emerson/en/measurement-instrumentation/technical/products/flow--vortex/documents/manual-rosemount-8800d-series-vortex-flowmeter-with-foundation-fieldbus.pdf"}
+    ],
+    "flow-ft-ult":[
+      {label:"Endress+Hauser Prosonic Flow 92F — official operating instructions",url:"https://bdih-download.endress.com/file/5a1766ebcea806f03da02b0cd0b97ded/BA00128DEN_1310.pdf"},
+      {label:"Endress+Hauser Prosonic Flow I — 2024 brief instructions, sensor and transmitter parts",url:"https://bdih-download.endress.com/files/DLA/005056A500261EDF84BFD6F99A6C7CD2/KA01511DEN_0224-00.pdf"}
+    ]
+  };
+  for (const record of entries) record.references.push(...(additionalManuals[record.id] || []));
   window.InstrumentationProfessionalCatalogue = entries;
 })();
