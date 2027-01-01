@@ -357,17 +357,6 @@
     ]
   };
 
-  const manufacturerPages = {
-    "pressure-pt":[["Emerson Rosemount 3051 product family","https://www.emerson.com/en/measurement-instrumentation/products/rosemount-3051-pressure-transmitter-family"],["Siemens SITRANS P320/P420","https://www.siemens.com/en-us/products/sitrans/p320-p420/"]],
-    "valves-pos":[["Siemens SIPART PS2 official page","https://www.siemens.com/en-us/products/sitrans/sipart-ps2/"],["Emerson Fisher DVC6200","https://www.emerson.com/en/final-control/products/fisher-dvc6200"]],
-    "level-lt-ult":[["Endress+Hauser Prosonic FMU90","https://www.us.endress.com/en/field-instruments-overview/level-measurement/Ultrasonic-Prosonic-FMU90"]],
-    "flow-ft-mag":[["KROHNE electromagnetic flowmeter family","https://www.krohne.com/en/products/flow-measurement/electromagnetic-flowmeters"]],
-    "switches-px-ind":[["Pepperl+Fuchs inductive sensors","https://www.pepperl-fuchs.com/global/en/classid_142.htm"]],
-    "bolting-stud-b7":[["ASTM A193/A193M bolting material","https://store.astm.org/a0193_a0193m-26.html"],["ASTM A194/A194M nuts","https://store.astm.org/a0194_a0194m-26.html"]],
-    "piping-flg-wn":[["ASME B16.5 flange standard","https://www.asme.org/codes-standards/find-codes-standards/b16-5-pipe-flanges-flanged-fittings-nps-1-2-nps-24-metric-inch-standard/2025"]],
-    "valves-cv-globe":[["ASME B16.34 valve standard","https://www.asme.org/codes-standards/find-codes-standards/b16-34-valves-flanged-threaded-welding-end"]]
-  };
-
   const categoryName = {
     pressure:["ضغط","Pressure"],temperature:["حرارة","Temperature"],level:["مستوى","Level"],flow:["تدفق","Flow"],analysis:["تحليل","Analysis"],switches:["مفاتيح وحساسات","Switches & sensors"],valves:["صمامات","Valves"],piping:["أنابيب وفلنجات","Piping & flanges"],mechanical:["معدات ميكانيكية","Mechanical equipment"],bolting:["مسامير وربط","Bolting"],automation:["تحكم وكهرباء","Automation & electrical"]
   };
