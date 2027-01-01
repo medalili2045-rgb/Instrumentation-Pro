@@ -131,7 +131,7 @@
     const r=state.records.find(x=>x.id===id);
     if(!r) return;
     state.selected=id;
-    const panel=$("professionalDetail");
+    const panel=$("recordDialogContent");
     if(!panel) return;
     const models=(r.models||[]);
     const refs=(r.references||[]);
@@ -197,7 +197,7 @@
       panel.classList.add("hidden");
       if(returnToSearch)$("professionalResults")?.scrollIntoView({behavior:"smooth",block:"start"});
     });
-    panel.scrollIntoView({behavior:"smooth",block:"start"});
+    
   }
 
   function bindResultClicks(host) {
@@ -211,7 +211,7 @@
     state.query=$("professionalSearch")?.value||"";
     state.category=$("professionalCategory")?.value||"all";
     renderResults(state.query,state.category,$("professionalResults"),$("professionalCount"));
-    $("professionalDetail")?.classList.add("hidden");
+    
   }
 
   function bindPhotoLookup() {
