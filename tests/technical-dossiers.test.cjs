@@ -171,3 +171,16 @@ test("valve actuators, MAXUM II GC and GuardLogix 5580 have model-scoped dossier
 test("specialist view distinguishes family explanation from exact-model instruction",()=>{const html=api.render({id:"pressure-pt"},"ar");assert.match(html,/مرسل الضغط/);assert.match(html,/عائلة المنتج/);assert.match(html,/لكل موديل/);assert.match(html,/(رمز|رقم) الطلب/);assert.match(html,/LOTO/);});
 test("all records receive a model and safety verification fallback",()=>{const html=api.render({id:"not-listed"},"en");assert.match(html,/General verification dossier/);assert.match(html,/Complete model, order code and serial number/);assert.match(html,/approved procedure/);});
 test("coverage counts recorded content without claiming readiness",()=>{const html=api.renderCoverage({id:"pressure-pt",detailedParts:[{en:"Sensor",ar:"حساس",functionEn:"Measures",functionAr:"يقيس"}],photos:[{}],references:[{}],manufacturerPages:[[]]},"ar");assert.match(html,/تغطية المعلومات المسجلة/);assert.match(html,/أجزاء مسماة/);assert.match(html,/لا يمثل درجة دقة/);});
+
+test("Rosemount 3051P HART terminal guidance is explicitly model-scoped and manufacturer-linked",()=>{
+  const html=api.render({id:"pressure-pt"},"en");
+  assert.match(html,/Rosemount 3051P/);
+  assert.match(html,/pwr\/comm\+/);
+  assert.match(html,/pwr\/comm−/);
+  assert.match(html,/RL ≥ 250 Ω/);
+  assert.match(html,/TEST terminals/);
+  assert.match(html,/00809-0700-4001/);
+  const indexed=api.searchText("pressure-pt");
+  assert.match(indexed,/Rosemount 3051P In-Line/);
+  assert.match(indexed,/April 2024/);
+});
