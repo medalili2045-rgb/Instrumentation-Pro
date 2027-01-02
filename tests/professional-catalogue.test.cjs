@@ -323,7 +323,7 @@ test("newly expanded diagnostic equipment retains detailed parts, photos and man
     ["switches-px-ind","pepperl-fuchs.com",true],["pressure-msv","emerson.com",true],
     ["analysis-ait-cond","endress.com",true],["analysis-fd","msasafety.com",true],
     ["switches-pickup","barksdale.com",true],["analysis-ait-do","endress.com",true],
-    ["analysis-ait-orp","endress.com",false],["analysis-ait-o2","siemens.com",false],
+    ["analysis-ait-orp","endress.com",true],["analysis-ait-o2","siemens.com",false],
     ["analysis-ait-gas","siemens.com",false]
   ];
   for(const [id,host,hasPhoto] of expected){
