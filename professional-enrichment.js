@@ -1047,6 +1047,36 @@
       ar:"سلامة الوصلة تعتمد على توافق الفلنجتين والحشية والبراغي وموادها وتشطيب سطح الإحكام ونمط الشد وتسلسله. لا يوجد عزم شد عام يصلح لكل وصلة.",
       en:"Joint integrity depends on flange compatibility, gasket, bolting, materials, facing finish and approved tightening pattern. There is no universal torque for every joint."
     }
+    "mechanical-pump-cent":[
+      T("Motor","المحرك","Drives the pump shaft through a coupling.","يقود عمود المضخة عبر القارنة.")
+    ],
+    "pressure-msv":[
+      T("Manifold body","جسم المانيفولد","Pressure-rated block with ports matching the transmitter and process interface.","كتلة مصنفة للضغط بمنافذ تطابق المرسل ووصلة العملية."),
+      T("Isolation / block valves","صمامات العزل","Isolate the transmitter from the process; count and orientation vary by configuration.","تعزل المرسل عن العملية؛ العدد والاتجاه يختلفان حسب التكوين."),
+      T("Equalizing valve","صمام الموازنة","Balances HP and LP sides on applicable differential-pressure configurations.","يوازن جانبي HP وLP في تكوينات فرق الضغط المناسبة."),
+      T("Vent / test ports","منافذ التنفيس والاختبار","Provide controlled vent or test access only as specified by the exact drawing.","توفر وصولاً مضبوطاً للتنفيس أو الاختبار حسب الرسم المحدد."),
+      T("Packing, stem and handle","الحشوة والساق والمقبض","Provide valve sealing and operation; material and maintenance are model-specific.","توفر إحكام الصمام وتشغيله؛ المواد والصيانة خاصة بالموديل.")
+    ],
+    "analysis-ait-cond":[
+      T("Conductivity cell / electrodes","خلية التوصيلية / الأقطاب","Measures conductance; geometry and cell constant define the usable range.","تقيس الناقلية؛ هندسة الخلية وثابتها يحددان مجال الاستخدام."),
+      T("Temperature element","عنصر قياس الحرارة","Provides temperature input for configured compensation.","يوفر مدخل الحرارة للتعويض المضبوط."),
+      T("Sensor body / insulation","جسم الحساس / العزل","Holds electrodes and provides chemical/mechanical protection.","يثبت الأقطاب ويوفر الحماية الكيميائية والميكانيكية."),
+      T("Memosens connector / cable","موصل Memosens / الكابل","Carries digital sensor data and measurement signal to the transmitter.","ينقل بيانات الحساس الرقمية وإشارة القياس إلى المرسل.")
+    ],
+    "analysis-fd":[
+      T("Optical window","النافذة البصرية","Protects the optical path while allowing flame radiation to reach the detector.","تحمي المسار البصري وتسمح بوصول إشعاع اللهب إلى الكاشف."),
+      T("Multi-spectrum detector elements","عناصر الكشف متعددة الأطياف","Evaluate selected infrared bands for flame discrimination.","تقيّم نطاقات الأشعة تحت الحمراء المختارة لتمييز اللهب."),
+      T("Optical reflector / field of view","العاكس البصري / مجال الرؤية","Shapes the optical path and detection field as designed.","يشكل المسار البصري ومجال الكشف حسب التصميم."),
+      T("Electronics and status LEDs","الإلكترونيات ومؤشرات الحالة","Process signals and report alarm/fault state.","تعالج الإشارات وتعرض حالة الإنذار/العطل."),
+      T("Analog and relay outputs","مخارج تماثلية ومرحلية","Interface the detector with the fire and gas system.","تربط الكاشف بنظام الحريق والغاز.")
+    ],
+    "switches-pickup":[
+      T("Permanent magnet","مغناطيس دائم","Creates the static magnetic field for a passive variable-reluctance pickup.","ينشئ المجال المغناطيسي الثابت في حساس الممانعة المتغيرة السلبي."),
+      T("Pole piece / sensing tip","قطب مغناطيسي / رأس الاستشعار","Concentrates flux toward the passing ferrous target.","يركز الفيض نحو الهدف الحديدي المار."),
+      T("Pickup coil","ملف الالتقاط","Generates an AC signal as target teeth change magnetic flux.","يولد إشارة متناوبة عند تغيير أسنان الهدف للفيض المغناطيسي."),
+      T("Threaded body and locknut","الجسم الملولب وصامولة القفل","Provide mechanical mounting and air-gap adjustment.","يوفران التثبيت الميكانيكي وضبط الفجوة."),
+      T("Two-pin connector","موصل ثنائي الأطراف","Carries the pickup signal; polarity and receiver requirements follow the model.","ينقل إشارة الحساس؛ القطبية ومتطلبات المستقبل تتبع الموديل.")
+    ]
   };
 
   const photos = {
@@ -1105,6 +1135,15 @@
     ],
     "bolting-nut-2h":[
       {url:"https://commons.wikimedia.org/wiki/Special:FilePath/Nuts_and_bolts.jpg",alt:"Assorted nuts and bolts for engineering works",caption:"General engineering nuts and bolts photograph; not an ASTM A194 2H grade identification image.",source:"Gausanchennai",sourceUrl:"https://commons.wikimedia.org/wiki/File:Nuts_and_bolts.jpg",license:"CC BY-SA 4.0",kind:"application"}
+    ],
+    "pressure-msv":[
+      {url:"https://www.emerson.com/is/image/emerson/rosemount-305-instrument-manifold-1-5-valve-manifolds-3?fmt=webp-alpha&qlt=95",alt:"Emerson Rosemount 305 five-valve integral manifold",caption:"Official Rosemount 305 manifold product image; the exact valve count and body style must be checked against the installed order code.",source:"Emerson",sourceUrl:"https://www.emerson.com/en/measurement-instrumentation/products/rosemount-305-instrument-manifold-family",license:"Manufacturer-hosted image; reuse subject to Emerson website terms",kind:"specific-model"}
+    ],
+    "switches-pickup":[
+      {url:"https://www.barksdale.com/sites/default/files/products/Mag%20PIckup.png",alt:"Dynalco magnetic pickup speed sensor",caption:"Official Dynalco magnetic pickup family photograph; not an exact M155 dimensioned view.",source:"Barksdale / Dynalco",sourceUrl:"https://www.barksdale.com/products/dynalco-magnetic-pickups",license:"Manufacturer-hosted image; reuse subject to Barksdale website terms",kind:"product-family"}
+    ],
+    "analysis-ait-cond":[
+      {url:"https://www.fr.endress.com/__image/a/1453982/k/c0aa3bd546db59d30689ca36911af93637c42a13/ar/16-9/w/771/t/jpg/b/ffffff/n/true/fn/CM44P_DIN_rail_version.jpg",alt:"Endress+Hauser Liquiline CM44P DIN-rail multi-parameter transmitter",caption:"Official CM44P transmitter photograph; conductivity sensor itself is not shown and must be identified separately by its order code.",source:"Endress+Hauser",sourceUrl:"https://www.fr.endress.com/en/endress-hauser-group/press-center/news-and-press-releases/surveillance-process-simplicite",license:"Manufacturer-hosted image; reuse subject to Endress+Hauser website terms",kind:"product-family"}
     ],
     "mechanical-pump-cent":[
       {url:"https://commons.wikimedia.org/wiki/Special:FilePath/NWO-Pumpe2.JPG",alt:"Centrifugal pump and electric motor at pipeline station",caption:"Centrifugal pump driven by an electric motor in a pipeline installation.",source:"Wilfra / Nord-West-Oelleitung permission",sourceUrl:"https://commons.wikimedia.org/wiki/File:NWO-Pumpe2.JPG",license:"Public domain worldwide",kind:"application"}
