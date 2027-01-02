@@ -48,7 +48,14 @@
     "transmetteur":["transmitter"], "capteur":["sensor"], "vanne":["valve"],
     "positionneur":["positioner"], "etalonnage":["calibration"], "defaut":["fault","failure"],
     "panne":["failure","fault"], "diagnostic":["diagnostics"], "courant":["current"],
+    "sonde":["probe","sensor","rtd","thermocouple"], "detecteur":["detector","gas"],
+    "electrode":["sensor","probe"], "proximite":["proximity","sensor"],
+    "vibration":["vibration","oscillation"], "deviation":["travel deviation","position deviation"],
+    "pression":["pressure"], "niveau":["level"], "debit":["flow","flowmeter"],
+    "thermocouple":["temperature sensor"], "pression":["pressure"],
     "ضغط":["pressure"], "مستوى":["level"], "تدفق":["flow"], "حرارة":["temperature"],
+    "حساس":["sensor"], "مسبار":["probe","sensor"], "كاشف":["detector","gas"],
+    "قطب":["electrode"], "اهتزاز":["vibration"], "انحراف":["deviation"],
     "صمام":["valve"], "معايرة":["calibration"], "عطل":["fault","failure"],
     "تشخيص":["diagnostics"], "مرسل":["transmitter"]
   };
