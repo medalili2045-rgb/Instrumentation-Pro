@@ -26,3 +26,9 @@
   .ip-dossier-tab{min-height:44px;padding:9px 11px;font-size:.78rem}
   .ip-dossier-panel>.tech-dossier-grid,.ip-dossier-panel>.pro-detail-grid{grid-template-columns:1fr}
 }
+
+.tech-dossier-sources{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px;padding-top:7px;border-top:1px solid var(--line,#294052);font-size:.78rem;color:var(--muted,#9bb0bf)}
+.tech-dossier-sources b{flex:0 0 100%;color:var(--text,#e8f1f6)}
+.tech-dossier-sources a{display:inline-flex;max-width:100%;padding:5px 8px;border:1px solid var(--line,#294052);border-radius:7px;color:var(--cyan,#73dce5);text-decoration:none;overflow-wrap:anywhere}
+.tech-dossier-sources a:focus-visible{outline:2px solid var(--cyan,#4bd1df);outline-offset:2px}
+.tech-dossier-sources a:hover{text-decoration:underline}
