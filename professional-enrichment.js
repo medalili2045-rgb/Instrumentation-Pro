@@ -419,6 +419,14 @@
       T("Cable glands","جلاندات الكابلات","Provide cable retention and environmental sealing for the specified enclosure rating.","تثبت الكابل وتحقق الإحكام البيئي وفق تصنيف الصندوق."),
       T("Earth bar / terminals","شريط / أطراف التأريض","Provide protective or screen bonding as shown in approved drawings.","توفر تأريض الحماية أو ربط الشيلد وفق الرسومات المعتمدة."),
       T("Identification markers","علامات التعريف","Identify terminals, cores and cable destinations.","تعرف الأطراف والقلوب ووجهات الكابلات.")
+    ],
+    "speed-m155":[
+      T("Threaded sensor body","جسم الحساس الملولب","Provides the mechanical mounting interface; match the thread and reach to the exact M155 variant.","يوفر واجهة التثبيت الميكانيكية؛ طابق السن وطول الوصول مع نسخة M155 الفعلية."),
+      T("Magnetic pole piece","القطب المغناطيسي","Concentrates the magnetic field near the passing ferrous target.","يركز المجال المغناطيسي قرب الهدف الحديدي المار أمامه."),
+      T("Internal pickup coil","ملف الالتقاط الداخلي","Generates an induced AC signal as target motion changes magnetic flux.","يولد إشارة AC مستحثة عندما تغير حركة الهدف الفيض المغناطيسي."),
+      T("Two-pin connector","موصل ثنائي الطرفين","Carries the passive pickup signal to a compatible conditioner or speed input.","ينقل إشارة الحساس السلبي إلى مهيئ إشارة أو مدخل سرعة متوافق."),
+      T("Locknut","صامولة القفل","Secures the sensor position after the approved gap is set.","تثبت موضع الحساس بعد ضبط الفجوة المعتمدة."),
+      T("Target gear / ferrous target","ترس الهدف / الهدف الحديدي","Provides evenly spaced ferrous features that create repeatable pulses as it rotates.","يوفر أسناناً أو معالم حديدية متباعدة بانتظام لتوليد نبضات متكررة أثناء الدوران.")
     ]
   };
 
@@ -1258,6 +1266,9 @@
     ],
     "mechanical-pump-cent":[
       {url:"https://commons.wikimedia.org/wiki/Special:FilePath/NWO-Pumpe2.JPG",alt:"Centrifugal pump and electric motor at pipeline station",caption:"Centrifugal pump driven by an electric motor in a pipeline installation.",source:"Wilfra / Nord-West-Oelleitung permission",sourceUrl:"https://commons.wikimedia.org/wiki/File:NWO-Pumpe2.JPG",license:"Public domain worldwide",kind:"application"}
+    ],
+    "speed-m155":[
+      {url:"https://cdn.radwell.com/productgoogleimages/e7b8805d85e74022b806cce1e9ffffde.jpg",alt:"Dynalco M155 magnetic pickup speed sensor",caption:"Reseller listing photograph identified as Dynalco M155; illustrative product image only. Confirm connector, dimensions and exact variant against the installed nameplate and manufacturer documentation.",source:"Radwell reseller listing",sourceUrl:"https://www.radwell.com/Buy/BARKSDALE/DYNALCO/M155",license:"Third-party reseller-hosted image; reuse/display terms not independently verified",kind:"specific-model"}
     ]
   };
 
