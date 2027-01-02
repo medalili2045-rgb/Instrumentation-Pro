@@ -2,6 +2,19 @@
 
 **Current release: v1.8.0 — 2027-01-01**
 
+## Development update — multi-family encyclopedia expansion (2027-01-02)
+
+- Current development branch contains 134 catalogue records and 53 unique specialist dossier profiles. Counts describe indexed records/profiles, not complete coverage of every manufacturer model or every site-specific drawing.
+- Added bilingual dossiers and three structured diagnostic cases per dossier for Fluke 754, Beamex MC6, Druck DPI 611, Fisher 657/667 diaphragm actuators, Siemens MAXUM edition II process GC, and Rockwell GuardLogix 5580 1756-L84ES (with 1756-L8SP safety-partner scope).
+- Fluke 754 pressure modules corrected to the documented Fluke 700Pxx family. Do not use the earlier 750P wording.
+- Fisher 657/667 references now include size-specific manuals D100306X012, D100310X012, D100307X012 and D100311X012, plus safety manual D104327X012. Direct/reverse action is separated from the complete valve assembly's fail position.
+- MAXUM II documentation includes the Siemens 2000596-001 manual and current Valmet lifecycle support; Valmet acquired Siemens' process gas chromatography business in April 2024.
+- GuardLogix 5580 documentation includes official product pages, 1756-UM543 and 1756-TD001. SIL statements are scoped to the complete verified safety function and required controller/partner configuration, not the controller alone.
+- Added manufacturer-linked product/family images for the six new profiles. Fluke 754 and Druck DPI 611 photos are reseller-hosted with reuse rights not independently verified; Beamex, Emerson, Valmet and Rockwell images are manufacturer-hosted.
+- GitHub Actions validation run [53227726354](https://github.com/medalili2045-rgb/Instrumentation-Pro/actions/runs/53227726354) passed: 117 tests, 0 failures, JavaScript syntax checks and PWA/offline asset checks all succeeded.
+- Android APK build run [53227726344](https://github.com/medalili2045-rgb/Instrumentation-Pro/actions/runs/53227726344) is queued; no APK success or physical-device test is claimed yet. PR [#22](https://github.com/medalili2045-rgb/Instrumentation-Pro/pull/22) remains open and unmerged.
+- Remaining work includes additional model families, verified wiring/loop/installation drawings, deeper model-specific commissioning and maintenance procedures, and real Android device testing.
+
 ## Development update — Dynalco M155 model record
 
 - Added a bilingual catalogue record for the Dynalco M155 passive variable-reluctance magnetic pickup, including its use as a low-drag flowmeter pickup, two-pin variant identification, component descriptions, signal behaviour, safe checks and linked fault cases.
