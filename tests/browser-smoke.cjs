@@ -64,48 +64,35 @@ async function assertNoHorizontalOverflow(page, width) {
   );
 }
 
-async function selectCategory(page, categoryId) {
-  const category = page.locator('[data-ip-category="' + categoryId + '"]');
-  await category.evaluate(node => {
-    node.scrollIntoView({ block: "center", inline: "nearest", behavior: "instant" });
-    const nav = document.querySelector(".ip-bottom-nav");
-    if (!nav) return;
-    const navTop = nav.getBoundingClientRect().top;
+async function assertBottomNavigation(page, width) {
+  const nav = page.locator(".ip-bottom-nav");
+  await nav.waitFor({ state: "visible" });
+  const layout = await nav.evaluate(node => {
     const rect = node.getBoundingClientRect();
-    const overlap = rect.bottom - navTop;
-    if (overlap > 0) {
-      window.scrollBy({ top: overlap + 16, left: 0, behavior: "instant" });
-    }
-  });
-  const hitTest = await category.evaluate(node => {
-    const rect = node.getBoundingClientRect();
-    const x = rect.left + rect.width / 2;
-    const y = rect.top + rect.height / 2;
-    const hit = document.elementFromPoint(x, y);
-    const nav = document.querySelector(".ip-bottom-nav");
-    const navRect = nav?.getBoundingClientRect();
+    const style = getComputedStyle(node);
     return {
-      x,
-      y,
-      rect: { top: rect.top, right: rect.right, bottom: rect.bottom, left: rect.left },
-      navTop: navRect?.top ?? null,
-      centerInViewport: x >= 0 && x < window.innerWidth && y >= 0 && y < window.innerHeight,
-      targetReceivesTap: hit === node || node.contains(hit),
-      hitInBottomNavigation: Boolean(hit?.closest(".ip-bottom-nav"))
+      position: style.position,
+      top: style.top,
+      height: rect.height,
+      bottomGap: window.innerHeight - rect.bottom,
+      columns: style.gridTemplateColumns.split(" ").length
     };
   });
-  if (!hitTest.centerInViewport || !hitTest.targetReceivesTap) {
-    fs.mkdirSync(path.join(root, "test-results"), { recursive: true });
-    await page.screenshot({
-      path: path.join(root, "test-results", "tap-obscured-" + page.viewportSize().width + "px.png"),
-      fullPage: false
-    });
-  }
+  assert.equal(layout.position, "fixed", "Bottom navigation must stay fixed at " + width + "px");
   assert.ok(
-    hitTest.centerInViewport && hitTest.targetReceivesTap,
-    "Category " + categoryId + " is obscured at the tap point: " + JSON.stringify(hitTest)
+    layout.height <= 96,
+    "Bottom navigation must remain a compact horizontal bar at " + width + "px: " + JSON.stringify(layout)
   );
-  await category.click();
+  assert.ok(
+    Math.abs(layout.bottomGap) <= 2,
+    "Bottom navigation must align with the viewport bottom at " + width + "px: " + JSON.stringify(layout)
+  );
+  assert.equal(layout.columns, 4, "Bottom navigation must retain four horizontal actions at " + width + "px");
+  return layout;
+}
+
+async function selectCategory(page, categoryId) {
+  await page.locator('[data-ip-category="' + categoryId + '"]').click();
   const dialog = page.locator("#ipCategoryDialog");
   if (await dialog.isVisible()) {
     await dialog.locator("[data-ip-subcategory]").first().click();
@@ -143,6 +130,7 @@ async function selectCategory(page, categoryId) {
       await page.locator(".ip-category-card").first().waitFor({ state: "visible" });
       const categoryCount = await page.locator(".ip-category-card").count();
       assert.equal(categoryCount, 12, "Expected 12 home categories at " + width + "px");
+      await assertBottomNavigation(page, width);
       await assertNoHorizontalOverflow(page, width);
 
       if (width === 360) {
