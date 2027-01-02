@@ -2,7 +2,7 @@
 
 ## Latest development update — comprehensive industrial equipment families (2027-01-02)
 
-This development branch extends the existing application in place; it does not replace the catalogue or change the separate ALILI VAYRON project.
+This update is merged into `main` and deployed to GitHub Pages; it extends the existing application in place and does not change the separate ALILI VAYRON project.
 
 - Added 23 bilingual family-level dossiers covering screw and reciprocating compressors, shell-and-tube and plate heat exchangers, boilers/steam generators, steam turbines, cooling towers, separators, pressure vessels, reactors, mixers, filters, industrial motors, generators, transformers, VFDs, MCC/switchgear, UPS/batteries, instrument-air systems, steam/condensate systems, fire-and-gas, firefighting and lifting equipment.
 - Each new record includes English and Arabic operating principles, component/function labels, inspection points, fault patterns, safety boundaries, manufacturer/family discovery examples and official or authoritative reference links.
@@ -10,7 +10,7 @@ This development branch extends the existing application in place; it does not r
 - The new content is loaded by the web app, added to the PWA offline cache and included in the Android web bundle. Automated tests check record uniqueness, bilingual dossier fields, component coverage, source URLs, search indexing and cross-links.
 - These records are explicitly family-level references. Manufacturer names and product-family examples do not prove the installed model. Exact ratings, materials, limits, wiring, procedures, inspection intervals and spare parts still require the equipment nameplate, exact OEM documentation, approved drawings and site procedures.
 - This branch does not claim all industrial equipment families are covered, does not claim physical Android acceptance or a signed release APK, and does not claim that the AIX welcome video has been exported.
-- CI and mobile browser verification are pending for this branch until the new workflow runs are observed.
+- Post-merge verification on commit `146d48ea8d4a7fad4d927772eb734a6b17509243`: 148/148 automated tests pass, mobile browser smoke passes, and GitHub Pages deployment succeeds. Android Debug APK build is still running after a previous Maven Central HTTP 429 rate-limit response; no APK is claimed until its artifact upload succeeds.
 
 **Current release: v1.8.0 — 2027-01-01**
 
