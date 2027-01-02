@@ -55,7 +55,8 @@
     "oxygene":["oxygen","dissolved oxygen"], "redox":["orp","oxidation reduction potential"],
     "analyseur":["analyzer"], "gaz":["gas","gas analyzer"],
     "pressostat":["pressure switch"], "rotametre":["rotameter","variable area flowmeter"],
-    "soupape":["relief valve","safety valve"],
+    "soupape":["relief valve","safety valve"], "manometre":["pressure gauge"],
+    "rosee":["dew point"], "barriere":["barrier"],
     "thermocouple":["temperature sensor"],
     "ضغط":["pressure"], "مستوى":["level"], "تدفق":["flow"], "حرارة":["temperature"],
     "حساس":["sensor"], "مسبار":["probe","sensor"], "كاشف":["detector","gas"],
@@ -64,6 +65,7 @@
     "اكسجين":["oxygen"], "مذاب":["dissolved"], "اكسدة":["oxidation"], "اختزال":["reduction"],
     "محلل":["analyzer"], "غاز":["gas"],
     "موصلية":["conductivity"], "عوامة":["float"], "أمان":["safety"], "تنفيس":["relief"],
+    "مقياس":["gauge"], "ندى":["dew point"], "نهاية":["limit"], "حاجز":["barrier"],
     "صمام":["valve"], "معايرة":["calibration"], "عطل":["fault","failure"],
     "تشخيص":["diagnostics"], "مرسل":["transmitter"]
   };
