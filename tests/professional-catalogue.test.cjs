@@ -177,6 +177,16 @@ test("pressure gauge flow switch dew point limit switch and IS barrier faults ar
   assert.ok(search.scoreRecord(byId("automation-barrier"),"حاجز")>0);
 });
 
+test("turbine orifice venturi and pitot fault guidance is reverse searchable",()=>{
+  const byId=id=>records.find(record=>record.id===id);
+  for(const [id,q] of [
+    ["flow-ft-turb","K-Factor"],["flow-fe-orifice","beta ratio"],
+    ["flow-fe-venturi","ISO 5167-4"],["flow-fe-pitot","Flo-Tap"]
+  ])assert.ok(search.scoreRecord(byId(id),q)>0,id+" did not match "+q);
+  assert.ok(search.scoreRecord(byId("flow-fe-pitot"),"بيتوت")>0);
+  assert.ok(search.scoreRecord(byId("flow-fe-orifice"),"صفيحة")>0);
+});
+
 test("specialist dossier symptoms and checks are searchable from non-transmitter equipment profiles", () => {
   const byId = id => records.find(record => record.id === id);
   assert.ok(search.scoreRecord(byId("temperature-te-tc"), "CJC") > 0, "thermocouple CJC diagnostics must find the thermocouple profile");
@@ -352,7 +362,9 @@ test("newly expanded diagnostic equipment retains detailed parts, photos and man
     ["analysis-ait-orp","endress.com",true],["analysis-ait-o2","siemens.com",true],
     ["pressure-psh-psl","danfoss.com",true],["level-ls-con","endress.com",true],
     ["level-lt-mag","temposonics.com",false],["flow-ft-rotameter","krohne.com",false],
-    ["valves-cv-psv","emerson.com",true],["pressure-dpg","wika.com",false],
+    ["valves-cv-psv","emerson.com",true],["flow-ft-turb","hofferflow.com",true],
+    ["flow-fe-orifice","daniel.com",false],["flow-fe-venturi","krohne.com",false],
+    ["flow-fe-pitot","emerson.com",false],["pressure-dpg","wika.com",false],
     ["flow-fs","endress.com",false],["analysis-ait-dp","processsensing.com",false],
     ["switches-ls-limit","honeywell.com",false],["automation-barrier","pepperl-fuchs.com",false],
     ["analysis-ait-gas","siemens.com",false]
