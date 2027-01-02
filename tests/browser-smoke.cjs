@@ -141,7 +141,7 @@ async function selectCategory(page, categoryId) {
       }
       const categoryCount = await page.locator(".ip-category-card").count();
       assert.equal(await page.locator(".ip-quick-actions button").count(), 6, "Home must expose six agreed quick actions");
-      const photoAction = page.locator('[data-ip-action="photo"]');
+      const photoAction = page.locator('[data-ip-action="photo"] span');
       assert.equal(await photoAction.getAttribute("data-ip-ar"), "قراءة لوحة البيانات بالصورة", "Photo action must describe its real nameplate lookup scope");
       assert.equal(await photoAction.getAttribute("data-ip-en"), "Photo-assisted nameplate lookup");
       assert.equal(await page.locator("header .brand .logo").innerText(), "AIX");
