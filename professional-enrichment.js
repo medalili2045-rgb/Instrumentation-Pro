@@ -1078,6 +1078,37 @@
       T("IR detector and filter","كاشف IR والمرشح","Measures wavelength-dependent absorption for the configured gas component.","يقيس الامتصاص المعتمد على الطول الموجي لمكون الغاز المضبوط."),
       T("Sample conditioning and flow indication","تهيئة العينة ومؤشر التدفق","Conditions sample gas and indicates the flow state where fitted.","يهيئ غاز العينة ويبين حالة التدفق عند توفره."),
       T("O2 sensor where fitted","حساس O2 عند تركيبه","Provides the oxygen channel on applicable ULTRAMAT 23 configurations.","يوفر قناة الأكسجين في تكوينات ULTRAMAT 23 المناسبة.")
+    ],
+    "pressure-psh-psl":[
+      T("Pressure bellows / sensing element","منفاخ / عنصر استشعار الضغط","Converts pressure change into mechanical movement; HP and LP elements differ by variant.","يحول تغير الضغط إلى حركة ميكانيكية؛ يختلف عنصر HP عن LP حسب النسخة."),
+      T("Range and differential spindles","مسمارا المجال والفرق","Set cut-in/cut-out and differential where adjustable; exact scales vary by KP model.","يضبطان cut-in/cut-out والفرق عند إمكانية الضبط؛ تختلف المقاييس حسب موديل KP."),
+      T("SPDT contact mechanism","آلية تلامس SPDT","Provides changeover contact state for control/protection circuit.","توفر حالة تلامس تحويلية لدائرة التحكم/الحماية."),
+      T("Reset mechanism","آلية إعادة الضبط","Automatic or manual reset depending on the model.","إعادة ضبط تلقائية أو يدوية حسب الموديل.")
+    ],
+    "level-ls-con":[
+      T("Conductive probe rods","قضبان المسبار الموصلة","Detect liquid presence at the installed point levels; number and length are configurable.","تكشف وجود السائل عند نقاط المستوى المركبة؛ العدد والطول قابلان للتكوين."),
+      T("Reference electrode","القطب المرجعي","Completes the conductive measurement path in the tank.","يكمل مسار القياس التوصيلي داخل الخزان."),
+      T("Electronics / transmitter insert","إلكترونيات / وحدة إرسال","Converts probe conductivity into PNP or relay switching output.","تحول توصيلية المسبار إلى خرج تبديل PNP أو Relay."),
+      T("M12 connector / cable","موصل M12 / الكابل","Carries supply and switching signals according to exact pinout.","ينقل التغذية وإشارات التبديل حسب pinout النسخة.")
+    ],
+    "level-lt-mag":[
+      T("Waveguide / sensing rod","دليل الموجة / قضيب الاستشعار","Carries the torsional pulse used to calculate float position.","ينقل النبضة الالتوائية المستخدمة لحساب موضع العوامة."),
+      T("Magnetic float","العوامة المغناطيسية","Moves with product/interface level and carries the position magnet.","تتحرك مع مستوى المنتج/الواجهة وتحمل مغناطيس الموضع."),
+      T("Transmitter head and electronics","رأس المرسل والإلكترونيات","Times the magnetostrictive pulse and outputs level data.","تقيس زمن النبضة المغناطيسية الالتوائية وتخرج بيانات المستوى."),
+      T("Temperature sensor / second float where fitted","حساس حرارة / عوامة ثانية عند تركيبها","Provides optional temperature or interface measurement on supported models.","يوفر قياس الحرارة أو الواجهة اختيارياً في الموديلات الداعمة.")
+    ],
+    "flow-ft-rotameter":[
+      T("Tapered measuring tube","أنبوب القياس المخروطي","Creates the variable annular area as the float rises.","ينشئ مساحة حلقية متغيرة مع ارتفاع العوام."),
+      T("Float","العوام","Moves to the equilibrium position corresponding to flow rate.","يتحرك إلى موضع اتزان يقابل معدل التدفق."),
+      T("Scale and indicator","التدريج والمؤشر","Display flow according to fluid calibration and float reference point.","يعرضان التدفق وفق معايرة المائع ونقطة قراءة العوام."),
+      T("Needle valve / regulator where fitted","صمام إبرة / منظم عند تركيبه","Controls flow or stabilizes pressure according to the variant.","يتحكم بالتدفق أو يثبت الضغط حسب النسخة.")
+    ],
+    "valves-cv-psv":[
+      T("Inlet nozzle / seat","فوهة الدخول / المقعد","Forms the primary sealing surface and flow entry.","يشكل سطح الإحكام الأساسي ومدخل التدفق."),
+      T("Disc / guide","القرص / الموجه","Lifts from the seat to release overpressure and returns to reseat.","يرتفع عن المقعد لتنفيس الضغط الزائد ثم يعود للإغلاق."),
+      T("Spring and adjustment assembly","الزنبرك ومجموعة الضبط","Establishes set pressure and is protected by seals/caps.","تحدد ضغط الضبط وتحميها أختام/أغطية."),
+      T("Bonnet / outlet body","الغطاء / جسم المخرج","Contains spring components and directs discharge per design.","يحتوي مكونات الزنبرك ويوجه التصريف حسب التصميم."),
+      T("Nameplate and certification","لوحة البيانات والشهادة","Records set pressure, capacity, materials and code approvals.","تسجل ضغط الضبط والسعة والمواد واعتمادات الكود.")
     ]
   };
 
@@ -1149,6 +1180,15 @@
     ],
     "analysis-ait-orp":[
       {url:"https://www.endress.com/__image/a/9145433/k/ed0c645d60893fd6323828838ef0c21d156098bb/ar/1-1/w/299/t/jpg/b/ffffff/n/true/fn/CPS12E-ORP-sensor-platinum-cap.jpg",alt:"Endress+Hauser Memosens CPS12E ORP sensor with platinum cap",caption:"Official CPS12E ORP sensor product image with platinum cap; the exact Pt/Au sensing element and order code must match the installed unit.",source:"Endress+Hauser",sourceUrl:"https://www.endress.com/en/support-overview/contact-support/support-memosens-cps12e",license:"Manufacturer-hosted image; reuse subject to Endress+Hauser website terms",kind:"specific-model"}
+    ],
+    "pressure-psh-psl":[
+      {url:"https://designcenter.danfoss.com/_next/image?url=https%3A%2F%2Fassets.danfoss.com%2Fphotos%2Fpreview%2Flatest%2F531154%2FID539561258372-0101.jpg&w=1920&q=75",alt:"Danfoss KP high and low pressure switch",caption:"Official Danfoss KP pressure switch family image; identify HP/LP and reset variant from the exact order code.",source:"Danfoss",sourceUrl:"https://designcenter.danfoss.com/products/climate-solutions-for-cooling/switches/pressure-switches/kp?tab=products",license:"Manufacturer-hosted image; reuse subject to Danfoss website terms",kind:"product-family"}
+    ],
+    "level-ls-con":[
+      {url:"https://www.mx.endress.com/__image/a/39039/ar/1-1/w/512/t/jpg/b/ffffff/n/true/fn/Liquipoint_FTW31_PP.jpg",alt:"Endress+Hauser Liquipoint FTW31 conductive point level switch",caption:"Official FTW31 rod-probe product image; probe count/length and output type depend on order code.",source:"Endress+Hauser",sourceUrl:"https://www.endress.com/en/field-instruments-overview/level-measurement/Conductive-level-Liquipoint-FTW31",license:"Manufacturer-hosted image; reuse subject to Endress+Hauser website terms",kind:"specific-model"}
+    ],
+    "valves-cv-psv":[
+      {url:"https://www.emerson.com/is/image/emerson/omni-trim-direct-pressure-relief-valves-2?fmt=png-alpha",alt:"Emerson Crosby OMNI-TRIM pressure relief valves",caption:"Official Crosby OMNI-TRIM relief valve family photograph; exact type, set pressure and certification must be verified from the nameplate.",source:"Emerson",sourceUrl:"https://www.emerson.com/en/final-control/products/crosby-omni-900-series",license:"Manufacturer-hosted image; reuse subject to Emerson website terms",kind:"product-family"}
     ],
     "analysis-ait-do":[
       {url:"https://www.de.endress.com/__image/a/42254/ar/1-1/w/512/t/jpg/b/ffffff/n/true/fn/COS61D_front.jpg",alt:"Endress+Hauser Oxymax COS61D optical dissolved oxygen sensor",caption:"Official Oxymax COS61D sensor photograph; confirm exact cable/head and order-code variant.",source:"Endress+Hauser",sourceUrl:"https://www.endress.com/en/field-instruments-overview/liquid-analysis-product-overview/oxygen-optical-sensor-cos61d",license:"Manufacturer-hosted image; reuse subject to Endress+Hauser website terms",kind:"specific-model"}
