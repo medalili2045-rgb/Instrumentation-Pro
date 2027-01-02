@@ -149,6 +149,10 @@ async function selectCategory(page, categoryId) {
             await page.screenshot({ path: path.join(root, "test-results", "home-" + width + "px.png"), fullPage: true });
             await page.screenshot({ path: path.join(root, "test-results", "dossier-" + width + "px.png") });
             await page.locator("#recordDialogClose").click();
+            await page.waitForFunction(() => {
+              const dialog = document.querySelector("#recordDialog");
+              return dialog && !dialog.open;
+            }, null, { timeout: 3000 });
           }
           await page.locator('[data-ip-bottom="home"]').click();
         }
