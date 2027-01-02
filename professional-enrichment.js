@@ -433,7 +433,7 @@
       T("Measure input jacks","مقابس القياس","Accept signals for measurement using the exact jack/function shown in the 753/754 manual.","تستقبل الإشارات للقياس وفق المقبس والوظيفة المحددين في دليل 753/754."),
       T("Source output jacks","مقابس التوليد","Provide selected electrical signals; do not connect a source output to an energized loop without an approved test boundary.","توفر الإشارات الكهربائية المختارة؛ لا توصل خرج التوليد بحلقة حية دون حدود اختبار معتمدة."),
       T("Thermocouple connector","موصل الثرموكبل","Accepts the specified thermocouple mini-plug with correct polarity and type.","يستقبل قابس الثرموكبل المصغر المحدد مع مراعاة القطبية والنوع."),
-      T("Pressure module interface","واجهة وحدة الضغط","Connects compatible Fluke 750P pressure modules; the module supplies the pressure range and sensing element.","تربط وحدات ضغط Fluke 750P المتوافقة؛ الوحدة هي التي تحدد مدى الضغط وعنصر القياس."),
+      T("Pressure module interface","واجهة وحدة الضغط","Connects compatible Fluke 700Pxx pressure modules; the module supplies the pressure range and sensing element.","تربط وحدات ضغط Fluke 700Pxx المتوافقة؛ الوحدة هي التي تحدد مدى الضغط وعنصر القياس."),
       T("HART and USB interfaces","واجهتا HART وUSB","Support HART communication and PC data transfer as described in the model manual.","تدعمان اتصال HART ونقل البيانات إلى الحاسوب وفق دليل الموديل.")
     ],
     "calibration-mc6":[
@@ -1367,7 +1367,7 @@
     "calibration-mc6":[
       ["Beamex MC6 official product page","https://www.beamex.com/us/calibrators/beamex-mc6/"],
       ["Beamex MC6 technical specifications","https://www.beamex.com/calibrators/beamex-mc6/technical-specifications/"],
-      ["Beamex MC6 User Manual","https://www.beamex.com/app/uploads/2025/10/mc6-user-manualeng.pdf"]
+      ["Beamex MC6 User Manual","https://www.beamex.com/app/uploads/2026/06/mc6-user-manualeng.pdf"]
     ],
     "calibration-dpi611":[
       ["Druck DPI 611 official product page and resources","https://druck.com/product/dpi-611-handheld-pressure-calibrator/"],
@@ -1378,7 +1378,10 @@
       ["Emerson Fisher 657 official product page","https://www.emerson.com/en/final-control/products/fisher-657"],
       ["Emerson Fisher 667 official product page","https://www.emerson.com/en/final-control/products/fisher-667"],
       ["Fisher 657 instruction manual D100306X012 (sizes 30/30i–70/70i and 87)","https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/d100306x012-instruction-manual-657-diaphragm-actuator-sizes-30-30i-through-70-70i-and-87-fisher.pdf"],
-      ["Fisher 657/667 safety manual D104327X012","https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/d104327x012.pdf"]
+      ["Fisher 667 instruction manual D100310X012","https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/d100310x012-667-diaphragm-actuator-sizes-30-30i-76-76i-and-87-fisher.pdf"],
+      ["Fisher 657 sizes 80/100 instruction manual D100307X012","https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/d100307x012-instruction-manual-657-diaphragm-actuators-size-80-and-100-fisher.pdf"],
+      ["Fisher 667 sizes 80/100 instruction manual D100311X012","https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/d100311x012-instruction-manual-667-diaphragm-actuators-size-80-and-100-fisher.pdf"],
+      ["Fisher 657/667 safety manual D104327X012","https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/actuators/documents/FCV-OSI-Instruction-Manual-Supplement_-Safety-Manual-for-Fisher-657-667-Actuators-D104327X012-EN.pdf"]
     ],
     "analysis-gc-maxum-ii":[
       ["Siemens MAXUM edition II Process Gas Chromatograph manual 2000596-001","https://support.industry.siemens.com/cs/attachments/42017550/MAXUM_Edition_II_Manual_2000596.pdf"],
