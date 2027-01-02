@@ -37,10 +37,21 @@
   const textValue = (v) => typeof v === "string" ? v : (v && typeof v === "object" ? (v[lang()] || v.en || v.ar || "") : "");
   const normalize = (value) => String(value ?? "")
     .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g,"")
     .toLocaleLowerCase()
     .replace(/[\u064B-\u065F\u0670]/g,"")
     .replace(/[^\p{L}\p{N}]+/gu," ")
     .trim();
+
+  const QUERY_SYNONYMS = {
+    "pression":["pressure"], "niveau":["level"], "debit":["flow","flowmeter"],
+    "transmetteur":["transmitter"], "capteur":["sensor"], "vanne":["valve"],
+    "positionneur":["positioner"], "etalonnage":["calibration"], "defaut":["fault","failure"],
+    "panne":["failure","fault"], "diagnostic":["diagnostics"], "courant":["current"],
+    "ضغط":["pressure"], "مستوى":["level"], "تدفق":["flow"], "حرارة":["temperature"],
+    "صمام":["valve"], "معايرة":["calibration"], "عطل":["fault","failure"],
+    "تشخيص":["diagnostics"], "مرسل":["transmitter"]
+  };
 
   function buildIndex() {
     const result = [];
@@ -70,25 +81,44 @@
     return result;
   }
 
+  function linkedDiagnosticText(record) {
+    const rows=window.InstrumentationTransmitterCenter?.diagnostics?.[record?.id]||[];
+    return rows.flatMap(row=>(row||[]).flatMap(value=>{
+      if(value&&typeof value==="object")return [value.ar,value.en].filter(Boolean);
+      return value==null?[]:[String(value)];
+    })).join(" ");
+  }
+
+  function linkedDossierText(record) {
+    return window.InstrumentationTechnicalDossiers?.searchText(record?.id)||"";
+  }
+
   function scoreRecord(record, query) {
     const q=normalize(query);
     if(!q) return 0;
-    const tokens=q.split(" ").filter(Boolean);
+    const tokens=q.split(" ").filter(Boolean).map(token=>({
+      token, variants:[token,...(QUERY_SYNONYMS[token]||[])]
+    }));
     const fields=[
       normalize(record.tag),
       normalize(record.name?.ar), normalize(record.name?.en),
       normalize((record.aliases||[]).join(" ")),
       normalize([...(record.models||[]),...(record.modelCodes||[]),...(record.manufacturers||[]),...(record.partNumbers||[]),...(record.orderCodes||[])].join(" ")),
-      normalize([record.principle,record.components,record.inspection,record.faults,record.safety].join(" "))
+      normalize([record.principle,record.components,record.inspection,record.faults,record.safety].join(" ")),
+      normalize(linkedDiagnosticText(record)),
+      normalize(linkedDossierText(record))
     ];
     if(fields.some(f=>f===q)) return 100;
     let score=0;
-    for(const token of tokens){
-      if(fields[0].split(" ").some(x=>x===token)) score+=14;
-      else if(fields[1].includes(token)||fields[2].includes(token)) score+=10;
-      else if(fields[3].includes(token)) score+=9;
-      else if(fields[4].includes(token)) score+=11;
-      else if(fields[5].includes(token)) score+=2;
+    for(const item of tokens){
+      const has=field=>item.variants.some(term=>field.includes(term));
+      if(fields[0].split(" ").some(x=>item.variants.includes(x))) score+=14;
+      else if(has(fields[1])||has(fields[2])) score+=10;
+      else if(has(fields[3])) score+=9;
+      else if(has(fields[4])) score+=11;
+      else if(has(fields[5])) score+=2;
+      else if(has(fields[6])) score+=5;
+      else if(has(fields[7])) score+=5;
       else return 0;
     }
     if(fields[0].startsWith(q)) score+=12;
@@ -126,6 +156,16 @@
     return rows;
   }
 
+  function linkedDiagnosticsHtml(record) {
+    const rows=window.InstrumentationTransmitterCenter?.diagnostics?.[record?.id]||[];
+    if(!rows.length)return "";
+    const language=lang(),ar=language==="ar";
+    return '<section class="tx-detail-section pro-linked-diagnostics"><h4>'+(ar?"الأعطال والتشخيص والإصلاح المرتبط بهذا الجهاز":"Device-linked faults, diagnosis and corrective actions")+'</h4><div class="tx-diagnostic-list">'+rows.map(row=>{
+      const pick=value=>value&&typeof value==="object"?(value[language]||value.en||value.ar||""):String(value??"");
+      return '<article class="tx-diagnostic"><h5>'+esc(pick(row[0]))+'</h5><div><b>'+(ar?"الأسباب المحتملة":"Likely causes")+'</b><p>'+esc(pick(row[1]))+'</p></div><div><b>'+(ar?"خطوات التحقق":"Verification steps")+'</b><p>'+esc(pick(row[2]))+'</p></div><div class="tx-remedy"><b>'+(ar?"الإجراء التصحيحي الأولي":"Initial corrective action")+'</b><p>'+esc(pick(row[3]))+'</p></div></article>';
+    }).join("")+'</div></section>';
+  }
+
   function openRecord(id, returnToSearch=true) {
     const etr = key => window.InstrumentationProfessionalEnrichment?.tr(key) || tr(key);
     const r=state.records.find(x=>x.id===id);
@@ -145,6 +185,7 @@
     const hasArabicGaps=lang()==="ar"&&["principle","components","inspection","faults","safety"].some(key=>r[key]&&!r.arabicTechnical?.[key]);
     let html='<div class="pro-detail-heading"><div><small>'+esc(category)+' · '+esc(tr("tag"))+': '+esc(r.tag||"—")+'</small><h3>'+esc(displayName(r))+'</h3></div><button type="button" class="ghost" id="proBack">'+esc(tr("back"))+'</button></div>';
     html+='<div class="pro-detail-models"><b>'+esc(tr("models"))+'</b><p>'+esc(models.join(" · ")||"—")+'</p></div>';
+    html+=window.InstrumentationTechnicalDossiers?.renderCoverage(r,lang())||"";
     if(hasArabicGaps)html+='<p class="pro-language-note">بعض الحقول التفصيلية لهذا الجهاز ما زالت معروضة بالنص الإنجليزي الأصلي، ويُشار إليها بوضوح في عنوان الحقل.</p>';
     html+='<div class="pro-detail-grid">';
     if(r.principle)html+='<article><h4>'+esc(technicalHeading("principle"))+'</h4><p>'+esc(technicalValue("principle"))+'</p></article>';
@@ -153,6 +194,7 @@
     if(r.faults)html+='<article><h4>'+esc(technicalHeading("faults"))+'</h4><p>'+esc(technicalValue("faults"))+'</p></article>';
     if(r.safety)html+='<article class="pro-safety"><h4>'+esc(technicalHeading("safety"))+'</h4><p>'+esc(technicalValue("safety"))+'</p></article>';
     html+='</div>';
+    html+=linkedDiagnosticsHtml(r);
     const parts=r.detailedParts||[];
     html+='<section class="pro-visual-identification"><div class="pro-visual-heading"><div><h4>'+esc(etr("drawing"))+'</h4><p>'+esc(etr("drawingNote"))+'</p></div><span class="pro-visual-tag">'+esc(r.tag||"")+'</span></div>';
     html+='<div class="pro-visual-grid"><article class="pro-blueprint">'+(r.drawingSvg||"")+'</article><article class="pro-symbol-card"><h4>'+esc(etr("symbol"))+'</h4>'+(r.symbolSvg||"")+'<p>'+esc(r.symbolIsIsaBubble?etr("tagNote"):etr("equipNote"))+'</p></article></div>';
@@ -185,6 +227,7 @@
     html+=refs.length?refs.map(ref=>'<a href="'+esc(ref.url)+'" target="_blank" rel="noopener noreferrer">'+esc(ref.label||ref.url)+' ↗</a>').join(""):'<p>'+esc(tr("searchWeb"))+'</p>';
     html+=manufacturerPages.map(ref=>'<a href="'+esc(ref[1])+'" target="_blank" rel="noopener noreferrer">'+esc(ref[0])+' ↗</a>').join("");
     html+='<a href="'+webUrl+'" target="_blank" rel="noopener noreferrer">'+esc(tr("searchWeb"))+' ↗</a></div>';
+    html+=window.InstrumentationTechnicalDossiers?.render(r,lang())||"";
     html+='<p class="pro-disclaimer">'+esc(tr("disclaimer"))+'</p>';
     panel.innerHTML=html;
     panel.dataset.contentType="catalogue";delete panel.dataset.tag;
@@ -205,6 +248,8 @@
     });
     
   }
+
+  window.InstrumentationProfessionalCatalogueUI = {openRecord};
 
   function bindResultClicks(host) {
     host?.addEventListener("click",event=>{

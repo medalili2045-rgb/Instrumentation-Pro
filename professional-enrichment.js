@@ -5,7 +5,7 @@
   const T = (en, ar, fnEn, fnAr) => ({en,ar,functionEn:fnEn,functionAr:fnAr});
   const detailed = {
     "pressure-pt":[
-      T("Transmitter head / housing","رأس المرسل / الهيكل","Contains electronics, display and terminals.","يحتوي على الإلكترونيات والشاشة وأطراف التوصيل."),
+      {url:"https://www.emerson.com/is/image/emerson/rosemount-3051s-coplanar-pressure-transmitter-1-5-valve-4?fmt=webp-alpha&qlt=95",alt:"Emerson Rosemount 3051S coplanar pressure transmitter with five-valve manifold",caption:"Official Emerson product image for the Rosemount 3051S coplanar transmitter assembly; verify the exact model and manifold code against the device nameplate.",source:"Emerson",sourceUrl:"https://www.emerson.com/en/measurement-instrumentation/products/rosemount-3051-pressure-transmitter-family",license:"Manufacturer-hosted remote image; reuse subject to Emerson terms",kind:"specific-model"},      T("Transmitter head / housing","رأس المرسل / الهيكل","Contains electronics, display and terminals.","يحتوي على الإلكترونيات والشاشة وأطراف التوصيل."),
       T("LCD / local display","شاشة العرض المحلية","Shows PV, units, status and diagnostics.","تعرض القيمة والوحدة والحالة والتشخيص."),
       T("Terminal compartment","حجرة أطراف التوصيل","Houses loop power and signal terminals; exact terminals vary by model.","تضم أطراف التغذية والإشارة؛ تختلف حسب الموديل."),
       T("Sensor module / diaphragm","وحدة القياس / غشاء الاستشعار","Responds to process pressure and converts it to an electrical measurement.","تستجيب لضغط العملية وتحوله إلى قياس كهربائي."),
@@ -47,7 +47,7 @@
       T("Housing / display","الهيكل / الشاشة","Protects electronics and provides local indication where fitted.","يحمي الإلكترونيات ويوفر قراءة محلية عند وجود شاشة.")
     ],
     "level-lt-radar":[
-      T("Transmitter electronics","إلكترونيات المرسل","Generate, receive and evaluate the radar signal.","تولد إشارة الرادار وتستقبلها وتعالجها."),
+      {url:"https://www.emerson.com/is/image/emerson/rosemount-5408-level-transmitter-non-contacting-radar-10?fmt=webp-alpha&qlt=95",alt:"Emerson Rosemount 5408 non-contacting radar level transmitter",caption:"Official Emerson Rosemount 5408 product image. The actual antenna, flange and process connection vary by ordered configuration.",source:"Emerson",sourceUrl:"https://www.emerson.com/en/measurement-instrumentation/products/rosemount-5408-non-contacting-radar-transmitter",license:"Manufacturer-hosted remote image; reuse subject to Emerson terms",kind:"specific-model"},      T("Transmitter electronics","إلكترونيات المرسل","Generate, receive and evaluate the radar signal.","تولد إشارة الرادار وتستقبلها وتعالجها."),
       T("Antenna / lens","الهوائي / العدسة","Radiates the microwave pulse toward the product surface.","توجه نبضة الميكروويف نحو سطح المنتج."),
       T("Process connection / nozzle","وصلة العملية / الفوهة","Defines the mounting reference; check nozzle effects.","تحدد مرجع التركيب؛ تحقق من تأثير الفوهة."),
       T("Product surface","سطح المنتج","Reflects part of the transmitted energy.","يعكس جزءاً من الطاقة المرسلة."),
@@ -72,7 +72,7 @@
       T("Manifold / impulse lines","المانيفولد / خطوط الضغط","Provide installation-specific pressure paths and isolation.","توفر مسارات الضغط والعزل الخاصة بالتركيب.")
     ],
     "flow-ft-mag":[
-      T("Meter tube / liner","أنبوب القياس / البطانة","Provides the flow passage and electrical isolation from the pipe.","يوفر ممر الجريان والعزل الكهربائي عن الأنبوب."),
+      {url:"https://www.us.endress.com/__image/a/1582801/k/ca9d82debba7235c585cce9ff6f22bd98d56bcad/ar/1-1/w/448/t/jpg/b/ffffff/n/true/fn/Proline%20Promag%20P%20300%20%285P3B%29%20with%20flange%20connections%20for%20process%20applications%20-%20PP01.jpg",alt:"Endress+Hauser Proline Promag P 300 electromagnetic flowmeter with flanged connections",caption:"Official Endress+Hauser Promag P 300 product-family image; liner, electrode and connection material depend on the ordered version.",source:"Endress+Hauser",sourceUrl:"https://www.us.endress.com/en/field-instruments-overview/flow-measurement-product-overview/electromagnetic-flowmeter-Promag-p300-5p3b",license:"Manufacturer-hosted remote image; reuse subject to Endress+Hauser terms",kind:"specific-model"},      T("Meter tube / liner","أنبوب القياس / البطانة","Provides the flow passage and electrical isolation from the pipe.","يوفر ممر الجريان والعزل الكهربائي عن الأنبوب."),
       T("Excitation coils","ملفات الإثارة","Create the magnetic field across the measuring tube.","تولد المجال المغناطيسي عبر أنبوب القياس."),
       T("Measuring electrodes","أقطاب القياس","Pick up voltage induced in the conductive fluid.","تلتقط الجهد المستحث في السائل الموصل."),
       T("Transmitter","المرسل","Converts electrode signal into flow and diagnostic outputs.","يحول إشارة الأقطاب إلى تدفق ومخرجات تشخيصية."),
@@ -114,7 +114,7 @@
       T("Body and process flanges","جسم الصمام وفلنجات العملية","Contain pressure and connect the valve to the line.","تحتوي الضغط وتربط الصمام بخط العملية.")
     ],
     "valves-pos":[
-      T("Positioner electronics","إلكترونيات المموضع","Compare commanded position with measured travel.","تقارن أمر الموضع بحركة الصمام الفعلية."),
+      {url:"https://www.emerson.com/is/image/emerson/a_prod-fish-fisher-dvc6200-controller-x0338-3?fmt=png-alpha",alt:"Emerson Fisher FIELDVUE DVC6200 digital valve controller",caption:"Official Emerson Fisher DVC6200 controller product image. Enclosure, air ports and gauges vary by option and configuration.",source:"Emerson",sourceUrl:"https://www.emerson.com/en/final-control/products/fisher-dvc6200",license:"Manufacturer-hosted remote image; reuse subject to Emerson terms",kind:"specific-model"},      T("Positioner electronics","إلكترونيات المموضع","Compare commanded position with measured travel.","تقارن أمر الموضع بحركة الصمام الفعلية."),
       T("Travel feedback sensor","حساس رجوع الحركة","Measures stem travel or rotary angle.","يقيس مشوار الساق أو زاوية الدوران."),
       T("I/P transducer","محول تيار إلى ضغط","Converts input current to pneumatic control pressure in electro-pneumatic designs.","يحول تيار الدخل إلى ضغط تحكم هوائي في التصميم الكهروهوائي."),
       T("Pneumatic relay","مرحل هوائي","Supplies or exhausts actuator air to correct valve travel.","يزود أو يفرغ هواء المشغّل لتصحيح الحركة."),
@@ -278,6 +278,147 @@
       T("Safe-side terminals","أطراف جهة المنطقة الآمنة","Connect the associated apparatus to the control system.","تربط الجهاز المرتبط بنظام التحكم."),
       T("Isolation / zener elements","عناصر العزل / زينر","Limit transferred energy according to the barrier type and certification.","تحد من الطاقة المنقولة حسب نوع الحاجز واعتماده."),
       T("Earth connection (zener type)","وصلة التأريض (نوع زينر)","Requires the certified low-impedance earth arrangement specified by the manufacturer.","تتطلب ترتيب تأريض منخفض الممانعة وفق شهادة المصنع.")
+    ],
+    "pressure-msv":[
+      T("Manifold body","جسم المانيفولد","Contains the pressure passages and valve seats.","يحتوي على مسارات الضغط ومقاعد الصمامات."),
+      T("HP / LP isolation valves","صمامات عزل HP وLP","Isolate the high- and low-pressure connections where provided.","تعزل وصلتي الضغط العالي والمنخفض عند وجودهما."),
+      T("Equalizing valve","صمام الموازنة","Connects high and low sides for an equalizing function in applicable DP arrangements.","يربط الجهتين لوظيفة الموازنة في ترتيبات DP المناسبة."),
+      T("Vent / drain ports","منافذ التنفيس والتصريف","Provide designated test or drain connections when the approved design includes them.","توفر وصلات اختبار أو تصريف عندما ينص التصميم المعتمد عليها."),
+      T("Process adapters / gaskets","محولات العملية والحشيات","Provide the model- and service-specific process interface.","توفر وصلة العملية الخاصة بالموديل والخدمة.")
+    ],
+    "pressure-ds":[
+      T("Isolation diaphragm","غشاء العزل","Separates process fluid from the fill system while transmitting pressure.","يفصل مائع العملية عن نظام التعبئة مع نقل الضغط."),
+      T("Fill fluid","سائل التعبئة","Transfers pressure from the diaphragm to the remote sensor.","ينقل الضغط من الغشاء إلى الحساس البعيد."),
+      T("Seal body / flange","جسم الختم / الفلنجة","Provides the process pressure boundary and mounting interface.","يشكل حد ضغط العملية وواجهة التثبيت."),
+      T("Capillary tube","الأنبوب الشعري","Carries fill fluid to a remotely mounted transmitter; length and routing matter.","ينقل سائل التعبئة إلى المرسل البعيد؛ يؤثر الطول ومسار التمديد."),
+      T("Remote transmitter connection","وصلة المرسل البعيد","Connects the fill system to the pressure measuring cell.","تربط نظام التعبئة بخلية قياس الضغط.")
+    ],
+    "pressure-pcal":[
+      T("Pressure generation pump","مضخة توليد الضغط","Generates controlled test pressure within its specified medium and range.","تولد ضغط اختبار مضبوطاً ضمن وسيطها ومجالها المحددين."),
+      T("Reference pressure module","وحدة الضغط المرجعية","Provides the reference measurement when fitted and calibrated for the test.","توفر القياس المرجعي عند تركيبها ومعايرتها للاختبار."),
+      T("Reservoir / test medium","الخزان / وسيط الاختبار","Holds the compatible liquid or gas used by the calibrator.","يحتوي السائل أو الغاز المتوافق المستخدم في المعاير."),
+      T("Fine adjustment / volume control","الضبط الدقيق / التحكم في الحجم","Allows controlled pressure adjustment on supported models.","يسمح بضبط الضغط تدريجياً في الموديلات التي تدعمه."),
+      T("Isolate / vent valves","صمامات العزل والتنفيس","Connect, isolate and safely release test pressure as the manual specifies.","تصل وتعزل وتحرر ضغط الاختبار بأمان وفق دليل الجهاز."),
+      T("Test hose and adapters","خرطوم الاختبار والمحولات","Connect the calibrator to the instrument using pressure-rated fittings.","تربط المعاير بالجهاز باستخدام وصلات مصنفة للضغط.")
+    ],
+    "temperature-tw":[
+      T("Thermowell stem / shank","ساق / جسم البئر الحراري","Extends into the process and transfers heat toward the sensor.","يمتد داخل العملية وينقل الحرارة نحو الحساس."),
+      T("Tip","رأس البئر الحراري","Defines the closed end exposed to the process temperature.","يحدد النهاية المغلقة المعرضة لحرارة العملية."),
+      T("Bore","الثقب الداخلي","Accepts the temperature sensor or insert.","يستقبل حساس الحرارة أو الملحق الداخلي."),
+      T("Process connection","وصلة العملية","May be threaded, flanged or welded according to the design.","قد تكون ملولبة أو فلنجية أو ملحومة حسب التصميم."),
+      T("Instrument connection","وصلة الجهاز","Retains or seals the temperature insert at the top end.","تثبت أو تحكم إغلاق مجس الحرارة عند الطرف العلوي.")
+    ],
+    "temperature-ti":[
+      T("Dial and scale","القرص والتدريج","Displays the specified temperature range and unit.","يعرض مدى درجة الحرارة ووحدتها المحددين."),
+      T("Pointer and movement","المؤشر وآلية الحركة","Convert the sensing-element response into pointer movement.","تحول استجابة عنصر القياس إلى حركة للمؤشر."),
+      T("Bimetal element / capillary system","عنصر ثنائي المعدن / نظام شعري","Provides the temperature response according to thermometer design.","يوفر الاستجابة الحرارية وفق تصميم الترمومتر."),
+      T("Stem or bulb","الساق أو البصيلة","Transfers process heat to the measuring element.","تنقل حرارة العملية إلى عنصر القياس."),
+      T("Case and window","الهيكل والنافذة","Protect the mechanism and allow local reading.","يحميان الآلية ويسمحان بالقراءة المحلية.")
+    ],
+    "level-ls-cap":[
+      T("Capacitive probe","المسبار السعوي","Forms the sensing electrode and responds to changes in surrounding dielectric properties.","يشكل قطب الاستشعار ويستجيب لتغير خصائص العزل للمادة المحيطة."),
+      T("Insulation coating","طبقة العزل","Separates the electrode from the process where the design requires insulated sensing.","تفصل القطب عن العملية عندما يتطلب التصميم استشعاراً معزولاً."),
+      T("Oscillator / evaluation circuit","دائرة المذبذب والمعالجة","Detects capacitance changes and determines the switching state.","تكشف تغير السعة وتحدد حالة التبديل."),
+      T("Sensitivity adjustment","ضبط الحساسية","Sets the detection threshold on models that provide adjustment.","يضبط حد الكشف في الموديلات التي توفر هذا الخيار."),
+      T("Process fitting / housing","وصلة العملية / الهيكل","Provides mechanical mounting and environmental protection.","يوفر التثبيت الميكانيكي والحماية البيئية.")
+    ],
+    "level-lt-mag":[
+      T("Magnetostrictive probe","المسبار المغناطوستريكي","Guides the measurement pulse along the sensing length.","يوجه نبضة القياس على طول منطقة الاستشعار."),
+      T("Magnetic float","العوامة المغناطيسية","Moves with the liquid surface and carries the sensing magnet.","تتحرك مع سطح السائل وتحمل مغناطيس الاستشعار."),
+      T("Waveguide / sensing wire","موجّه الموجة / سلك الاستشعار","Carries the magnetostrictive timing response used to locate the float.","ينقل استجابة التوقيت المغناطوستريكية المستخدمة لتحديد موضع العوامة."),
+      T("Electronics head","رأس الإلكترونيات","Excites and evaluates the probe signal and calculates level.","يثير إشارة المسبار ويعالجها ويحسب المستوى."),
+      T("Chamber / process connection","الحجرة / وصلة العملية","Mounts the probe in the tank or external chamber.","تثبت المسبار في الخزان أو الحجرة الخارجية.")
+    ],
+    "flow-ft-turb":[
+      T("Rotor / turbine wheel","الدوار / عجلة التوربين","Rotates in proportion to flow under the meter's calibration conditions.","يدور بما يتناسب مع التدفق وفق شروط معايرة المقياس."),
+      T("Bearings and shaft","المحامل والمحور","Support rotor rotation and influence friction and service life.","تدعم دوران الدوار وتؤثر في الاحتكاك والعمر التشغيلي."),
+      T("Pickup sensor","حساس التقاط النبضات","Detects rotor movement and generates electrical pulses.","يكتشف حركة الدوار ويولد نبضات كهربائية."),
+      T("Meter body and flow conditioner","جسم المقياس ومهيئ الجريان","Provide the flow passage and specified internal geometry.","يوفران ممر الجريان والهندسة الداخلية المحددة."),
+      T("Pulse transmitter / preamplifier","مرسل النبضات / المضخم الأولي","Conditions the pickup signal for the receiving instrument.","يهيئ إشارة الالتقاط لجهاز الاستقبال.")
+    ],
+    "flow-fe-venturi":[
+      T("Converging section","القسم المتقارب","Accelerates the fluid toward the throat.","يسرع المائع باتجاه الحلق."),
+      T("Throat","الحلق","Provides the minimum flow area and pressure tapping region.","يوفر أصغر مساحة للجريان ومنطقة أخذ الضغط."),
+      T("Diverging section","القسم المتباعد","Recovers part of the static pressure downstream.","يستعيد جزءاً من الضغط الساكن بعد الحلق."),
+      T("Upstream pressure tap","نقطة الضغط قبل العنصر","Provides upstream static pressure for the differential measurement.","توفر الضغط الساكن قبل العنصر لقياس الفرق."),
+      T("Differential pressure connections","وصلات فرق الضغط","Connect the taps to the DP measurement system.","تربط نقاط الضغط بمنظومة قياس DP.")
+    ],
+    "flow-ft-rotameter":[
+      T("Tapered metering tube","أنبوب القياس المخروطي","Creates an increasing annular flow area with float rise.","يوفر مساحة جريان حلقية تتزايد مع ارتفاع العوامة."),
+      T("Float","العوامة","Moves to the equilibrium position corresponding to flow.","تتحرك إلى موضع اتزان يتوافق مع التدفق."),
+      T("Scale","التدريج","Displays flow for the specified fluid and reference conditions.","يعرض التدفق للمائع وظروف المرجع المحددة."),
+      T("Guides / float stops","الموجهات / محددات العوامة","Keep the float within the intended travel path.","تحافظ على حركة العوامة ضمن المسار المحدد."),
+      T("Process connections","وصلات العملية","Connect inlet and outlet to the pipework.","تربط المدخل والمخرج بشبكة الأنابيب.")
+    ],
+    "analysis-fd":[
+      T("Optical window","النافذة البصرية","Admits the selected spectral radiation to the detector.","تسمح بمرور الإشعاع الطيفي المحدد إلى الكاشف."),
+      T("UV / IR detector elements","عناصر كشف UV / IR","Sense the spectral bands used by the detector design.","تستشعر النطاقات الطيفية المستخدمة في تصميم الكاشف."),
+      T("Optical filters","المرشحات البصرية","Restrict incoming radiation to the designed wavelength bands.","تحصر الإشعاع الداخل في نطاقات الأطوال الموجية المصممة."),
+      T("Signal processing electronics","إلكترونيات معالجة الإشارة","Evaluate flame signatures and apply the configured alarm logic.","تقيّم خصائص اللهب وتطبق منطق الإنذار المضبوط."),
+      T("Mounting bracket / aiming hardware","حامل التثبيت / معدات التوجيه","Sets and retains the detector's field of view.","تحدد وتحافظ على مجال رؤية الكاشف.")
+    ],
+    "switches-ls-limit":[
+      T("Actuator lever / roller","ذراع التشغيل / البكرة","Receives mechanical movement from the monitored equipment.","يستقبل الحركة الميكانيكية من المعدة المراقبة."),
+      T("Plunger / operating mechanism","المكبس / آلية التشغيل","Transfers actuator travel to the switch mechanism.","ينقل مشوار الذراع إلى آلية المفتاح."),
+      T("NO / NC contact block","كتلة التلامس NO / NC","Changes electrical state at the specified operating point.","تغير الحالة الكهربائية عند نقطة التشغيل المحددة."),
+      T("Return spring","نابض الإرجاع","Returns the actuator when the external force is removed.","يعيد المشغل عند زوال القوة الخارجية."),
+      T("Enclosure and cable entry","الهيكل ومدخل الكابل","Protect the contacts and provide the specified cable interface.","يحميان التلامسات ويوفران واجهة الكابل المحددة.")
+    ],
+    "switches-esd-pb":[
+      T("Mushroom actuator head","رأس التشغيل الفطري","Provides a large, readily identifiable emergency push surface.","يوفر سطح ضغط كبيراً يسهل تمييزه للطوارئ."),
+      T("Mechanical latching mechanism","آلية التثبيت الميكانيكي","Retains the operated state until the specified reset action.","تحتفظ بحالة التشغيل إلى حين إجراء إعادة الضبط المحدد."),
+      T("Contact blocks / channels","كتل التلامس / القنوات","Provide the designed electrical channels to the safety system.","توفر القنوات الكهربائية المصممة إلى نظام السلامة."),
+      T("Mounting collar / enclosure","طوق التثبيت / الهيكل","Supports the device and protects its internal contacts.","يثبت الجهاز ويحمي نقاط التلامس الداخلية."),
+      T("Identification plate","لوحة التعريف","Identifies the ESD function and equipment tag.","تحدد وظيفة ESD ورمز الجهاز.")
+    ],
+    "valves-cv-bfly":[
+      T("Body","جسم الصمام","Contains the disc and forms the pressure boundary.","يحتوي القرص ويشكل حدود الضغط."),
+      T("Disc","القرص","Rotates in the flow path to throttle or isolate according to design.","يدور داخل مسار الجريان للخنق أو العزل وفق التصميم."),
+      T("Seat / liner","المقعد / البطانة","Provides sealing between disc and body.","توفر الإحكام بين القرص والجسم."),
+      T("Stem / shaft","الساق / المحور","Transfers actuator torque to the disc.","ينقل عزم المشغل إلى القرص."),
+      T("Bearings and packing","المحامل والحشوة","Support shaft rotation and seal the shaft penetration.","تدعم دوران المحور وتحكم الإغلاق حوله.")
+    ],
+    "valves-ip":[
+      T("Input terminals","أطراف الدخل","Receive the configured analogue command signal.","تستقبل إشارة الأمر التماثلية المضبوطة."),
+      T("I/P transducer element","عنصر التحويل I/P","Converts the electrical input into a pneumatic signal.","يحول الدخل الكهربائي إلى إشارة هوائية."),
+      T("Nozzle / flapper or equivalent stage","الفوهة / الرفراف أو مرحلة مكافئة","Controls the pneumatic pilot stage in applicable designs.","تتحكم في المرحلة الهوائية الطيارة في التصاميم التي تستخدمها."),
+      T("Pneumatic relay","المرحل الهوائي","Provides the output pressure required by the connected device.","يوفر ضغط الخرج المطلوب للجهاز المتصل."),
+      T("Supply / output ports","منافذ التغذية والخرج","Connect instrument air and the pneumatic output line.","تربط هواء الأجهزة وخط الخرج الهوائي.")
+    ],
+    "valves-afr":[
+      T("Filter element","عنصر الترشيح","Removes specified particulate contamination from instrument air.","يزيل الجسيمات الملوثة المحددة من هواء الأجهزة."),
+      T("Filter bowl / drain","وعاء المرشح / التصريف","Collects separated liquid and allows draining where fitted.","يجمع السائل المفصول ويسمح بتصريفه عند وجوده."),
+      T("Regulator diaphragm","غشاء المنظم","Senses downstream pressure and balances spring force.","يستشعر ضغط المصب ويوازن قوة النابض."),
+      T("Adjustment spring / knob","نابض الضبط / المقبض","Sets the regulated output pressure within model limits.","يضبط ضغط الخرج ضمن حدود الموديل."),
+      T("Pressure gauge","مقياس الضغط","Indicates regulated pressure where fitted.","يعرض ضغط التنظيم عند وجوده.")
+    ],
+    "piping-trap":[
+      T("Trap body","جسم المصيدة","Contains the internal operating element and pressure boundary.","يحتوي عنصر التشغيل الداخلي ويشكل حدود الضغط."),
+      T("Valve seat / orifice","مقعد الصمام / الفتحة","Controls discharge of condensate and air according to trap type.","يتحكم في تصريف المكثفات والهواء حسب نوع المصيدة."),
+      T("Float / disc / thermostatic element","العوامة / القرص / العنصر الثرموستاتي","Responds to condensate level, pressure or temperature depending on design.","يستجيب لمستوى المكثفات أو الضغط أو الحرارة حسب التصميم."),
+      T("Strainer","المصفاة","Protects internal moving parts from debris where fitted.","تحمي الأجزاء المتحركة الداخلية من الشوائب عند وجودها."),
+      T("Inlet and outlet connections","وصلتا الدخول والخروج","Connect the trap to the condensate and steam piping.","تربطان المصيدة بخطوط البخار والمكثفات.")
+    ],
+    "mechanical-pump-pd":[
+      T("Casing","الغلاف","Contains the working chambers and pressure boundary.","يحتوي حجرات العمل ويشكل حدود الضغط."),
+      T("Rotors / gears / displacement element","الدوارات / التروس / عنصر الإزاحة","Capture and move a defined volume of fluid per cycle or revolution.","تحجز وتنقل حجماً محدداً من المائع في كل دورة."),
+      T("Shaft and bearings","المحور والمحامل","Transmit drive and support the rotating assembly.","تنقل الحركة وتدعم المجموعة الدوارة."),
+      T("Mechanical seal / packing","الختم الميكانيكي / الحشوة","Controls leakage along the shaft penetration.","تتحكم في التسرب حول اختراق المحور."),
+      T("Relief / bypass protection","حماية التنفيس / التجاوز","Protects against trapped discharge pressure when designed and installed.","تحمي من ضغط الطرد المحبوس عندما تكون مصممة ومركبة.")
+    ],
+    "mechanical-air-dryer":[
+      T("Pre-filter","المرشح الأولي","Removes liquid and particulate loading before the drying stage.","يزيل السوائل والجسيمات قبل مرحلة التجفيف."),
+      T("Drying element / desiccant","عنصر التجفيف / مادة الامتزاز","Removes water vapour according to dryer technology.","يزيل بخار الماء وفق تقنية المجفف."),
+      T("Switching valves","صمامات التبديل","Direct air between drying and regeneration paths in applicable designs.","توجه الهواء بين مساري التجفيف والتجديد في التصاميم المناسبة."),
+      T("After-filter","المرشح اللاحق","Retains downstream carryover from the drying stage where specified.","يحتجز ما قد ينتقل من مرحلة التجفيف عند اشتراطه."),
+      T("Dew point monitor","مراقب نقطة الندى","Measures outlet-air moisture performance where installed.","يقيس أداء رطوبة هواء الخرج عند تركيبه.")
+    ],
+    "automation-jb":[
+      T("Enclosure","الهيكل","Protects terminals and internal connections from the specified environment.","يحمي الأطراف والتوصيلات الداخلية من البيئة المحددة."),
+      T("Terminal blocks","كتل الأطراف","Join field cores to outgoing multicore or panel wiring.","تربط أسلاك الحقل بالكابل المتعدد أو توصيلات اللوحة."),
+      T("Cable glands","جلاندات الكابلات","Provide cable retention and environmental sealing for the specified enclosure rating.","تثبت الكابل وتحقق الإحكام البيئي وفق تصنيف الصندوق."),
+      T("Earth bar / terminals","شريط / أطراف التأريض","Provide protective or screen bonding as shown in approved drawings.","توفر تأريض الحماية أو ربط الشيلد وفق الرسومات المعتمدة."),
+      T("Identification markers","علامات التعريف","Identify terminals, cores and cable destinations.","تعرف الأطراف والقلوب ووجهات الكابلات.")
     ]
   };
 
@@ -986,10 +1127,13 @@
   };
 
   const manufacturerPages = {
-    "pressure-pt":[["Emerson Rosemount 3051 product family","https://www.emerson.com/en/measurement-instrumentation/products/rosemount-3051-pressure-transmitter-family"],["Siemens SITRANS P320/P420","https://www.siemens.com/en-us/products/sitrans/p320-p420/"]],
-    "valves-pos":[["Siemens SIPART PS2 official page","https://www.siemens.com/en-us/products/sitrans/sipart-ps2/"],["Emerson Fisher DVC6200","https://www.emerson.com/en/final-control/products/fisher-dvc6200"]],
-    "level-lt-ult":[["Endress+Hauser Prosonic FMU90","https://www.us.endress.com/en/field-instruments-overview/level-measurement/Ultrasonic-Prosonic-FMU90"]],
-    "flow-ft-mag":[["KROHNE electromagnetic flowmeter family","https://www.krohne.com/en/products/flow-measurement/electromagnetic-flowmeters"]],
+    "pressure-pt":[["Emerson Rosemount 3051 product family","https://www.emerson.com/en/measurement-instrumentation/products/rosemount-3051-pressure-transmitter-family"],["Emerson Rosemount 3051S high-static DP variant","https://www.emerson.com/en/measurement-instrumentation/products/rosemount-3051s-high-static-transmitter"],["Siemens SITRANS P320/P420","https://www.siemens.com/en-us/products/sitrans/p320-p420/"]],
+    "valves-pos":[["Siemens SIPART PS2 official page","https://www.siemens.com/en-us/products/sitrans/sipart-ps2/"],["Emerson Fisher DVC6200 product page","https://www.emerson.com/en/final-control/products/fisher-dvc6200"],["Fisher FIELDVUE DVC6200 Quick Start Guide","https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/quick-start-guide-fieldvue-dvc6200-series-digital-valve-controllers-en.pdf"]],
+    "level-lt-ult":[["Prosonic S FMU90 Technical Information TI00397FEN, 2025-04-28","https://bdih-download.endress.com/file/98e97bf191e6d61005df11ee369c4c7c/TI00397FEN_2025-00.pdf"]],
+    "level-lt-radar":[["Emerson Rosemount 5408 radar transmitter product family","https://www.emerson.com/en/measurement-instrumentation/products/rosemount-5408-non-contacting-radar-transmitter"],["Rosemount 5408 Reference Manual, Rev CH, January 2025","https://www.emerson.com/is/content/emerson/en/measurement-instrumentation/technical/products/level/documents/dl-rmt-5408-non-contacting-radar-transmitter-202470.pdf"],["Rosemount 5408 / 5408:SIS ordering guide, November 2025","https://www.emerson.com/is/content/emerson/en/measurement-instrumentation/technical/products/level/documents/doc-rosemount-00813-0100-4408.pdf"]],
+    "flow-ft-mag":[["Endress+Hauser Proline Promag P 300 product family","https://www.us.endress.com/en/field-instruments-overview/flow-measurement-product-overview/electromagnetic-flowmeter-Promag-p300-5p3b"],["KROHNE electromagnetic flowmeter family","https://www.krohne.com/en/products/flow-measurement/electromagnetic-flowmeters"]],
+    "pressure-pg":[["WIKA Datasheet 23X.50 4.5 for models 232.50 / 233.50, issue 01/2026","https://www.wika.com/media/Data-sheets/Pressure/Pressure-gauges/ds_23x.50_4.5_en_us.pdf"]],
+    "pressure-pdt":[["Emerson Rosemount 3051S High Static DP transmitter","https://www.emerson.com/en/measurement-instrumentation/products/rosemount-3051s-high-static-transmitter"]],
     "switches-px-ind":[["Pepperl+Fuchs inductive sensors","https://www.pepperl-fuchs.com/global/en/classid_142.htm"]],
     "bolting-stud-b7":[["ASTM A193/A193M bolting material","https://store.astm.org/a0193_a0193m-26.html"],["ASTM A194/A194M nuts","https://store.astm.org/a0194_a0194m-26.html"]],
     "piping-flg-wn":[["ASME B16.5 flange standard","https://www.asme.org/codes-standards/find-codes-standards/b16-5-pipe-flanges-flanged-fittings-nps-1-2-nps-24-metric-inch-standard/2025"]],
@@ -1087,10 +1231,14 @@
     return '<svg viewBox="0 0 230 118" role="img" aria-label="Equipment reference block"><rect x="48" y="20" width="134" height="76" rx="12" fill="#102b40" stroke="#75dce5" stroke-width="3"/><text x="115" y="62" font-size="16" font-weight="700" text-anchor="middle" fill="#f2f7f9">'+tag+'</text><text x="115" y="111" text-anchor="middle" fill="#9eb4c1" font-size="9">EQUIPMENT REFERENCE</text></svg>';
   }
   function enrich(r){
-    r.detailedParts=(detailed[r.id]||String(r.components||"").split(";").map(x=>x.trim()).filter(Boolean).slice(0,12).map((en,i)=>{
+    const sourceParts=detailed[r.id]||String(r.components||"").split(";").map(x=>x.trim()).filter(Boolean).slice(0,12).map((en,i)=>{
       const m=partNames[clean(en)]||partNames[clean(en.replace(/\.$/,""))];
       return {number:i+1,en,ar:m?.[0]||"",functionEn:m?.[1]||"",functionAr:"",verifiedArabic:!!m};
-    })).map((p,i)=>({...p,number:p.number||i+1}));
+    });
+    // Manufacturer image records embedded in the source list are images, not physical components.
+    const inlinePhotos=sourceParts.filter(part=>part&&typeof part==="object"&&typeof part.url==="string");
+    r.detailedParts=sourceParts.filter(part=>!(part&&typeof part==="object"&&typeof part.url==="string"))
+      .map((part,i)=>({...part,number:part.number||i+1}));
     const curatedRelated=(similar[r.id]||[]).filter(id=>byId.has(id));
     const sameCategory=records.filter(item=>item.category===r.category && item.id!==r.id).slice(0,4).map(item=>item.id);
     r.relatedIds=[...new Set([...curatedRelated,...sameCategory])].slice(0,6);
@@ -1111,7 +1259,14 @@
     r.symbolSvg=symbolSvg(r);
     r.symbolIsIsaBubble=["pressure","temperature","level","flow","analysis","switches"].includes(r.category);
     r.manufacturerPages=manufacturerPages[r.id]||[];
-    r.photos=[...(r.photos||[]),...(photos[r.id]||[])];
+    const photoCandidates=[...(r.photos||[]),...inlinePhotos,...(photos[r.id]||[])];
+    const seenPhotoRecords=new Set();
+    r.photos=photoCandidates.filter(photo=>{
+      if(!photo||typeof photo.url!=="string")return false;
+      const identity=[photo.url,photo.sourceUrl||"",photo.source||"",photo.kind||""].join("|");
+      if(seenPhotoRecords.has(identity))return false;
+      seenPhotoRecords.add(identity);return true;
+    });
     r.visualSearchTerms=[r.name?.en,r.tag,...(r.models||[])].filter(Boolean).join(" ");
     r.recordCompleteness={namedParts:r.detailedParts.filter(p=>p.ar).length,partsTotal:r.detailedParts.length,hasPhoto:r.photos.length>0,hasModelPages:r.manufacturerPages.length>0||r.references.length>0,hasComparison:!!r.comparisonNote||r.relatedIds.length>0};
     return r;

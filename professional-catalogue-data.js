@@ -166,6 +166,24 @@
     references:(r[11]||"").split("|").filter(Boolean).map(url=>({label:sourceLabels[url]||"Manufacturer / standards reference",url}))
   }));
   const photoMap = {
+    "pressure-ps":[
+      {url:"https://designcenter.danfoss.com/_next/image?url=https%3A%2F%2Fassets.danfoss.com%2Fphotos%2Fpreview%2Flatest%2F573061%2FID553531273816-0101.jpg&w=1920&q=75",alt:"Danfoss KP pressure switch",caption:"Danfoss KP pressure switch — manufacturer product photograph",source:"Danfoss official product image",sourceUrl:"https://designcenter.danfoss.com/products/climate-solutions-for-cooling/switches/pressure-switches/kp?tab=products",license:"Official product image; subject to Danfoss website terms",kind:"specific-model"}
+    ],
+    "level-ls-vib":[
+      {url:"https://www.endress.com/__image/a/7345410/k/160944c57bea464bcc48a380ae2f5bd7879b08cb/ar/1-1/w/180/t/jpg/b/ffffff/n/true/fn/FTL51B_with_BT_module.jpg",alt:"Endress+Hauser Liquiphant FTL51B with Bluetooth module",caption:"Liquiphant FTL51B variant — confirm exact electronics and order code",source:"Endress+Hauser official product image",sourceUrl:"https://www.endress.com/en/support-overview/contact-support/support-liquiphant-m-ftl51",license:"Official product image; subject to manufacturer website terms",kind:"specific-model"}
+    ],
+    "flow-ft-ult":[
+      {url:"https://www.endress.com/__image/a/21813/k/4ac372dac3a815a146cd719d8f2af428029fb855/ar/1-1/w/299/t/jpg/b/ffffff/n/true/fn/Proline%20Prosonic%20Flow%2092F%20with%20flange%20connections%20for%20the%20chemical%20and%20petrochemical%20industry%20-%20PP01.jpg",alt:"Endress+Hauser Proline Prosonic Flow 92F inline ultrasonic flowmeter",caption:"Prosonic Flow 92F inline flanged version — verify model variant",source:"Endress+Hauser official product image",sourceUrl:"https://www.endress.com/en/support-overview/contact-support/support-prosonic-flow-92f-inline",license:"Official product image; subject to manufacturer website terms",kind:"specific-model"}
+    ],
+    "level-ls-float":[
+      {url:"https://www.endress.com/__image/a/39022/k/0aea9c0cce9e62f5a1a1dd334fb49ca516556a94/ar/1-1/w/299/t/jpg/b/ffffff/n/true/fn/Liquifloat_FTS20_PP.jpg",alt:"Endress+Hauser Liquifloat FTS20 float level switch",caption:"Liquifloat FTS20 point-level float switch",source:"Endress+Hauser official product image",sourceUrl:"https://www.endress.com/en/support-overview/contact-support/support-liquifloat-t-fts20-ac-dc-pp-csm-5m",license:"Official product image; subject to manufacturer website terms",kind:"specific-model"}
+    ],
+    "level-ls-cap":[
+      {url:"https://www.endress.com/__image/a/38202/k/15b5d1bec87f269fcfaf6c83cbd72b19254d7679/ar/1-1/w/299/t/jpg/b/ffffff/n/true/fn/Liquicap_FTI51_aluminium_PP_1.jpg",alt:"Endress+Hauser Liquicap M FTI51 capacitive level switch",caption:"Liquicap M FTI51 aluminium housing variant",source:"Endress+Hauser official product image",sourceUrl:"https://www.endress.com/en/support-overview/contact-support/support-liquicap-m-fti51",license:"Official product image; subject to manufacturer website terms",kind:"specific-model"}
+    ],
+    "flow-ft-thermal":[
+      {url:"https://www.sierrainstruments.com/userfiles/image/HiRes/tm100_insertion_high.jpg",alt:"Sierra AdvantageMass TM100 insertion thermal mass flowmeter",caption:"AdvantageMass TM100 insertion version — exact inline/insertion build varies",source:"Sierra Instruments official product photograph",sourceUrl:"https://www.sierrainstruments.com/prnews/prphoto.html",license:"Official product photograph; subject to Sierra Instruments website terms",kind:"specific-model"}
+    ],
     "pressure-pt": [
       {url:"https://www.emerson.com/is/image/emerson/1-dl-rmt-3051t-rt-inline-family?fmt=webp-alpha&qlt=95",alt:"Rosemount 3051 pressure transmitter",caption:"Rosemount 3051 — manufacturer product image",source:"Emerson official product image",sourceUrl:"https://www.emerson.com/en/measurement-instrumentation/products/rosemount-3051-pressure-transmitter-family",license:"Official product image; subject to manufacturer website terms",kind:"manufacturer"},
       {url:"https://commons.wikimedia.org/wiki/Special:FilePath/Vessel_pressure_instrumentation.jpg",alt:"Pressure instruments installed on a process vessel",caption:"Typical pressure instrumentation installation — not a model-specific image",source:"Alnitak3 · CC BY-SA 4.0",sourceUrl:"https://commons.wikimedia.org/wiki/File:Vessel_pressure_instrumentation.jpg",license:"CC BY-SA 4.0",kind:"application"}
@@ -190,5 +208,38 @@
     ]
   };
   for (const record of entries) record.photos = photoMap[record.id] || [];
+  const additionalManuals = {
+    "pressure-ps":[
+      {label:"Danfoss KP pressure switch — official datasheet (KP family)",url:"https://assets.danfoss.com/documents/latest/571562/AI552626450143en-000101.pdf"},
+      {label:"Danfoss KP pressure switch — official setting instructions",url:"https://assets.danfoss.com/documents/latest/207508/AI213186439478en-001203.pdf"}
+    ],
+    "level-ls-vib":[
+      {label:"Endress+Hauser Liquiphant FTL51 — official support and document index",url:"https://www.endress.com/en/support-overview/contact-support/support-liquiphant-m-ftl51"},
+      {label:"Endress+Hauser Liquiphant FTL51B with QML51 — exact-variant diagnostics manual",url:"https://bdih-download.endress.com/file/381d5b361d265648f1060bffcf0d6171/BA02593FEN_0326-00.pdf"}
+    ],
+    "flow-ft-vortex":[
+      {label:"Emerson Rosemount 8800D HART — official reference manual, troubleshooting section",url:"https://www.emerson.com/is/content/emerson/en/measurement-instrumentation/technical/products/flow--vortex/documents/doc-rosemount-8800-00809-0100-4004.pdf"},
+      {label:"Emerson Rosemount 8800D FOUNDATION Fieldbus — official reference manual",url:"https://www.emerson.com/is/content/emerson/en/measurement-instrumentation/technical/products/flow--vortex/documents/manual-rosemount-8800d-series-vortex-flowmeter-with-foundation-fieldbus.pdf"}
+    ],
+    "flow-ft-ult":[
+      {label:"Endress+Hauser Prosonic Flow 92F — official operating instructions",url:"https://bdih-download.endress.com/file/5a1766ebcea806f03da02b0cd0b97ded/BA00128DEN_1310.pdf"},
+      {label:"Endress+Hauser Prosonic Flow I — 2024 brief instructions, sensor and transmitter parts",url:"https://bdih-download.endress.com/files/DLA/005056A500261EDF84BFD6F99A6C7CD2/KA01511DEN_0224-00.pdf"}
+    ]
+  };
+  for (const record of entries) record.references.push(...(additionalManuals[record.id] || []));
+  const extendedManuals = {
+    "level-ls-float":[
+      {label:"Endress+Hauser Liquifloat FTS20 — official operating instructions",url:"https://bdih-download.endress.com/file/3b34e1f2f2e84ad247fd0d3c629d8f1b/KA00180FA3_1719.pdf"},
+      {label:"Endress+Hauser Liquifloat FTS20 — official product support",url:"https://www.endress.com/en/support-overview/contact-support/support-liquifloat-t-fts20-ac-dc-pp-csm-5m"}
+    ],
+    "level-ls-cap":[
+      {label:"Endress+Hauser Liquicap M FTI51/FTI52 — official operating instructions",url:"https://bdih-download.endress.com/file/00b06c800c2da3203f0025085e183072/BA00299FEN_1417.pdf"},
+      {label:"Endress+Hauser Liquicap M FTI51 — official product support",url:"https://www.endress.com/en/support-overview/contact-support/support-liquicap-m-fti51"}
+    ],
+    "flow-ft-thermal":[
+      {label:"Sierra TM100 thermal mass flowmeter — official instruction manual",url:"https://www.sierrainstruments.com/userfiles/file/manuals/tm100_instruction_manual.pdf"}
+    ]
+  };
+  for (const record of entries) record.references.push(...(extendedManuals[record.id] || []));
   window.InstrumentationProfessionalCatalogue = entries;
 })();

@@ -17,9 +17,19 @@ vm.runInContext(
   { filename: "professional-catalogue-data.js" }
 );
 vm.runInContext(
+  fs.readFileSync(path.join(__dirname, "../technical-dossiers.js"), "utf8"),
+  sandbox,
+  { filename: "technical-dossiers.js" }
+);
+vm.runInContext(
   fs.readFileSync(path.join(__dirname, "../professional-catalogue.js"), "utf8"),
   sandbox,
   { filename: "professional-catalogue.js" }
+);
+vm.runInContext(
+  fs.readFileSync(path.join(__dirname, "../transmitter-center.js"), "utf8"),
+  sandbox,
+  { filename: "transmitter-center.js" }
 );
 const records = sandbox.window.InstrumentationProfessionalCatalogue;
 const search = sandbox.window.InstrumentationCatalogueSearch;
@@ -62,6 +72,57 @@ test("unified index removes exact duplicate entries across existing catalogues",
   const merged=search.buildIndex();
   const matches=merged.filter(record=>record.tag==="PT" && record.name?.en?.toLowerCase()==="pressure transmitter");
   assert.equal(matches.length,1,"matching base/specialist records should not appear twice");
+});
+
+test("fault symptoms, causes, diagnostic checks and corrective actions find their exact equipment profile", () => {
+  const byId = id => records.find(record => record.id === id);
+  const dp = byId("pressure-pdt");
+  assert.ok(search.scoreRecord(dp, "Equalizing path") > 0, "DP equalizing-path symptom/cause must find its transmitter");
+  assert.ok(search.scoreRecord(dp, "HP LP crossed") > 0, "HP/LP fault must find its DP transmitter");
+  assert.ok(search.scoreRecord(dp, "zero trim") > 0, "corrective-action caution must be searchable");
+  const pt = byId("pressure-pt");
+  assert.ok(search.scoreRecord(pt, "0 mA") > 0, "zero-current symptom must find its pressure transmitter");
+  assert.ok(search.scoreRecord(pt, "loop supply") > 0, "loop-supply cause must find its pressure transmitter");
+});
+
+test("structured fault symptoms from new dossiers resolve to their owning equipment",()=>{
+  const byId=id=>records.find(record=>record.id===id);
+  assert.ok(search.scoreRecord(byId("pressure-ps"),"does not change state")>0);
+  assert.ok(search.scoreRecord(byId("flow-ft-vortex"),"no actual flow")>0);
+  assert.ok(search.scoreRecord(byId("flow-ft-ult"),"weak signal")>0);
+});
+
+test("float, capacitance and thermal-flow dossier content is searchable",()=>{
+  const byId=id=>records.find(record=>record.id===id);
+  assert.ok(search.scoreRecord(byId("level-ls-float"),"float switch")>0);
+  assert.ok(search.scoreRecord(byId("level-ls-cap"),"capacitance")>0);
+  assert.ok(search.scoreRecord(byId("flow-ft-thermal"),"sensor dirty")>0);
+});
+
+test("new pressure-switch, vibrating-fork and flow dossiers are searchable",()=>{
+  const byId=id=>records.find(record=>record.id===id);
+  assert.ok(search.scoreRecord(byId("pressure-ps"),"CUT-IN")>0);
+  assert.ok(search.scoreRecord(byId("level-ls-vib"),"vibration")>0);
+  assert.ok(search.scoreRecord(byId("flow-ft-vortex"),"signal strength")>0);
+  assert.ok(search.scoreRecord(byId("flow-ft-ult"),"sound velocity")>0);
+});
+
+test("specialist dossier symptoms and checks are searchable from non-transmitter equipment profiles", () => {
+  const byId = id => records.find(record => record.id === id);
+  assert.ok(search.scoreRecord(byId("temperature-te-tc"), "CJC") > 0, "thermocouple CJC diagnostics must find the thermocouple profile");
+  assert.ok(search.scoreRecord(byId("level-lt-radar"), "Echo diagnostics") > 0, "radar echo diagnostics must find the radar profile");
+  assert.ok(search.scoreRecord(byId("analysis-gd"), "Bump test") > 0, "gas detector bump-test guidance must find the gas detector profile");
+  assert.ok(search.scoreRecord(byId("valves-fcv"), "fail action") > 0, "control-valve fail-action guidance must find the valve profile");
+  assert.ok(search.scoreRecord(byId("flow-ft-mag"), "débit") > 0, "French flow terminology must find a flowmeter profile");
+  assert.ok(search.scoreRecord(byId("valves-fcv"), "vanne") > 0, "French valve terminology must find a control-valve profile");
+  assert.ok(search.scoreRecord(byId("pressure-pt"), "ضغط") > 0, "Arabic pressure terminology must find a pressure profile");
+});
+
+test("specialist dossier search text is bilingual and preserves family-level evidence scope", () => {
+  const dossier = sandbox.window.InstrumentationTechnicalDossiers;
+  assert.ok(dossier.searchText("temperature-te-tc").includes("CJC"));
+  assert.ok(dossier.searchText("temperature-te-tc").includes("التحقق والتشخيص"));
+  assert.equal(dossier.searchText("not-a-dossier"), "");
 });
 
 test("search matches product families, model identifiers, aliases and equipment grades", () => {
@@ -184,5 +245,93 @@ test("all 127 catalogue records have full Arabic technical base fields", () => {
     for(const key of ["principle","components","inspection","faults","safety"]) {
       assert.ok(record.arabicTechnical[key]?.trim().length>=70,record.id+" incomplete "+key);
     }
+  }
+});
+
+
+test("expanded component detail is available for another set of field-critical devices", () => {
+  vm.runInContext(
+    fs.readFileSync(path.join(__dirname, "../professional-enrichment.js"), "utf8"),
+    sandbox,
+    { filename: "professional-enrichment.js" }
+  );
+  for (const id of [
+    "pressure-msv","pressure-ds","pressure-pcal","temperature-tw","temperature-ti",
+    "level-ls-cap","level-lt-mag","flow-ft-turb","flow-fe-venturi","flow-ft-rotameter",
+    "analysis-fd","switches-ls-limit","switches-esd-pb","valves-cv-bfly","valves-ip",
+    "valves-afr","piping-trap","mechanical-pump-pd","mechanical-air-dryer","automation-jb"
+  ]) {
+    const record=records.find(item=>item.id===id);
+    assert.ok(record.detailedParts.length>=5,"missing component breakdown for "+id);
+    for(const part of record.detailedParts.slice(0,5)) {
+      assert.ok(part.en && part.ar && part.functionEn && part.functionAr,"part needs bilingual name and function: "+id);
+    }
+  }
+});
+
+test("manufacturer source links include verified model/product manuals and exact model-family scope", () => {
+  vm.runInContext(
+    fs.readFileSync(path.join(__dirname, "../professional-enrichment.js"), "utf8"),
+    sandbox,
+    { filename: "professional-enrichment.js" }
+  );
+  const byId=id=>records.find(record=>record.id===id);
+  for(const [id,fragment] of [
+    ["pressure-pg","wika.com"],
+    ["level-lt-radar","emerson.com"],
+    ["level-lt-ult","endress.com"],
+    ["flow-ft-mag","endress.com"],
+    ["valves-pos","emerson.com"]
+  ]) {
+    assert.ok(byId(id).manufacturerPages.some(page=>page[1].includes(fragment)),"missing official manufacturer link for "+id);
+  }
+  for(const record of records) for(const page of record.manufacturerPages||[]) assert.ok(page[1].startsWith("https://"),"manufacturer URL must use HTTPS");
+});
+
+
+test("official manufacturer product photos are labelled and traceable to their product pages", () => {
+  vm.runInContext(
+    fs.readFileSync(path.join(__dirname, "../professional-enrichment.js"), "utf8"),
+    sandbox,
+    { filename: "professional-enrichment.js" }
+  );
+  for (const [id,host] of [
+    ["pressure-pt","emerson.com"],
+    ["level-lt-radar","emerson.com"],
+    ["flow-ft-mag","endress.com"],
+    ["valves-pos","emerson.com"]
+  ]) {
+    const record=records.find(item=>item.id===id);
+    const photo=record.photos.find(item=>item.kind==="specific-model" && item.sourceUrl.includes(host));
+    assert.ok(photo,"missing manufacturer product image for "+id);
+    assert.ok(photo.url.startsWith("https://"));
+    assert.ok(photo.source && photo.sourceUrl && photo.caption && photo.license);
+  }
+});
+
+
+test("new specialist profiles include model-labelled manufacturer photographs",()=>{
+  for(const [id,host] of [
+    ["pressure-ps","danfoss.com"],["level-ls-vib","endress.com"],["flow-ft-ult","endress.com"],
+    ["level-ls-float","endress.com"],["level-ls-cap","endress.com"],["flow-ft-thermal","sierrainstruments.com"]
+  ]){
+    const record=records.find(item=>item.id===id);assert.ok(record,id+" missing");
+    const photo=record.photos.find(item=>item.kind==="specific-model"&&item.sourceUrl.includes(host));
+    assert.ok(photo,"missing model-labelled manufacturer photo for "+id);
+    assert.ok(photo.url.startsWith("https://")&&photo.alt&&photo.caption&&photo.license);
+  }
+});
+
+test("manufacturer image metadata is kept in photo galleries, not rendered as device components", () => {
+  vm.runInContext(
+    fs.readFileSync(path.join(__dirname, "../professional-enrichment.js"), "utf8"),
+    sandbox,
+    { filename: "professional-enrichment.js" }
+  );
+  for (const id of ["pressure-pt","level-lt-radar","flow-ft-mag","valves-pos"]) {
+    const record=records.find(item=>item.id===id);
+    assert.ok(record);
+    assert.ok(record.detailedParts.every(part => !part.url), "image object leaked into detailedParts: "+id);
+    assert.ok(record.photos.some(photo => photo.kind==="specific-model"), "missing manufacturer photo: "+id);
   }
 });

@@ -8,9 +8,9 @@ const files = [
   "index.html", "styles.css", "app.js", "manifest.webmanifest", "icon.svg",
   "icon-192.png", "icon-512.png", "sw.js", "field-lab-core.js", "field-lab.js",
   "extended-instruments.js", "advanced-calculators.js", "field-guides.js",
-  "visual-library.js", "engineering-visuals.js", "vayron-observer.js",
+  "visual-library.js", "engineering-visuals.js",
   "field-workpack-core.js", "field-workpack.js",
-  "professional-catalogue-data.js", "professional-enrichment.js", "professional-arabic-enrichment.js", "professional-catalogue.js"
+  "professional-catalogue-data.js", "professional-enrichment.js", "professional-arabic-enrichment.js", "professional-catalogue.js", "global-search-core.js", "global-search.js", "global-search.css", "technical-dossiers.js", "technical-dossiers.css", "transmitter-center.js", "transmitter-center.css"
 ];
 
 const html = await readFile(resolve(root, "index.html"), "utf8");

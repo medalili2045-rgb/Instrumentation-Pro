@@ -191,3 +191,23 @@ These are general educational playbooks, not model-specific work instructions. N
 - Five-point expected readings are calculated from entered LRV/URV at 0/25/50/75/100%. The tolerance must be entered from the correct model/project document in the same engineering unit; the app does not guess acceptance limits.
 - This is a local record and training aid, not an approved calibration certificate, client acceptance record, permit or operating authorization. Follow current site permits, isolation/LOTO, manufacturer documents and qualified supervision.
 - The feature contains no live process, PLC/DCS, HART write, SIS/ESD or remote-control functionality.
+
+
+## Technical dossier expansion — 2027-01-01
+
+- Added 18 bilingual specialist profiles for pressure/DP, mechanical pressure gauges, RTD, thermocouples, temperature transmitters, radar/GWR/ultrasonic/DP level, electromagnetic/Coriolis/DP flow, control valves, positioners, solenoid valves, gas detectors and magnetic speed pickups.
+- Reused the reviewed component and manufacturer-reference expansion for 20 additional catalogue families, including traceable manufacturer image metadata where available.
+- Device details now show recorded content coverage for named parts, photos, references and specialist dossier presence. This counts stored content only; it is not an accuracy score or field-readiness approval.
+- The dossier separates general technology/product-family explanations from exact-model instructions. Terminal schedules, ratings, order codes, tolerances, calibration intervals and fail directions remain unfilled unless exact documentation supports them.
+- Added dossier assets to the Service Worker cache, Android web bundle and CI checks. See \`docs/TECHNICAL_DOSSIER_STANDARD.md\`.
+- No live PLC/DCS/HART/SIS writes, remote control or automatic device trim were added.
+
+
+## Transmitter centre and in-app technical learning tools — 2027-01-02
+
+- Added a bilingual transmitter centre covering pressure, differential pressure, temperature, radar/GWR/ultrasonic/DP level, magnetic/Coriolis/vortex/DP/turbine/ultrasonic/thermal flow, and analytical transmitter families.
+- The gallery uses traceable catalogue photos where available and locally rendered technical illustrations as fallbacks. Selecting a card opens its technical record in the shared detail dialog.
+- Each transmitter record adds a conceptual 3D assembly view, exploded-parts animation, animated measurement path, 4–20 mA simulator, family-specific troubleshooting and test-tool selection.
+- Added AMS Trex guidance: verify exact HART/FOUNDATION Fieldbus variant and supported DD/device revision. Trex does not replace calibrated pressure, temperature or loop reference equipment.
+- Added settings for device voice narration, subtle UI tones, 3D motion, text scale, available voice and units. Speech uses browser/device speech synthesis; no paid API or external AI model is used.
+- 3D scenes are original educational illustrations, not model-specific CAD, certified wiring diagrams or externally AI-generated video. Exact procedures remain tied to the matching model manual, approved drawings and site permits.
