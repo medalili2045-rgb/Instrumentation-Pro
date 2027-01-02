@@ -544,6 +544,13 @@
     const record=records.find(item=>item.id===id);
     if(record) record.relatedIds=[...new Set([...(record.relatedIds||[]),...related.filter(target=>ids.has(target))])];
   }
+  // Make every declared equipment relationship navigable in both directions.
+  for (const [id, related] of Object.entries(links)) {
+    for (const target of related) {
+      const record=records.find(item=>item.id===target);
+      if(record) record.relatedIds=[...new Set([...(record.relatedIds||[]),id])];
+    }
+  }
   window.InstrumentationIndustrialEquipmentExpansion={
     version:"1.0.0",added:added.length,ids:added,
     scope:"Family-level industrial equipment and systems. Exact model procedures and ratings require the exact OEM manual and approved site documents."
