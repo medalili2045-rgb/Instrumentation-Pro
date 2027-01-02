@@ -148,6 +148,7 @@ test("calibration equipment dossiers cover Fluke 754, Beamex MC6 and Druck DPI 6
       assert.ok(item[field]?.ar&&item[field]?.en,id+" missing bilingual "+field);
   }
   assert.match(api.searchText("calibration-f754"),/HART/);
+  assert.match(api.searchText("calibration-f754"),/700Pxx/);
   assert.match(api.searchText("calibration-mc6"),/FOUNDATION Fieldbus/);
   assert.match(api.searchText("calibration-dpi611"),/K0571/);
 });
