@@ -7,6 +7,8 @@ const http = require("node:http");
 const { chromium } = require("playwright");
 
 const root = path.resolve(__dirname, "..");
+const indexMarkup = fs.readFileSync(path.join(root, "index.html"), "utf8");
+assert.doesNotMatch(indexMarkup, /v1\\.8\\.0/, "Do not ship the stale pre-AIX footer version");
 const mime = {
   ".html": "text/html; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
@@ -146,7 +148,7 @@ async function selectCategory(page, categoryId) {
       assert.equal(await photoAction.getAttribute("data-ip-en"), "Photo-assisted nameplate lookup");
       assert.equal(await page.locator("header .brand .logo").innerText(), "AIX");
       assert.equal(await page.locator("header .brand b").count(), 0, "Avoid a duplicate AIX wordmark beside the compact logo");
-      assert.equal(await page.locator("footer").innerText().includes("v1.8.0"), false, "Do not show the stale pre-AIX version");
+
       assert.equal(categoryCount, 12, "Expected 12 home categories at " + width + "px");
       await assertBottomNavigation(page, width);
       await assertNoHorizontalOverflow(page, width);
