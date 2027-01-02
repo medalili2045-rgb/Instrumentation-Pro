@@ -227,3 +227,17 @@ test("new diagnostic families are discoverable through French field synonyms",()
  const checks={"pressure-pt":"transmetteur de pression","pressure-pdt":"pression différentielle","pressure-pg":"manomètre bourdon","temperature-te-rtd":"Pt100","temperature-tt":"transmetteur température","level-lt-radar":"courbe écho","level-lt-gwr":"radar guidé","level-lt-ult":"perte écho LOE","level-lt-dp":"wet leg","flow-ft-coriolis":"débitmètre coriolis","valves-cv-sol":"électrovanne","calibration-f754":"calibrateur Fluke 754"};
  for(const [id,term] of Object.entries(checks))assert.ok(api.searchText(id).toLowerCase().includes(term.toLowerCase()),id+" missing French search alias "+term);
 });
+
+test("pneumatic, electric and hydraulic actuators have dedicated bilingual dossiers and diagnostics",()=>{
+ for(const id of ["valves-aov","valves-mov","valves-act-hyd"]){
+  const p=api.get(id);assert.ok(p,id+" specialist dossier missing");assert.ok(p[0]&&p[1]&&p[2]&&p[3]);assert.ok(p[4].length>=5);
+  for(const section of p[4])assert.ok(section[0]&&section[1]&&section[2]&&section[3]);
+  const cases=api.getDiagnostics(id);assert.ok(cases.length>0,id+" diagnostic case missing");
+  for(const item of cases)for(const field of ["symptom","causes","verification","correctiveAction","safety","evidenceScope"])assert.ok(item[field]?.ar&&item[field]?.en);
+  assert.match(api.render({id},"en"),/Diagnostic cases/);
+  assert.ok(api.searchText(id).length>300);
+ }
+ assert.match(api.searchText("valves-act-hyd"),/Accumulator/);
+ assert.match(api.searchText("valves-mov"),/Torque Trip/);
+ assert.match(api.searchText("valves-aov"),/Spring Return/);
+});
