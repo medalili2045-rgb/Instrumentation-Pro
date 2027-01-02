@@ -4,7 +4,7 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
 body[data-ip-active-view="home"] .hero{display:block}
 body:not([data-ip-active-view="home"]) .hero{display:none}
 header .head-actions{gap:8px}
-.ip-settings-button{width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--cyan);font-size:17px;cursor:pointer}
+.ip-settings-button{width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--cyan);font-size:17px;cursor:pointer}
 #home .ip-home-legacy-tiles{display:none!important}
 .ip-home-categories{margin:4px 0 24px}
 .ip-home-section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:14px 0}
@@ -34,7 +34,7 @@ header .head-actions{gap:8px}
 .ip-more-tools{width:100%;display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding:12px 14px;border:1px solid #315266;border-radius:10px;background:#102838;color:var(--text);font:inherit;font-size:12px;cursor:pointer}
 .ip-more-tools span:last-child{color:var(--cyan);font-size:18px}
 .ip-bottom-nav{position:fixed;z-index:50;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));background:#07131df2;border-top:1px solid #294354;backdrop-filter:blur(14px)}
-.ip-bottom-nav button{min-width:0;display:grid;justify-items:center;gap:3px;padding:4px 2px;border:0;border-radius:8px;background:transparent;color:#8da1af;font:inherit;cursor:pointer}
+.ip-bottom-nav button{min-width:0;min-height:48px;display:grid;justify-items:center;gap:3px;padding:4px 2px;border:0;border-radius:8px;background:transparent;color:#8da1af;font:inherit;cursor:pointer}
 .ip-bottom-nav button b{font-size:18px;font-weight:500;line-height:1.2}
 .ip-bottom-nav button span{font-size:10px}
 .ip-bottom-nav button.is-active{color:#7ee4ed;background:#12303e}
@@ -59,7 +59,7 @@ header .head-actions{gap:8px}
 .ip-setting-row span{display:grid;gap:4px}
 .ip-setting-row b{font-size:12px}
 .ip-setting-row small{font-size:10px;color:var(--muted);line-height:1.5}
-.ip-setting-row input{width:20px;height:20px;accent-color:#43c5d4}
+.ip-setting-row input{width:20px;height:20px;accent-color:#43c5d4}.ip-setting-row select{min-width:118px;max-width:48%;padding:9px;border:1px solid var(--line);border-radius:8px;background:#081722;color:var(--text);font:inherit;font-size:11px}.ip-secondary-action{min-height:40px}
 .ip-settings-note{margin:8px 0 0;padding:9px;border-inline-start:3px solid var(--cyan);background:#112b39;border-radius:6px}
 .ip-offline-status{display:inline-flex;margin:0 0 10px;padding:6px 9px;border:1px solid var(--line);border-radius:20px;color:var(--cyan);font-size:11px}
 .ip-secondary-action,.ip-settings-footer button{padding:9px 11px;border:1px solid #36576a;border-radius:8px;background:#143144;color:var(--text);font:inherit;font-size:11px;cursor:pointer}
