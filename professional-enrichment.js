@@ -1144,6 +1144,9 @@
     "switches-pickup":[
       {url:"https://www.barksdale.com/sites/default/files/products/Mag%20PIckup.png",alt:"Dynalco magnetic pickup speed sensor",caption:"Official Dynalco magnetic pickup family photograph; not an exact M155 dimensioned view.",source:"Barksdale / Dynalco",sourceUrl:"https://www.barksdale.com/products/dynalco-magnetic-pickups",license:"Manufacturer-hosted image; reuse subject to Barksdale website terms",kind:"product-family"}
     ],
+    "analysis-ait-o2":[
+      {url:"https://mall.industry.siemens.com/mall/collaterals/files/209/jpg/07/57/P_PA10_XX_00309t.jpg",alt:"Siemens OXYMAT 7 paramagnetic oxygen analyzer module",caption:"Official Siemens SiePortal product image of OXYMAT 7 module; exact GA700 base-unit and gas-path variant must be checked.",source:"Siemens",sourceUrl:"https://sieportal.siemens.com/en-ww/products-services/10140309",license:"Manufacturer-hosted image; reuse subject to Siemens website terms",kind:"specific-model"}
+    ],
     "analysis-ait-orp":[
       {url:"https://www.endress.com/__image/a/9145433/k/ed0c645d60893fd6323828838ef0c21d156098bb/ar/1-1/w/299/t/jpg/b/ffffff/n/true/fn/CPS12E-ORP-sensor-platinum-cap.jpg",alt:"Endress+Hauser Memosens CPS12E ORP sensor with platinum cap",caption:"Official CPS12E ORP sensor product image with platinum cap; the exact Pt/Au sensing element and order code must match the installed unit.",source:"Endress+Hauser",sourceUrl:"https://www.endress.com/en/support-overview/contact-support/support-memosens-cps12e",license:"Manufacturer-hosted image; reuse subject to Endress+Hauser website terms",kind:"specific-model"}
     ],
