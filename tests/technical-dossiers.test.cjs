@@ -184,3 +184,14 @@ test("Rosemount 3051P HART terminal guidance is explicitly model-scoped and manu
   assert.match(indexed,/Rosemount 3051P In-Line/);
   assert.match(indexed,/April 2024/);
 });
+
+test("Rosemount 3051P dossier includes model identity, terminal schematic, loop limits and trim decision logic",()=>{
+  const html=api.render({id:"pressure-pt"},"en");
+  for(const term of ["Rosemount 3051P","PWR / COMM +","PWR / COMM −","TEST","10.5–42.4 Vdc","16.6 V","250 Ω","Sensor Trim","Analog Output Trim","00809-0700-4001"])
+    assert.ok(html.includes(term),"missing model-specific content: "+term);
+  assert.match(html,/tech-dossier-model-diagram/);
+  assert.match(html,/not the physical terminal order/i);
+  const indexed=api.searchText("pressure-pt");
+  assert.match(indexed,/piezoresistive/);
+  assert.match(indexed,/shielded twisted-pair/);
+});
