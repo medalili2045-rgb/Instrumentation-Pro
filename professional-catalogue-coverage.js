@@ -38,8 +38,31 @@
     asmeB18:{label:"ASME B18 Committee — dimensional, physical and performance standards for fasteners",url:"https://www.asme.org/codes-standards/about-standards/technology-highlights/product-standardization-and-specifications",sourceKind:"standards-publisher"}
   };
   const ref=(key)=>R[key];
+  function arabicBase(category,ar){
+    if(category==="piping")return {
+      principle:"يجب التمييز في هذا العنصر بين معيار القلاوظ وشكل الوصلة والمقاس وطريقة الإحكام؛ فالتسمية الاسمية وحدها لا تثبت التوافق، كما أن أبعاد الأنبوب أو التيوب قد تختلف عن المقاس الاسمي.",
+      components:"قد تتضمن المجموعة جسماً أو وصلة أو طرفاً ذكراً أو أنثى وصامولة وحلقة إحكام أو مقعداً مخروطياً. يختلف ترتيب الأجزاء حسب التصميم وسلسلة الشركة المصنعة، ولا يجوز خلط الأجزاء المتشابهة شكلياً دون اعتماد موثق.",
+      inspection:"افحص المقاس والقطر الخارجي والداخلي وسماكة الجدار والقلاوظ والخطوة وسطح الإحكام والمادة والتآكل. استخدم أدوات القياس والقوالب المناسبة، وقارن النتائج بالمواصفة ودليل المصنع الخاصين بالقطعة.",
+      faults:"تشمل المشكلات المحتملة التسريب وسوء التعشيق وتلف القلاوظ أو سطح الإحكام والاهتزاز وانسداد المجرى واختيار مقاس أو مادة غير مناسبين. حدّد السبب قبل استبدال القطعة ولا تعالج التسريب بزيادة الشد عشوائياً.",
+      safety:"قبل الفك اعزل الخط وتأكد من انعدام الضغط ودرجة الحرارة والطاقة المخزنة. لا تخلط NPT مع BSP أو Metric، ولا تفترض قابلية التبادل من المقاس الاسمي؛ تحقق من الطرفين والمادة والضغط وطريقة الإحكام."
+    };
+    if(category==="bolting")return {
+      principle:"يحدد شكل عنصر التثبيت ووظيفته طريقة نقله للحمل أو منع الحركة أو الإحكام. يجب الفصل بين نوع القطعة ودرجة المادة وفئة المقاومة وشكل القلاوظ ومعيار الأبعاد قبل الاختيار.",
+      components:"قد يتكون التجميع من جسم المسمار أو الدبوس أو المفتاح أو الحلقة أو النابض أو الصامولة والوردة وأداة التركيب. تختلف الأجزاء والأبعاد وطرق التثبيت بحسب نوع العنصر والمواصفة المعتمدة.",
+      inspection:"افحص القطر والطول والخطوة والدرجة والعلامات والصلادة والتآكل والتشوه وحالة مجرى التثبيت أو سطح التلامس. تحقق من التوافق مع الجزء المقابل ومن تعليمات الشد أو التركيب الخاصة بالمصنع.",
+      faults:"من الأعطال المحتملة ارتخاء التثبيت أو قص المسمار أو تعب النابض أو تآكل المفتاح أو تلف المجرى أو فقدان حلقة الاحتجاز. يجب تحديد سبب الحمل أو الاهتزاز أو سوء التركيب قبل إعادة التجميع.",
+      safety:"اعزل المعدة والطاقة الميكانيكية والكهربائية قبل الفك. استخدم أداة الشد والقيمة المعتمدة عند توفرها، ولا تستبدل عنصر تثبيت بآخر مشابه ظاهرياً دون التحقق من المادة والدرجة والأبعاد والحمل."
+    };
+    return {
+      principle:"يشرح هذا الملف وظيفة "+ar+" ومبدأ عمله ضمن المجموعة الصناعية. تبقى تفاصيل الأداء والحدود وطريقة التشغيل مرتبطة بالتصميم والموديل الفعلي ولا يجوز تعميم قيم جهاز أو شركة على منتج آخر.",
+      components:"تختلف المكونات الداخلية والخارجية لـ "+ar+" بحسب النوع والحجم والشركة وسلسلة المنتج. يجب الرجوع إلى الرسم التفجيري وقائمة الأجزاء ودليل المصنع لتحديد أسماء القطع وترتيبها والتوافق بينها.",
+      inspection:"افحص الحالة الظاهرية والتثبيت والمحاذاة والتسريب والتآكل والاهتزاز والحرارة والتوصيلات وفق طبيعة "+ar+". سجّل القياسات وقارنها بحدود المصنع، ولا تعتمد على المظهر وحده لتقرير صلاحية التشغيل.",
+      faults:"قد تظهر أعطال مرتبطة بالتآكل أو التلوث أو سوء المحاذاة أو فقدان الإحكام أو خلل التغذية أو التركيب. اربط العَرَض بالسبب المحتمل واستخدم خطوات فحص آمنة قبل تغيير الأجزاء أو تعديل الإعدادات.",
+      safety:"قبل الفحص أو الصيانة اعزل مصادر الطاقة والضغط والحركة والحرارة وفق إجراء الموقع. لا تتجاوز الحمايات أو interlocks، ولا تنفذ ضبطاً أو اختباراً على معدة عاملة إلا بإجراء معتمد ومصرح به."
+    };
+  }
   function make(id,category,tag,en,ar,aliases,principle,components,inspection,faults,safety,refs,standardCodes=[]){
-    return {id,category,tag,name:{en,ar},aliases,models:[],modelCodes:[],manufacturers:[],partNumbers:[],orderCodes:[],photos:[],principle,components,inspection,faults,safety,references:refs,standardCodes,evidenceScope:"family-reference",scopeNote:"General family-level reference only. Exact dimensions, ratings, materials, compatibility and procedures must be checked against the selected manufacturer, product series and applicable controlled standard."};
+    return {id,category,tag,name:{en,ar},aliases,models:[],modelCodes:[],manufacturers:[],partNumbers:[],orderCodes:[],photos:[],principle,components,inspection,faults,safety,references:refs,standardCodes,arabicTechnical:Object.freeze(arabicBase(category,ar)),arabicTechnicalScope:"محتوى تمهيدي عام على مستوى عائلة العنصر، وليس مواصفة موديل بعينه.",evidenceScope:"family-reference",scopeNote:"General family-level reference only. Exact dimensions, ratings, materials, compatibility and procedures must be checked against the selected manufacturer, product series and applicable controlled standard."};
   }
   const additions=[
     make("piping-thread-npt","piping","NPT","NPT tapered pipe thread","قلاوظ أنابيب NPT مخروطي",["NPT","National Pipe Taper","MNPT","FNPT","male npt","female npt","1/2 npt male","قلاوظ مخروطي أمريكي"],"NPT is an inch-series tapered pipe thread covered by ASME B1.20.1. It is a thread standard, not a fitting shape. Identify male/female ends, nominal size and pitch/gaging before selection.","External and internal tapered thread forms; mating fitting body; sealant where specified by the fitting manufacturer.","Check thread damage, taper, pitch, engagement, gauge acceptance, material and pressure-temperature rating.","Cross-threading, leakage, galling, wrong size, damaged crest/root or mismatched thread form.","Never assume NPT mates with BSPT/BSPP or metric threads. Use the specified gauge and manufacturer-approved sealing method; depressurize before loosening.","asmeNpt|parkerPipe".split("|").map(ref)),
