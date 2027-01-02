@@ -200,6 +200,203 @@
     }).join("")+'</div></section>';
   }
 
+  const dossierTabs = [
+    ["overview", "نظرة عامة", "Overview"],
+    ["parts", "الأجزاء", "Parts"],
+    ["specs", "المواصفات", "Specs"],
+    ["install", "التركيب", "Install"],
+    ["wiring", "التوصيلات", "Wiring"],
+    ["config", "الإعدادات", "Config"],
+    ["calibration", "المعايرة", "Calibration"],
+    ["faults", "الأعطال", "Faults"],
+    ["maintenance", "الصيانة", "Maintenance"],
+    ["safety", "السلامة", "Safety"],
+    ["related", "أجهزة مرتبطة", "Related"],
+    ["manuals", "الأدلة", "Manuals"]
+  ];
+
+  function dossierSectionForHeading(value) {
+    const title=String(value||"").trim().toLowerCase();
+    if(/principle|overview|مبدأ العمل|نظرة عامة/.test(title)) return "overview";
+    if(/part|component|أجزاء|مكونات/.test(title)) return "parts";
+    if(/spec|range|rating|dimension|مواصف|مدى|تصنيف|أبعاد/.test(title)) return "specs";
+    if(/install|inspection|mount|تركيب|فحص/.test(title)) return "install";
+    if(/wire|terminal|connection diagram|توصيل|أطراف|مخطط/.test(title)) return "wiring";
+    if(/config|commission|parameter|communicat|إعداد|تهيئة|اتصال|معلمات/.test(title)) return "config";
+    if(/calibrat|verification|zero|span|معاير|تحقق|صفر|مدى/.test(title)) return "calibration";
+    if(/fault|diagnos|symptom|عطل|تشخيص|أعراض/.test(title)) return "faults";
+    if(/mainten|service|spare|صيانة|خدمة|قطع غيار/.test(title)) return "maintenance";
+    if(/safety|hazard|safe|سلامة|خطر/.test(title)) return "safety";
+    if(/related|accessor|مرتبط|ملحقات/.test(title)) return "related";
+    if(/manual|document|reference|دليل|مرجع|وثائق/.test(title)) return "manuals";
+    return "overview";
+  }
+
+  function mountDossierTabs(panel, record) {
+    if(!panel||panel.querySelector(".ip-dossier-tabs")) return;
+    const heading=panel.querySelector(".pro-detail-heading");
+    if(!heading) return;
+    const language=lang(), ar=language==="ar";
+    const tablist=document.createElement("div");
+    tablist.className="ip-dossier-tabs";
+    tablist.setAttribute("role","tablist");
+    tablist.setAttribute("aria-label",ar?"أقسام الملف الفني":"Technical dossier sections");
+    tablist.setAttribute("aria-orientation","horizontal");
+    const content=document.createElement("div");
+    content.className="ip-dossier-panels";
+    const panes={};
+    const buttons={};
+
+    dossierTabs.forEach(([id,labelAr,labelEn],index)=>{
+      const button=document.createElement("button");
+      button.type="button";
+      button.className="ip-dossier-tab";
+      button.id="ip-dossier-tab-"+id;
+      button.dataset.ipDossierTab=id;
+      button.setAttribute("role","tab");
+      button.setAttribute("aria-controls","ip-dossier-panel-"+id);
+      button.setAttribute("aria-selected",index===0?"true":"false");
+      button.tabIndex=index===0?0:-1;
+      button.textContent=ar?labelAr:labelEn;
+      tablist.appendChild(button);
+      buttons[id]=button;
+
+      const pane=document.createElement("section");
+      pane.className="ip-dossier-panel";
+      pane.id="ip-dossier-panel-"+id;
+      pane.dataset.ipDossierPanel=id;
+      pane.setAttribute("role","tabpanel");
+      pane.setAttribute("aria-labelledby",button.id);
+      pane.tabIndex=0;
+      pane.hidden=index!==0;
+      panes[id]=pane;
+      content.appendChild(pane);
+    });
+
+    function group(id,className){
+      let node=panes[id].querySelector(":scope > ."+className);
+      if(!node){node=document.createElement("div");node.className=className;panes[id].appendChild(node);}
+      return node;
+    }
+    function move(id,node,groupClass){
+      if(!node) return;
+      (groupClass?group(id,groupClass):panes[id]).appendChild(node);
+    }
+    function moveMatching(selector,id,groupClass){
+      panel.querySelectorAll(selector).forEach(node=>move(id,node,groupClass));
+    }
+
+    // Model identity and evidence status are always visible in Overview.
+    moveMatching(".pro-detail-models","overview");
+    moveMatching(".tech-coverage","overview");
+    moveMatching(".tech-dossier-title","overview");
+    moveMatching(".tech-dossier-intro","overview");
+    moveMatching(".tech-dossier-scope","overview");
+    moveMatching(".pro-photo-block","overview");
+    moveMatching(".pro-photo-gallery","overview");
+    moveMatching(".pro-photo-caution","overview");
+
+    const dossier=panel.querySelector(".tech-dossier");
+    if(dossier){
+      dossier.querySelectorAll(".tech-dossier-grid").forEach(grid=>{
+        Array.from(grid.children).forEach(card=>{
+          const title=card.querySelector("h5")?.textContent||"";
+          move(dossierSectionForHeading(title),card,"tech-dossier-grid");
+        });
+      });
+      dossier.querySelectorAll(".tech-dossier-subsection").forEach(section=>{
+        const title=section.querySelector("h5")?.textContent||"";
+        move(dossierSectionForHeading(title),section);
+      });
+      dossier.remove();
+    }
+
+    // Split the existing base dossier cards into the matching tabs.
+    panel.querySelectorAll(".pro-detail-grid > article").forEach(card=>{
+      const title=card.querySelector("h4")?.textContent||"";
+      move(dossierSectionForHeading(title),card,"pro-detail-grid");
+    });
+    panel.querySelectorAll(".pro-detail-grid").forEach(grid=>{
+      if(!grid.children.length) grid.remove();
+    });
+
+    moveMatching(".pro-linked-diagnostics","faults");
+    moveMatching(".pro-visual-identification","wiring");
+    moveMatching(".pro-parts-section","parts");
+    moveMatching(".pro-order-note","specs");
+    moveMatching(".pro-comparison-note","related");
+    moveMatching(".pro-related-section","related");
+    moveMatching(".pro-reference-list","manuals");
+    moveMatching(".pro-disclaimer","safety");
+
+    // Add explicit limits where an illustrative diagram might be mistaken for
+    // a terminal schedule, or where no model-specific record is present.
+    const notes={
+      specs: ar
+        ?"لا تُعد أسماء الموديلات أو الدليل العائلي تصنيفاً فنياً. لا تعتمد مدى الضغط أو الحرارة أو المواد أو حدود التشغيل ما لم تطابق لوحة البيانات ورمز الطلب ودليل المصنع للموديل نفسه."
+        :"Model names and family guidance are not technical ratings. Do not rely on pressure, temperature, material or operating limits until they are matched to the nameplate, order code and exact manufacturer manual.",
+      wiring: ar
+        ?"الرسم التوضيحي في هذا الملف ليس مخطط أطراف أو توصيل مصنع. طابق رقم الموديل والخيارات مع Wiring Diagram المعتمد وLoop Diagram قبل أي توصيل."
+        :"The illustration in this dossier is not a manufacturer terminal or wiring diagram. Match the model and options to the approved wiring diagram and loop drawing before making connections.",
+      config: ar
+        ?"لا توجد هنا إعدادات مؤكدة لهذا الموديل. راجع إصدار الجهاز والبرنامج والخيارات ودليل الإعداد الخاص برمز الطلب قبل تغيير أي معامل."
+        :"No verified configuration set is recorded for this model. Check device revision, firmware, installed options and the order-code-specific setup manual before changing parameters.",
+      calibration: ar
+        ?"لا توجد هنا خطوات معايرة أو حدود قبول موثقة لهذا الموديل. استخدم إجراء المصنع المعتمد ومعدات اختبار ذات شهادة سارية، وسجل As-found وAs-left."
+        :"No model-specific calibration steps or acceptance limits are documented here. Use the approved manufacturer procedure and in-date test equipment; record as-found and as-left results.",
+      maintenance: ar
+        ?"لا توجد قائمة صيانة دورية خاصة بالموديل في هذا السجل. حدد الفترات وقطع الغيار من دليل الصيانة ورقم الطلب الفعليين."
+        :"This record does not contain a model-specific preventive-maintenance schedule. Obtain intervals and spare parts from the exact maintenance manual and order code."
+    };
+    Object.entries(notes).forEach(([id,text])=>{
+      const note=document.createElement("aside");
+      note.className="ip-dossier-evidence-note";
+      note.textContent=text;
+      panes[id].appendChild(note);
+    });
+
+    Object.entries(panes).forEach(([id,pane])=>{
+      if(!pane.children.length){
+        const empty=document.createElement("div");
+        empty.className="ip-dossier-empty";
+        empty.innerHTML=ar
+          ?"<b>لا توجد بيانات موثقة لهذا القسم في السجل الحالي.</b><p>طابق الموديل الكامل ورمز الطلب والرقم التسلسلي مع دليل الشركة وإصدار الوثيقة قبل تنفيذ أي إجراء. لا تستخدم بيانات عائلة أخرى كأنها بيانات هذا الموديل.</p>"
+          :"<b>No verified information is recorded for this section.</b><p>Match the complete model, order code and serial number to the manufacturer manual and document revision before taking action. Do not treat another family member's data as this model's data.</p>";
+        pane.appendChild(empty);
+      }
+    });
+
+    heading.insertAdjacentElement("afterend",tablist);
+    tablist.insertAdjacentElement("afterend",content);
+
+    function activate(id,focus=false){
+      dossierTabs.forEach(([tabId])=>{
+        const selected=tabId===id;
+        buttons[tabId].setAttribute("aria-selected",selected?"true":"false");
+        buttons[tabId].tabIndex=selected?0:-1;
+        panes[tabId].hidden=!selected;
+      });
+      if(focus) buttons[id].focus();
+    }
+    tablist.addEventListener("click",event=>{
+      const button=event.target.closest("[data-ip-dossier-tab]");
+      if(button&&tablist.contains(button)) activate(button.dataset.ipDossierTab);
+    });
+    tablist.addEventListener("keydown",event=>{
+      const current=dossierTabs.findIndex(([id])=>buttons[id]===event.target);
+      if(current<0) return;
+      const direction=document.documentElement.dir==="rtl"?-1:1;
+      let next=current;
+      if(event.key==="ArrowRight") next=(current+direction+dossierTabs.length)%dossierTabs.length;
+      else if(event.key==="ArrowLeft") next=(current-direction+dossierTabs.length)%dossierTabs.length;
+      else if(event.key==="Home") next=0;
+      else if(event.key==="End") next=dossierTabs.length-1;
+      else return;
+      event.preventDefault();
+      activate(dossierTabs[next][0],true);
+    });
+  }
+
   function openRecord(id, returnToSearch=true) {
     const etr = key => window.InstrumentationProfessionalEnrichment?.tr(key) || tr(key);
     const r=state.records.find(x=>x.id===id);
