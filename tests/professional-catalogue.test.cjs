@@ -107,6 +107,20 @@ test("new pressure-switch, vibrating-fork and flow dossiers are searchable",()=>
   assert.ok(search.scoreRecord(byId("flow-ft-ult"),"sound velocity")>0);
 });
 
+test("nine new equipment diagnostic cases are discoverable in English Arabic and French",()=>{
+  const byId=id=>records.find(record=>record.id===id);
+  for(const [id,query] of [
+    ["temperature-te-rtd","sensor open"],["temperature-te-tc","cold junction"],
+    ["flow-ft-mag","empty pipe"],["flow-ft-dp","square root"],
+    ["valves-fcv","travel deviation"],["valves-pos","sluggish"],
+    ["analysis-gd","zero calibration fault"],["analysis-ait-ph","glass electrode"],
+    ["switches-px-ind","inductive proximity"]
+  ])assert.ok(search.scoreRecord(byId(id),query)>0,id+" did not match "+query);
+  assert.ok(search.scoreRecord(byId("analysis-gd"),"خطأ معايرة الصفر")>0);
+  assert.ok(search.scoreRecord(byId("flow-ft-mag"),"tube vide")>0);
+  assert.ok(search.scoreRecord(byId("valves-fcv"),"écart de course")>0);
+});
+
 test("specialist dossier symptoms and checks are searchable from non-transmitter equipment profiles", () => {
   const byId = id => records.find(record => record.id === id);
   assert.ok(search.scoreRecord(byId("temperature-te-tc"), "CJC") > 0, "thermocouple CJC diagnostics must find the thermocouple profile");
