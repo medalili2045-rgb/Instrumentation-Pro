@@ -52,11 +52,15 @@
     "electrode":["sensor","probe"], "proximite":["proximity","sensor"],
     "vibration":["vibration","oscillation"], "deviation":["travel deviation","position deviation"],
     "conductivite":["conductivity","conductance"], "flamme":["flame","fire"],
+    "oxygene":["oxygen","dissolved oxygen"], "redox":["orp","oxidation reduction potential"],
+    "analyseur":["analyzer"], "gaz":["gas","gas analyzer"],
     "thermocouple":["temperature sensor"],
     "ضغط":["pressure"], "مستوى":["level"], "تدفق":["flow"], "حرارة":["temperature"],
     "حساس":["sensor"], "مسبار":["probe","sensor"], "كاشف":["detector","gas"],
     "قطب":["electrode"], "اهتزاز":["vibration"], "انحراف":["deviation"],
     "توصيلية":["conductivity"], "لهب":["flame"], "مانيفولد":["manifold"], "سرعة":["speed"],
+    "اكسجين":["oxygen"], "مذاب":["dissolved"], "اكسدة":["oxidation"], "اختزال":["reduction"],
+    "محلل":["analyzer"], "غاز":["gas"],
     "صمام":["valve"], "معايرة":["calibration"], "عطل":["fault","failure"],
     "تشخيص":["diagnostics"], "مرسل":["transmitter"]
   };
