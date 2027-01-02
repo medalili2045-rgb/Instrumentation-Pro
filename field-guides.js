@@ -879,6 +879,211 @@ const FIELD_GUIDES = [
       { title: "ISA — ISA-TR84.00.04-2020 implementation guidance", url: "https://www.isa.org/standard/isa-tr84-00-04-1" }
     ]
   }
+  ,
+  {
+    id: "pid-reading",
+    title: { ar: "قراءة مخططات P&ID وفهم رموز الأجهزة", en: "Reading P&IDs and instrument symbols" },
+    summary: {
+      ar: "منهج عملي لقراءة علاقة العملية والأنابيب والأجهزة والصمامات وأنظمة التحكم، مع التمييز بين PFD وP&ID وLoop Diagram وعدم استخراج توصيلات طرفية من مخطط لا يوضحها.",
+      en: "A practical method for reading process, piping, instruments, valves and control relationships while distinguishing PFDs, P&IDs and loop diagrams. Do not infer terminal wiring from a drawing that does not contain it."
+    },
+    warning: {
+      ar: "استخدم أحدث نسخة معتمدة من الرسم ورقم المراجعة. رموز وأرقام Tag قد تتبع معيار الموقع أو مشروعه؛ لا تفترض أن كل شركة تستخدم نفس الترميز. لا تنفذ عزلاً أو تغييراً اعتماداً على P&ID وحده.",
+      en: "Use the latest approved drawing and revision. Tagging may follow site or project conventions; never assume every plant uses identical conventions. Do not isolate or modify equipment from a P&ID alone."
+    },
+    sections: [
+      {
+        heading: { ar: "ابدأ بعنوان الرسم ومعلوماته", en: "Start with the drawing title block" },
+        points: {
+          ar: [
+            "تحقق من اسم الوحدة والمنطقة ورقم الرسم ورقم الصفحة والمراجعة والتاريخ وحالة الاعتماد قبل تفسير أي رمز.",
+            "راجع Legend وSymbol Key وملاحظات المشروع؛ فهي تحدد الرموز والاختصارات والاستثناءات المستخدمة في هذه الحزمة.",
+            "تأكد أن الرسم خاص بالوحدة والمعدة الصحيحتين، وأنه ليس نسخة قديمة أو رسماً تعليمياً غير معتمد."
+          ],
+          en: [
+            "Confirm unit, area, drawing number, sheet number, revision, date and approval status before interpreting symbols.",
+            "Read the legend, symbol key and project notes; they define symbols, abbreviations and project-specific exceptions.",
+            "Verify the drawing belongs to the correct unit and equipment and is not obsolete or an unapproved teaching sketch."
+          ]
+        }
+      },
+      {
+        heading: { ar: "تتبع العملية والأنابيب", en: "Trace the process and piping" },
+        points: {
+          ar: [
+            "ابدأ من المعدة أو خط العملية، ثم اتبع اتجاه الجريان والأسهم وأرقام الخطوط ومقاسات الأنابيب ومواصفات الخدمة.",
+            "ميّز بين خط العملية وخط الإشارة الهوائي أو الكهربائي أو الرقمي؛ نوع الخط ورمزه يحددان معنى الاتصال.",
+            "راجع صمامات العزل والتحكم وBypass وDrain وVent ونقاط السحب، لكن لا تستنتج وضع الصمام الطبيعي إلا من الرمز والملاحظات المعتمدة."
+          ],
+          en: [
+            "Start at the process equipment or line and follow flow arrows, line numbers, pipe sizes and service specifications.",
+            "Distinguish process piping from pneumatic, electrical and digital signal lines; line styles carry different meanings.",
+            "Identify isolation, control, bypass, drain, vent and tapping points, but infer normal valve position only from approved symbols and notes."
+          ]
+        }
+      },
+      {
+        heading: { ar: "اقرأ Tag ووظيفة الجهاز", en: "Read the tag and instrument function" },
+        points: {
+          ar: [
+            "اقرأ حروف تعريف الوظيفة ورقم الحلقة وفق Legend المعتمد؛ لا تعتمد على حفظ الحروف وحده دون مراجعة معيار المشروع.",
+            "ميّز بين المتغير المقاس ووظيفة الجهاز: قد يستخدم DP Transmitter لقياس التدفق أو المستوى أو فرق ضغط مرشح حسب توصيله وخدمة العملية.",
+            "تتبع علاقة Sensor وTransmitter وIndicator وController وAlarm وFinal Control Element دون افتراض أن كل الوظائف جهاز مادي مستقل."
+          ],
+          en: [
+            "Read function letters and loop number using the approved legend; do not rely on memorized letters without checking project rules.",
+            "Separate the measured variable from the instrument function: a DP transmitter may serve flow, level or filter differential pressure depending on its process connections and service.",
+            "Trace sensor, transmitter, indicator, controller, alarm and final control element without assuming every function is a separate physical device."
+          ]
+        }
+      },
+      {
+        heading: { ar: "متى تحتاج رسماً آخر؟", en: "Know when another drawing is required" },
+        points: {
+          ar: [
+            "استخدم Loop Diagram لتفاصيل مكونات الحلقة والربط الكهربائي والهوائي ومصادر الطاقة وأطراف التوصيل التي يعرضها الرسم.",
+            "استخدم Hook-up وInstallation Drawings لتفاصيل التركيب الميكانيكي والأنابيب والدعامات والملحقات.",
+            "استخدم Wiring Diagram وTerminal Plan وCable Schedule لتأكيد أرقام الأطراف والكابلات والقطبية والتأريض؛ لا تخمّنها من P&ID."
+          ],
+          en: [
+            "Use the loop diagram for loop components, electrical/pneumatic interconnections, energy sources and terminals actually shown there.",
+            "Use hook-up and installation drawings for mechanical mounting, tubing, supports and accessories.",
+            "Use wiring diagrams, terminal plans and cable schedules to confirm terminal numbers, cables, polarity and grounding; never guess these from a P&ID."
+          ]
+        }
+      },
+      {
+        heading: { ar: "تمرين قراءة آمن", en: "A safe reading exercise" },
+        points: {
+          ar: [
+            "اختر حلقة قياس واحدة من رسم تدريبي أو نسخة مصرح بها، واكتب Tag والخدمة والمتغير والوحدة والمدى إن كانت البيانات موجودة.",
+            "ارسم مساراً مفاهيمياً من نقطة القياس إلى عنصر التحكم، ثم علّم كل معلومة تحتاج إلى Loop Diagram أو Datasheet لتأكيدها.",
+            "قارن تفسيرك مع Legend وLoop Diagram وInstrument Index، وسجّل الاختلافات كسؤال هندسي لا كتصحيح ميداني ذاتي."
+          ],
+          en: [
+            "Choose one measurement loop from a training drawing or an authorised copy; record tag, service, variable, unit and range where stated.",
+            "Sketch a conceptual path from measurement point to control element and mark every item requiring a loop diagram or datasheet for confirmation.",
+            "Cross-check the interpretation against the legend, loop diagram and instrument index; record discrepancies for engineering clarification, not unilateral field correction."
+          ]
+        }
+      }
+    ],
+    sources: [
+      { title: "ISA — ANSI/ISA-5.1-2024, Instrumentation and Control: Symbols and Identification", url: "https://www.isa.org/standard/isa-5-1" },
+      { title: "ISA — ISA-5.4, Instrument Loop Diagrams", url: "https://www.isa.org/standard/isa-5-4" },
+      { title: "ISA — Understanding Loop Diagrams and Process Loop Sheets", url: "https://www.isa.org/web/acom/article/understanding-loop-diagrams-process-loop-sheets" }
+    ]
+  },
+  {
+    id: "instrument-commissioning",
+    title: { ar: "تجهيز وتشغيل أجهزة القياس Commissioning", en: "Instrumentation commissioning workflow" },
+    summary: {
+      ar: "سير عمل من مراجعة الوثائق واستلام الجهاز إلى الفحص والتركيب والتحقق من الحلقة والتوثيق والتسليم، مع فصل مسؤوليات الأجهزة والعمليات والكهرباء والتحكم.",
+      en: "A workflow from document review and receipt through inspection, installation, loop verification, records and handover, with clear boundaries between instrumentation, operations, electrical and control teams."
+    },
+    warning: {
+      ar: "هذا دليل تخطيطي وتعليمي وليس تصريح عمل أو إجراء تشغيل للموقع. يلزم اتباع إجراءات الشركة والموقع والتصاريح والعزل LOTO وتقييم المخاطر وموافقة غرفة التحكم، خصوصاً في SIS وESD وFire & Gas والمناطق الخطرة.",
+      en: "This is an educational planning guide, not a permit or site operating procedure. Follow company/site procedures, permits, LOTO, risk assessment and control-room approval, especially for SIS, ESD, Fire & Gas and hazardous areas."
+    },
+    sections: [
+      {
+        heading: { ar: "مراجعة ما قبل العمل", en: "Pre-commissioning document review" },
+        points: {
+          ar: [
+            "اجمع أحدث P&ID وLoop Diagram وInstrument Index وDatasheet وHook-up وWiring Diagram وI/O List وCause & Effect عند انطباقه.",
+            "تحقق من Tag وManufacturer وModel وSerial/Order Code والـ firmware والاتصالات والمواد ومدى القياس مقابل مستندات المشروع.",
+            "تأكد من اكتمال التصاريح وتقييم المخاطر وحدود العزل والتنسيق مع العمليات وغرفة التحكم وتحديد الشخص المخول بإعادة الخدمة."
+          ],
+          en: [
+            "Collect current P&IDs, loop diagrams, instrument index, datasheets, hook-ups, wiring diagrams, I/O lists and Cause & Effect where applicable.",
+            "Verify tag, manufacturer, model, serial/order code, firmware, communications, materials and measurement range against project documents.",
+            "Confirm permits, risk assessment, isolation boundaries, operations/control-room coordination and the person authorised to return the loop to service."
+          ]
+        }
+      },
+      {
+        heading: { ar: "الاستلام والفحص", en: "Receipt and inspection" },
+        points: {
+          ar: [
+            "افحص التغليف والتلف والصدأ والرطوبة والملصق والـ nameplate والملحقات وشهادات المعايرة والمواد المطلوبة للمشروع.",
+            "طابق الموديل والـ options والـ process connection والـ electrical entry والـ hazardous-area marking مع Datasheet وPurchase Specification.",
+            "سجّل النواقص أو الضرر أو اختلاف الموديل كـ punch item؛ لا تستبدل جزءاً أو تغير إعداداً دون اعتماد."
+          ],
+          en: [
+            "Inspect packaging, damage, corrosion, moisture, labels, nameplate, accessories, calibration certificates and project-required materials.",
+            "Match model, options, process connection, electrical entry and hazardous-area marking to the datasheet and purchase specification.",
+            "Record shortages, damage or model mismatches as punch items; do not substitute parts or change settings without approval."
+          ]
+        }
+      },
+      {
+        heading: { ar: "التركيب والفحص الميكانيكي", en: "Installation and mechanical checks" },
+        points: {
+          ar: [
+            "تحقق من الموقع والاتجاه والدعم وسهولة الوصول والاهتزاز والحرارة والتصريف والحماية البيئية وفق تعليمات الموديل والرسم المعتمد.",
+            "راجع العملية والوصلات والـ manifold والـ impulse tubing والـ root valves وفق Hook-up وP&ID؛ لا تفتح وصلة عملية أو خط نبض مضغوط.",
+            "تحقق من التأريض والـ bonding وCable Gland وIP/Ex requirements وفق شهادة الجهاز ومخطط الموقع، ولا تفترض أن شكل الغلاف يثبت صلاحية Ex."
+          ],
+          en: [
+            "Check location, orientation, support, accessibility, vibration, temperature, drainage and environmental protection against the model instructions and approved drawing.",
+            "Review process connections, manifold, impulse tubing and root valves against the hook-up and P&ID; never open a pressurised process or impulse connection.",
+            "Verify grounding, bonding, cable glands and IP/Ex requirements against device certification and site drawings; enclosure appearance does not prove Ex suitability."
+          ]
+        }
+      },
+      {
+        heading: { ar: "التحقق الكهربائي والوظيفي", en: "Electrical and functional verification" },
+        points: {
+          ar: [
+            "تحقق من نوع الإشارة والتغذية والقطبية والـ loop load والـ barrier/isolator وI/O channel حسب Loop Diagram وDatasheet.",
+            "افحص الاستمرارية والعزل فقط عندما يسمح الإجراء وبعد فصل الأجهزة الإلكترونية الحساسة حسب تعليمات المصنع؛ لا تطبق Megger على جهاز موصول دون تصريح واضح.",
+            "نفّذ Loop Check مع فريق التحكم والعمليات باستخدام وسيلة اختبار معتمدة، وسجّل As-found وAs-left وقراءات كل نقطة ونتيجة الإنذارات حسب الإجراء."
+          ],
+          en: [
+            "Verify signal type, supply, polarity, loop load, barrier/isolator and I/O channel against the loop diagram and datasheet.",
+            "Perform continuity or insulation tests only when authorised and with sensitive electronics disconnected as instructed by the manufacturer; never megger a connected instrument without explicit approval.",
+            "Complete the loop check with controls and operations using approved test equipment; record as-found/as-left values, each point and alarm results per procedure."
+          ]
+        }
+      },
+      {
+        heading: { ar: "الإعداد والمعايرة", en: "Configuration and calibration" },
+        points: {
+          ar: [
+            "اقرأ إعدادات الجهاز الحالية أولاً وسجّل Tag وRange وUnits وLRV/URV وDamping وOutput وProtocol قبل أي تغيير.",
+            "قارن الإعدادات مع Datasheet وI/O List وControl Narrative؛ لا تستخدم قيم جهاز مشابه كبديل عن بيانات هذا الموديل.",
+            "نفّذ Verification أو Calibration فقط بإجراء معتمد ومراجع قياس صالحة وحدود قبول محددة؛ افصل بين التحقق وSensor Trim وAnalog Output Trim."
+          ],
+          en: [
+            "Read and record existing tag, range, units, LRV/URV, damping, output and protocol before making any change.",
+            "Compare configuration with the datasheet, I/O list and control narrative; never substitute values from a similar device.",
+            "Perform verification or calibration only with an approved procedure, valid reference standards and defined acceptance limits; distinguish verification from sensor trim and analog-output trim."
+          ]
+        }
+      },
+      {
+        heading: { ar: "التسليم وإغلاق الملاحظات", en: "Handover and punch closure" },
+        points: {
+          ar: [
+            "تأكد من إزالة أدوات الاختبار والـ temporary jumpers والـ test leads وإلغاء forces/inhibits المصرح بها وإعادة الأغطية والأختام حسب الإجراء.",
+            "اطلب تحققاً مستقلاً من حالة الحلقة والإنذارات والـ interlocks ووضع Final Element قبل إعلان الجاهزية، مع عدم اختبار وظائف الحماية خارج خطة الاختبار المعتمدة.",
+            "سلّم Calibration Certificates وLoop Check Sheets وConfiguration Records وPunch List وAs-built redlines وسجلات الانحرافات والتوقيعات المطلوبة."
+          ],
+          en: [
+            "Confirm test equipment, temporary jumpers and test leads are removed, authorised forces/inhibits are cleared and covers/seals are restored per procedure.",
+            "Obtain independent verification of loop status, alarms, interlocks and final-element state before declaring readiness; do not test protection functions outside the approved test plan.",
+            "Hand over calibration certificates, loop-check sheets, configuration records, punch list, as-built redlines, deviations and required sign-offs."
+          ]
+        }
+      }
+    ],
+    sources: [
+      { title: "ISA — Understanding Loop Diagrams and Process Loop Sheets", url: "https://www.isa.org/web/acom/article/understanding-loop-diagrams-process-loop-sheets" },
+      { title: "OSHA — The Control of Hazardous Energy (Lockout/Tagout)", url: "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.147" },
+      { title: "IEC — IEC 61511 Functional safety for the process industry sector", url: "https://webstore.iec.ch/en/publication/60766" }
+    ]
+  }
+
 ];
 
 if (typeof window !== "undefined") window.InstrumentationFieldGuides = FIELD_GUIDES;

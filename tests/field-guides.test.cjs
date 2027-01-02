@@ -4,7 +4,7 @@ const guides = require("../field-guides.js");
 
 test("field guide library contains the expected practical topics", () => {
   const ids = new Set(guides.map(guide => guide.id));
-  for (const id of ["loop-check", "dp-impulse-lines", "control-valve", "temperature-sensors", "hart-commissioning", "gas-detection", "analyzer-sampling", "analog-io-modules", "hazardous-area-is", "instrument-air", "sis-proof-testing"]) {
+  for (const id of ["loop-check", "dp-impulse-lines", "control-valve", "temperature-sensors", "hart-commissioning", "gas-detection", "analyzer-sampling", "analog-io-modules", "hazardous-area-is", "instrument-air", "sis-proof-testing", "pid-reading", "instrument-commissioning"]) {
     assert.ok(ids.has(id), "missing guide: " + id);
   }
 });
@@ -36,6 +36,11 @@ test("every field guide has complete bilingual content and sourced references", 
 
 test("field guide content marks safety functions and live-process boundaries", () => {
   const safety = guides.find(guide => guide.id === "sis-proof-testing");
+  const pid = guides.find(guide => guide.id === "pid-reading");
+  const commissioning = guides.find(guide => guide.id === "instrument-commissioning");
+  assert.ok(pid.warning.en.includes("approved drawing"));
+  assert.ok(commissioning.warning.en.includes("LOTO"));
+  assert.ok(commissioning.sections.some(section => section.heading.en.includes("Handover")));
   const loop = guides.find(guide => guide.id === "loop-check");
   assert.ok(safety.warning.ar.includes("تجاوز") || safety.warning.ar.includes("تعطيل"));
   assert.ok(loop.warning.ar.includes("حية"));

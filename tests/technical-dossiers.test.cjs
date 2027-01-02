@@ -143,7 +143,7 @@ test("calibration equipment dossiers cover Fluke 754, Beamex MC6 and Druck DPI 6
     const p=api.get(id);assert.ok(p,id+" profile missing");
     assert.ok(p[0]&&p[1]&&p[2]&&p[3]&&p[4].length>=6);
     for(const section of p[4])assert.ok(section[0]&&section[1]&&section[2]&&section[3]);
-    const cases=api.getDiagnostics(id);assert.equal(cases.length,3);
+    const cases=api.getDiagnostics(id);assert.equal(cases.length,id==="calibration-f754"?4:3);
     for(const item of cases)for(const field of ["symptom","causes","verification","correctiveAction","safety","evidenceScope"])
       assert.ok(item[field]?.ar&&item[field]?.en,id+" missing bilingual "+field);
   }
@@ -206,4 +206,49 @@ test("family-level fallback dossier renders bilingual technical and safety secti
     assert.match(html,/Exact-model settings|الموديل/);
     assert.match(api.renderCoverage(record,language),/Recorded content coverage|تغطية المعلومات/);
   }
+});
+
+test("previously uncovered core families now have bilingual diagnostics with manufacturer source links",()=>{
+ const ids=["pressure-pt","pressure-pdt","pressure-pg","temperature-te-rtd","temperature-tt","level-lt-radar","level-lt-gwr","level-lt-ult","level-lt-dp","flow-ft-coriolis","valves-cv-sol","calibration-f754"];
+ for(const id of ids){
+  const cases=api.getDiagnostics(id);assert.ok(cases.length>0,id+" diagnostic case missing");
+  for(const item of cases){
+   for(const field of ["symptom","causes","verification","correctiveAction","safety","evidenceScope"])assert.ok(item[field]?.ar&&item[field]?.en,id+" missing "+field);
+   if(item.sources?.length)for(const ref of item.sources)assert.match(ref.url,/^https:\/\//);
+  }
+  const sourced=cases.filter(item=>item.sources?.length);assert.ok(sourced.length>0,id+" sourced diagnostic case missing");
+  const html=api.render({id},"en");assert.match(html,/Diagnostic cases/);assert.match(html,/Manufacturer references/);assert.match(api.searchText(id),/sources/);
+ }
+ assert.match(api.searchText("pressure-pt"),/Plugged Impulse Line/);
+ assert.match(api.searchText("level-lt-ult"),/Confidence Threshold/);
+ assert.match(api.searchText("calibration-f754"),/HART Mode/);
+});
+test("new diagnostic families are discoverable through French field synonyms",()=>{
+ const checks={"pressure-pt":"transmetteur de pression","pressure-pdt":"pression différentielle","pressure-pg":"manomètre bourdon","temperature-te-rtd":"Pt100","temperature-tt":"transmetteur température","level-lt-radar":"courbe écho","level-lt-gwr":"radar guidé","level-lt-ult":"perte écho LOE","level-lt-dp":"wet leg","flow-ft-coriolis":"débitmètre coriolis","valves-cv-sol":"électrovanne","calibration-f754":"calibrateur Fluke 754"};
+ for(const [id,term] of Object.entries(checks))assert.ok(api.searchText(id).toLowerCase().includes(term.toLowerCase()),id+" missing French search alias "+term);
+});
+
+test("pneumatic, electric and hydraulic actuators have dedicated bilingual dossiers and diagnostics",()=>{
+ for(const id of ["valves-aov","valves-mov","hydraulic-valve-actuator"]){
+  const p=api.get(id);assert.ok(p,id+" specialist dossier missing");assert.ok(p[0]&&p[1]&&p[2]&&p[3]);assert.ok(p[4].length>=5);
+  for(const section of p[4])assert.ok(section[0]&&section[1]&&section[2]&&section[3]);
+  const cases=api.getDiagnostics(id);assert.ok(cases.length>0,id+" diagnostic case missing");
+  for(const item of cases)for(const field of ["symptom","causes","verification","correctiveAction","safety","evidenceScope"])assert.ok(item[field]?.ar&&item[field]?.en);
+  assert.match(api.render({id},"en"),/Diagnostic cases/);
+  assert.ok(api.searchText(id).length>300);
+ }
+ assert.match(api.searchText("hydraulic-valve-actuator"),/Accumulator/);
+ assert.match(api.searchText("valves-mov"),/Torque Trip/);
+ assert.match(api.searchText("valves-aov"),/Spring Return/);
+});
+
+test("pneumatic electric and hydraulic actuator dossiers include labeled conceptual schematics",()=>{
+ for(const id of ["valves-aov","valves-mov","hydraulic-valve-actuator"]){
+  const p=api.get(id);assert.ok(p,id+" dossier missing");
+  const diagram=p[4].find(section=>section[4]&&section[4].includes("<svg"));
+  assert.ok(diagram,id+" conceptual diagram missing");
+  assert.match(diagram[4],/role="img"/);
+  assert.match(api.render({id},"en"),/tech-dossier-model-diagram/);
+  assert.match(diagram[4],/Conceptual only/);
+ }
 });

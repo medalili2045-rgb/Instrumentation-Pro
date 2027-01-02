@@ -597,3 +597,24 @@ test("category browsing returns the selected category when the search field is b
   assert.ok(search.searchRecords("","mechanical").length>0);
   assert.equal(search.searchRecords("","all").length,0);
 });
+
+test("valve actuator catalogue covers pneumatic, electric and hydraulic power types",()=>{
+ for(const id of ["valves-aov","valves-mov","hydraulic-valve-actuator"]){
+  const r=records.find(item=>item.id===id);assert.ok(r,id+" catalogue record missing");
+  assert.ok(r.name?.ar&&r.name?.en);assert.ok(r.principle&&r.components&&r.inspection&&r.faults&&r.safety);
+  assert.ok(r.references?.length>0,id+" official references missing");
+ }
+ const hydraulic=records.find(item=>item.id==="hydraulic-valve-actuator");
+ assert.match(hydraulic.principle,/hydraulic actuators/i);
+ assert.ok(hydraulic.references.some(ref=>/rotork|bettis|parker/i.test(ref.url)), "hydraulic actuator needs manufacturer references");
+});
+
+test("pneumatic electric and hydraulic actuator records include sourced manufacturer photos",()=>{
+ for(const id of ["valves-aov","valves-mov","hydraulic-valve-actuator"]){
+  const r=records.find(item=>item.id===id);assert.ok(r,id+" record missing");
+  assert.ok(r.photos?.length>0,id+" manufacturer photo missing");
+  for(const photo of r.photos){
+   assert.match(photo.url,/^https:\/\//);assert.ok(photo.alt&&photo.caption&&photo.source&&photo.sourceUrl&&photo.license);
+  }
+ }
+});
