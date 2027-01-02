@@ -324,5 +324,28 @@
     ]
   };
   for (const record of entries) record.references.push(...(processEquipmentManuals[record.id] || []));
+  const supportDeviceManuals = {
+    "pressure-dpg":[
+      {label:"WIKA 232.50 / 233.50 — official Bourdon pressure gauge product page and operating instructions",url:"https://www.wika.com/en-us/232_50_233_50.WIKA"},
+      {label:"WIKA 232.50 / 233.50 — official data sheet PM 02.02",url:"https://shop.wika.com/media/Data-sheets/Pressure/Pressure-gauges/ds_pm0202_en_co.pdf"}
+    ],
+    "flow-fs":[
+      {label:"Endress+Hauser Flowphant T DTT31/DTT35 — official product support and current documentation",url:"https://www.endress.com/en/support-overview/contact-support/support-flowphant-t-dtt31"},
+      {label:"Endress+Hauser Flowphant T DTT31/DTT35 — official technical information",url:"https://bdih-download.endress.com/files/DLA/005056A500261ED8B8EC1F097D52D76C/TI00125REN_0318.pdf"}
+    ],
+    "analysis-ait-dp":[
+      {label:"Michell Easidew Online — official user manual, ErrL/Sbr/ErrH/outR diagnostics",url:"https://www.processsensing.com/docs/manual/Michell_Instruments_Easidew_Online_Manual.pdf"},
+      {label:"Michell Easidew Online — official product page",url:"https://www.processsensing.com/en-us/products/easidew-online-dew-point-hygrometer.htm"}
+    ],
+    "switches-ls-limit":[
+      {label:"Honeywell MICRO SWITCH HDLS — official product page and installation instructions PK 81116",url:"https://automation.honeywell.com/us/en/products/sensing-solutions/switches-and-controls/limit-switches/micro-switch-heavy-duty-limit-switch"},
+      {label:"Honeywell HDLS Series — official installation instructions",url:"https://automation.honeywell.com/us/en/products/sensing-solutions/switches-and-controls/limit-switches/micro-switch-heavy-duty-limit-switch"}
+    ],
+    "automation-barrier":[
+      {label:"Pepperl+Fuchs KFD2-SR2-Ex*.W — official functional safety manual",url:"https://files.pepperl-fuchs.com/webcat/navi/productInfo/doct/tdoct6656b_eng.pdf?v=20240228150023"},
+      {label:"Pepperl+Fuchs — official isolated barriers product family",url:"https://www.pepperl-fuchs.com/global/en/classid_144.htm"}
+    ]
+  };
+  for (const record of entries) record.references.push(...(supportDeviceManuals[record.id] || []));
   window.InstrumentationProfessionalCatalogue = entries;
 })();
