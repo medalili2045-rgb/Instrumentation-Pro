@@ -129,6 +129,17 @@ test("nine new equipment diagnostic cases are discoverable in English Arabic and
   assert.ok(search.scoreRecord(byId("valves-fcv"),"vanne")>0);
 });
 
+test("manifold conductivity flame and pickup diagnostics are reverse searchable",()=>{
+  const byId=id=>records.find(record=>record.id===id);
+  for(const [id,q] of [
+    ["pressure-msv","manifold leakage"],["analysis-ait-cond","conductivity outside range"],
+    ["analysis-fd","copm fault"],["switches-pickup","M155"]
+  ])assert.ok(search.scoreRecord(byId(id),q)>0,id+" did not match "+q);
+  assert.ok(search.scoreRecord(byId("analysis-ait-cond"),"توصيلية")>0);
+  assert.ok(search.scoreRecord(byId("analysis-fd"),"détecteur")>0);
+  assert.ok(search.scoreRecord(byId("switches-pickup"),"سرعة")>0);
+});
+
 test("specialist dossier symptoms and checks are searchable from non-transmitter equipment profiles", () => {
   const byId = id => records.find(record => record.id === id);
   assert.ok(search.scoreRecord(byId("temperature-te-tc"), "CJC") > 0, "thermocouple CJC diagnostics must find the thermocouple profile");
