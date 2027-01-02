@@ -33,6 +33,8 @@ jobs:
           node --check professional-catalogue.js
           node --check technical-dossiers.js
           node --check transmitter-center.js
+          node --check home-settings-config.js
+          node --check home-settings-enhancements.js
           node --check global-search-core.js
           node --check global-search.js
           node --check sw.js
@@ -74,7 +76,10 @@ jobs:
             './technical-dossiers.js',
             './technical-dossiers.css',
             './transmitter-center.js',
-            './transmitter-center.css'
+            './transmitter-center.css',
+            './home-settings-config.js',
+            './home-settings-enhancements.js',
+            './home-settings-enhancements.css'
           ];
           const pngSignature = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
           for (const [file, size] of [['icon-192.png', 192], ['icon-512.png', 512]]) {
