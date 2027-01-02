@@ -57,6 +57,8 @@
     "pressostat":["pressure switch"], "rotametre":["rotameter","variable area flowmeter"],
     "soupape":["relief valve","safety valve"], "manometre":["pressure gauge"],
     "rosee":["dew point"], "barriere":["barrier"],
+    "turbine":["turbine flowmeter"], "orifice":["orifice plate"],
+    "venturi":["venturi tube"], "pitot":["pitot tube","averaging pitot"],
     "thermocouple":["temperature sensor"],
     "ضغط":["pressure"], "مستوى":["level"], "تدفق":["flow"], "حرارة":["temperature"],
     "حساس":["sensor"], "مسبار":["probe","sensor"], "كاشف":["detector","gas"],
@@ -66,6 +68,7 @@
     "محلل":["analyzer"], "غاز":["gas"],
     "موصلية":["conductivity"], "عوامة":["float"], "أمان":["safety"], "تنفيس":["relief"],
     "مقياس":["gauge"], "ندى":["dew point"], "نهاية":["limit"], "حاجز":["barrier"],
+    "توربيني":["turbine"], "صفيحة":["orifice plate"], "فنتوري":["venturi"], "بيتوت":["pitot"],
     "صمام":["valve"], "معايرة":["calibration"], "عطل":["fault","failure"],
     "تشخيص":["diagnostics"], "مرسل":["transmitter"]
   };
