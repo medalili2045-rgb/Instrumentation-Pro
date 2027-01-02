@@ -266,6 +266,18 @@ test("calibration tool catalogue contains three source-linked model records",()=
   }
 });
 
+test("valve actuator, process GC and SIS controller records have scoped manufacturer documentation",()=>{
+  for(const [id,host] of [["valves-act-657-667","emerson.com"],["analysis-gc-maxum-ii","siemens.com"],["automation-sis-1756-l84es","rockwellautomation.com"]]){
+    const r=records.find(x=>x.id===id);assert.ok(r,id+" missing");
+    assert.ok(r.references.some(ref=>ref.url.includes(host)),id+" missing manufacturer source");
+    assert.ok(r.detailedParts.length>=6,id+" missing named components");
+    assert.ok(r.manufacturerPages.length>=3,id+" missing manufacturer documents");
+  }
+  const safety=records.find(x=>x.id==="automation-sis-1756-l84es");
+  assert.ok(safety.models.some(x=>x.includes("1756-L84ES")));
+  assert.ok(safety.models.some(x=>x.includes("1756-L8SP")));
+});
+
 test("catalogue keeps exact order-code selection explicit instead of inventing full order codes", () => {
   for (const record of records) {
     assert.deepEqual(Array.from(record.orderCodes), [], "unverified full order codes must stay empty: " + record.id);
@@ -287,7 +299,7 @@ test("priority records load reviewed Arabic technical explanations without chang
     "temperature-te-rtd","temperature-te-tc","level-lt-radar","level-lt-dp",
     "flow-ft-mag","flow-ft-coriolis","flow-fe-orifice","analysis-gd",
     "switches-px-ind","valves-fcv","valves-pos","bolting-stud-b7",
-    "piping-flange-joint","automation-plc","automation-dcs","automation-hart","speed-m155","calibration-f754","calibration-mc6","calibration-dpi611"
+    "piping-flange-joint","automation-plc","automation-dcs","automation-hart","speed-m155","calibration-f754","calibration-mc6","calibration-dpi611","valves-act-657-667","analysis-gc-maxum-ii","automation-sis-1756-l84es"
   ]) {
     const record=records.find(item=>item.id===id);
     assert.ok(record, "missing priority record "+id);
@@ -341,9 +353,9 @@ test("valve, piping, mechanical and bolting Arabic references are complete", () 
 });
 
 
-test("all 131 catalogue records have full Arabic technical base fields", () => {
+test("all 134 catalogue records have full Arabic technical base fields", () => {
   const layer=sandbox.window.InstrumentationArabicTechnicalContent;
-  assert.equal(records.length,131);
+  assert.equal(records.length,134);
   assert.equal(layer.translatedRecordCount,records.length);
   assert.equal(new Set(layer.recordIds).size,records.length);
   for(const record of records) {
