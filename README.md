@@ -233,3 +233,13 @@ These are general educational playbooks, not model-specific work instructions. N
 - Added AMS Trex guidance: verify exact HART/FOUNDATION Fieldbus variant and supported DD/device revision. Trex does not replace calibrated pressure, temperature or loop reference equipment.
 - Added settings for device voice narration, subtle UI tones, 3D motion, text scale, available voice and units. Speech uses browser/device speech synthesis; no paid API or external AI model is used.
 - 3D scenes are original educational illustrations, not model-specific CAD, certified wiring diagrams or externally AI-generated video. Exact procedures remain tied to the matching model manual, approved drawings and site permits.
+
+## Latest verified review — 2027-01-02
+
+- Reviewed branch: `field-diagnostic-expansion-20270102`; PR [#22](https://github.com/medalili2045-rgb/Instrumentation-Pro/pull/22) remains open and unmerged.
+- Catalogue coverage remains 134 equipment records and 53 unique bilingual specialist dossiers. These are content counts, not a claim that every model, drawing, terminal schedule or procedure is complete.
+- Corrected Fluke 754 pressure-module evidence in the catalogue, component list, Arabic enrichment and technical dossier: the 753/754 manual lists 700Pxx modules; Fluke's official 750P/750R instruction sheet also lists the 753 and 754 as compatible calibrators. Verify exact module part number, connector, range, media limits and calibration certificate; do not assume interchangeability.
+- Removed a duplicate technical-dossier render from the catalogue detail modal and added a regression test for single rendering.
+- GitHub Actions validation run [53229034176](https://github.com/medalili2045-rgb/Instrumentation-Pro/actions/runs/53229034176): 119 tests passed, 0 failed; JavaScript syntax and PWA/offline asset checks passed.
+- Android debug APK run [53229034284](https://github.com/medalili2045-rgb/Instrumentation-Pro/actions/runs/53229034284): Gradle build succeeded and the debug APK artifact uploaded. Artifact [Instrumentation-Pro-debug-APK](https://github.com/medalili2045-rgb/Instrumentation-Pro/actions/runs/53229034284/artifacts/18437970850), 4,867,650 bytes (ZIP), SHA-256 `2f0a31a217633ddbabaaed1c95583bbbd57f539890f36fd313fce3cacbd111b0`.
+- This is a debug build; no physical Android handset test, release signing, PR merge or GitHub Pages deployment is claimed. External reseller image reuse rights also remain to be verified.
