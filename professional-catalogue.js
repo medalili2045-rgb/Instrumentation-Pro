@@ -16,7 +16,10 @@
     piping:{ar:"الأنابيب والفلنجات",en:"Piping & flanges"},
     mechanical:{ar:"المعدات الميكانيكية",en:"Mechanical equipment"},
     bolting:{ar:"المسامير والبولونات",en:"Bolting & fasteners"},
-    automation:{ar:"التحكم والكهرباء",en:"Automation & electrical"}
+    automation:{ar:"التحكم والكهرباء",en:"Automation & electrical"},
+    utilities:{ar:"المرافق الصناعية",en:"Utilities"},
+    safety:{ar:"أنظمة السلامة",en:"Safety Systems"},
+    workshop:{ar:"معدات الورش والرفع",en:"Workshop & Lifting"}
   };
   const copy = {
     ar:{
