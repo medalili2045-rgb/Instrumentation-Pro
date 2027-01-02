@@ -608,3 +608,13 @@ test("valve actuator catalogue covers pneumatic, electric and hydraulic power ty
  assert.match(hydraulic.principle,/hydraulic actuators/i);
  assert.ok(hydraulic.references.some(ref=>/rotork|bettis|parker/i.test(ref.url)), "hydraulic actuator needs manufacturer references");
 });
+
+test("pneumatic electric and hydraulic actuator records include sourced manufacturer photos",()=>{
+ for(const id of ["valves-aov","valves-mov","hydraulic-valve-actuator"]){
+  const r=records.find(item=>item.id===id);assert.ok(r,id+" record missing");
+  assert.ok(r.photos?.length>0,id+" manufacturer photo missing");
+  for(const photo of r.photos){
+   assert.match(photo.url,/^https:\/\//);assert.ok(photo.alt&&photo.caption&&photo.source&&photo.sourceUrl&&photo.license);
+  }
+ }
+});
