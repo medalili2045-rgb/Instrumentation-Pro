@@ -1088,6 +1088,9 @@
       {url:"https://commons.wikimedia.org/wiki/Special:FilePath/OPTIFLUX_2000.jpg",alt:"KROHNE OPTIFLUX 2000 electromagnetic flowmeter",caption:"KROHNE OPTIFLUX 2000 electromagnetic flowmeter.",source:"KROHNE",sourceUrl:"https://commons.wikimedia.org/wiki/File:OPTIFLUX_2000.jpg",license:"CC BY-SA 4.0",kind:"specific-model"},
       {url:"https://commons.wikimedia.org/wiki/Special:FilePath/Electromagnetic_Flow_Meter.png",alt:"Electromagnetic flowmeter illustration",caption:"Electromagnetic flowmeter example; verify body, liner and electrode details by model.",source:"Vision World Tech Private Limited",sourceUrl:"https://commons.wikimedia.org/wiki/File:Electromagnetic_Flow_Meter.png",license:"CC0 1.0",kind:"product-family"}
     ],
+    "analysis-ait-ph":[
+      {url:"https://www.fr.endress.com/__image/a/1453982/k/c0aa3bd546db59d30689ca36911af93637c42a13/ar/16-9/w/771/t/jpg/b/ffffff/n/true/fn/CM44P_DIN_rail_version.jpg",alt:"Endress+Hauser Liquiline CM44P DIN-rail process transmitter",caption:"Official Liquiline CM44P DIN-rail version photograph; the displayed channel is photometer mode, while the product family supports pH sensors with compatible configuration.",source:"Endress+Hauser",sourceUrl:"https://www.fr.endress.com/en/endress-hauser-group/press-center/news-and-press-releases/surveillance-process-simplicite",license:"Manufacturer-hosted image; reuse subject to Endress+Hauser website terms",kind:"specific-model"}
+    ],
     "piping-flange-joint":[
       {url:"https://commons.wikimedia.org/wiki/Special:FilePath/Conflat_Flange.jpg",alt:"ConFlat flange, copper gasket and blank flange",caption:"ConFlat vacuum flange with copper gasket and blank flange; not an ASME process-pipe flange.",source:"Kkmurray",sourceUrl:"https://commons.wikimedia.org/wiki/File:Conflat_Flange.jpg",license:"GFDL 1.2 or later",kind:"comparison-only"}
     ],
