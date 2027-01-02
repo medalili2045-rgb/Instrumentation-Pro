@@ -293,7 +293,7 @@ test("newly expanded diagnostic equipment retains detailed parts, photos and man
   const expected=[
     ["temperature-te-rtd","emerson.com"],["temperature-te-tc","emerson.com"],
     ["flow-ft-mag","endress.com"],["flow-ft-dp","siemens.com"],
-    ["valves-fcv","emerson.com"],["valves-pos","emerson.com"],
+    ["valves-fcv","emerson.co.jp"],["valves-pos","emerson.co.jp"],
     ["analysis-gd","msasafety.com"],["analysis-ait-ph","endress.com"],
     ["switches-px-ind","pepperl-fuchs.com"]
   ];
