@@ -2,7 +2,7 @@
 const test=require("node:test"),assert=require("node:assert/strict"),fs=require("node:fs"),vm=require("node:vm"),path=require("node:path");
 const sandbox={window:{}};vm.createContext(sandbox);vm.runInContext(fs.readFileSync(path.join(__dirname,"../technical-dossiers.js"),"utf8"),sandbox);
 const api=sandbox.window.InstrumentationTechnicalDossiers;
-test("specialist dossiers are unique and bilingual",()=>{assert.equal(api.version,"1.8.0");assert.ok(api.count>=52);assert.equal(new Set(api.profileIds).size,api.profileIds.length);for(const id of api.profileIds){const p=api.get(id);assert.ok(p[0]&&p[1]&&p[2]&&p[3]);assert.ok(p[4].length>=2);for(const s of p[4])assert.ok(s[0]&&s[1]&&s[2]&&s[3]);}});
+test("specialist dossiers are unique and bilingual",()=>{assert.equal(api.version,"1.9.0");assert.ok(api.count>=52);assert.equal(new Set(api.profileIds).size,api.profileIds.length);for(const id of api.profileIds){const p=api.get(id);assert.ok(p[0]&&p[1]&&p[2]&&p[3]);assert.ok(p[4].length>=2);for(const s of p[4])assert.ok(s[0]&&s[1]&&s[2]&&s[3]);}});
 test("expanded pressure-switch, vibrating-fork, vortex and ultrasonic dossiers remain bilingual and evidence-scoped",()=>{
   for(const id of ["pressure-ps","level-ls-vib","flow-ft-vortex","flow-ft-ult"]){
     const p=api.get(id);assert.ok(p,id+" dossier missing");assert.ok(p[0]&&p[1]&&p[2]&&p[3]);
@@ -194,4 +194,16 @@ test("Rosemount 3051P dossier includes model identity, terminal schematic, loop 
   const indexed=api.searchText("pressure-pt");
   assert.match(indexed,/piezoresistive/);
   assert.match(indexed,/shielded twisted-pair/);
+});
+
+test("family-level fallback dossier renders bilingual technical and safety sections for uncatalogued specialist profiles",()=>{
+  const record={id:"bolting-stud-b7m",name:{en:"ASTM A193 Grade B7M stud bolt",ar:"مسمار ربط B7M"},category:"bolting",principle:"Alloy steel bolting material; verify the governing specification and product marking.",components:"Stud, nuts, washers where specified, threads and coating.",inspection:"Check markings, heat/lot traceability, dimensions, thread condition and material certificates.",faults:"Wrong grade, mixed lots, damaged threads, corrosion, incorrect lubrication or tightening method.",safety:"Use approved joint procedure and engineered torque/tension data; never infer tightening values from grade name alone.",references:[]};
+  for(const language of ["en","ar"]){
+    const html=api.render(record,language);
+    assert.match(html,/FAMILY \/ FIELD GUIDE|دليل/);
+    assert.match(html,/bolting|التركيب|مبدأ العمل/);
+    assert.match(html,/Safety boundary|حدود السلامة/);
+    assert.match(html,/Exact-model settings|الموديل/);
+    assert.match(api.renderCoverage(record,language),/Recorded content coverage|تغطية المعلومات/);
+  }
 });
