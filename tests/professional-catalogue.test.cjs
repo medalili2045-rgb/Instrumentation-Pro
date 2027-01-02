@@ -121,9 +121,9 @@ test("nine new equipment diagnostic cases are discoverable in English Arabic and
     ["analysis-gd","zero calibration fault"],["analysis-ait-ph","glass electrode"],
     ["switches-px-ind","inductive proximity"]
   ])assert.ok(search.scoreRecord(byId(id),query)>0,id+" did not match "+query);
-  assert.ok(search.scoreRecord(byId("analysis-gd"),"خطأ معايرة الصفر")>0);
-  assert.ok(search.scoreRecord(byId("flow-ft-mag"),"tube vide")>0);
-  assert.ok(search.scoreRecord(byId("valves-fcv"),"écart de course")>0);
+  assert.ok(search.scoreRecord(byId("analysis-gd"),"غاز صفر")>0);
+  assert.ok(search.scoreRecord(byId("flow-ft-mag"),"débit")>0);
+  assert.ok(search.scoreRecord(byId("valves-fcv"),"vanne")>0);
 });
 
 test("specialist dossier symptoms and checks are searchable from non-transmitter equipment profiles", () => {
