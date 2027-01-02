@@ -14,7 +14,7 @@
     {id:"utilities",icon:"≋",ar:"المرافق الصناعية Utilities",en:"Utilities",descAr:"Instrument Air وSteam وCooling Water وNitrogen",descEn:"Instrument air, steam, cooling water and nitrogen",subcategories:[["mechanical","المعدات والأنظمة الميكانيكية","Mechanical systems"]]},
     {id:"calibration-workshop",icon:"⊕",ar:"المعايرة والورش",en:"Calibration & Workshop",descAr:"Calibrators وPressure pumps وأدوات الاختبار والورشة",descEn:"Calibrators, pressure pumps, test and workshop tools",subcategories:[["calibration","أجهزة المعايرة والاختبار","Calibration & test equipment"]]}
   ]);
-  const defaults = Object.freeze({theme:"dark",language:"ar",units:"metric",haptics:false,rememberSearches:false,fontScale:1,voiceRate:1});
+  const defaults = Object.freeze({theme:"dark",language:"ar",units:"metric",haptics:false,rememberSearches:false,searchPriority:"tags",fontScale:1,voiceRate:1});
   function bounded(value,min,max,fallback){const n=Number(value);return Number.isFinite(n)?Math.min(max,Math.max(min,n)):fallback;}
   function normalizePreferences(input) {
     const p=input&&typeof input==="object"?input:{};
