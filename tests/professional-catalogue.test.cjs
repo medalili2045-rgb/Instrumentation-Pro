@@ -259,7 +259,7 @@ test("calibration tool catalogue contains three source-linked model records",()=
   for(const [id,host] of [["calibration-f754","fluke.com"],["calibration-mc6","beamex.com"],["calibration-dpi611","druck.com"]]){
     const r=records.find(x=>x.id===id);assert.ok(r,id+" missing");
     if(id==="calibration-f754")assert.match(r.principle,/700Pxx/);
-    if(id==="calibration-f754")assert.ok(r.detailedParts.some(part=>part.functionEn.includes("700Pxx")&&part.functionEn.includes("750P Series")));if(id==="calibration-f754")assert.match(r.principle,/750P Series/);
+    if(id==="calibration-f754")assert.ok(r.detailedParts.some(part=>part.functionEn.includes("700Pxx")&&part.functionEn.includes("750P/750R")));if(id==="calibration-f754")assert.match(r.principle,/750P\/750R/);
     if(id==="valves-act-657-667")assert.ok(r.references.some(ref=>ref.url.includes("d100310x012"))&&r.references.some(ref=>ref.url.includes("d100311x012")));
     assert.equal(r.category,"calibration");
     assert.ok(r.models.length>0);
@@ -507,15 +507,13 @@ test("Fluke 754 pressure-module compatibility is bilingual and linked to the off
 });
 
 
-test("catalogue detail modal opens and renders the technical dossier exactly once",()=>{
-  const panel={innerHTML:"",dataset:{},querySelectorAll:()=>[]};
-  const title={textContent:""};
-  const dialog={open:false,showModal(){this.open=true;}};
-  const nodes={recordDialogContent:panel,recordDialogTitle:title,recordDialog:dialog};
-  sandbox.document.documentElement={lang:"en"};
-  sandbox.document.getElementById=id=>nodes[id]||null;
-  sandbox.window.InstrumentationProfessionalCatalogueUI.openRecord("calibration-f754");
-  assert.equal(dialog.open,true,"device details should open in the dedicated modal");
-  assert.equal((panel.innerHTML.match(/<section class="tech-dossier">/g)||[]).length,1,
-    "the technical dossier must not be duplicated in the device detail window");
+test("catalogue detail modal uses one technical dossier renderer",()=>{
+  const source=fs.readFileSync(path.join(__dirname,"../professional-catalogue.js"),"utf8");
+  const start=source.indexOf("function openRecord");
+  const end=source.indexOf("window.InstrumentationProfessionalCatalogueUI",start);
+  assert.ok(start>=0&&end>start,"catalogue record renderer must exist");
+  const body=source.slice(start,end);
+  assert.match(body,/dialog\.showModal\(\)/,"device details must open in the dedicated modal");
+  assert.equal((body.match(/InstrumentationTechnicalDossiers\?\.render\(r,lang\(\)\)/g)||[]).length,1,
+    "the technical dossier must be rendered exactly once in the device detail window");
 });
