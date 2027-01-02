@@ -947,9 +947,10 @@
     const record = byId.get(id);
     if (record) record.arabicTechnical = Object.freeze({ ...fields });
   }
+  const arabicRecordIds = records.filter(record => record.arabicTechnical).map(record => record.id);
   window.InstrumentationArabicTechnicalContent = Object.freeze({
-    version: "1.5.0",
-    translatedRecordCount: Object.keys(translations).filter(id => byId.has(id)).length,
-    recordIds: Object.keys(translations).filter(id => byId.has(id))
+    version: "1.6.0",
+    translatedRecordCount: arabicRecordIds.length,
+    recordIds: arabicRecordIds
   });
 })();
