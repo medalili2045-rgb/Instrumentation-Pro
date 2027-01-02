@@ -433,7 +433,7 @@
       T("Measure input jacks","مقابس القياس","Accept signals for measurement using the exact jack/function shown in the 753/754 manual.","تستقبل الإشارات للقياس وفق المقبس والوظيفة المحددين في دليل 753/754."),
       T("Source output jacks","مقابس التوليد","Provide selected electrical signals; do not connect a source output to an energized loop without an approved test boundary.","توفر الإشارات الكهربائية المختارة؛ لا توصل خرج التوليد بحلقة حية دون حدود اختبار معتمدة."),
       T("Thermocouple connector","موصل الثرموكبل","Accepts the specified thermocouple mini-plug with correct polarity and type.","يستقبل قابس الثرموكبل المصغر المحدد مع مراعاة القطبية والنوع."),
-      T("Pressure module interface","واجهة وحدة الضغط","Connects compatible Fluke 700Pxx pressure modules; the module supplies the pressure range and sensing element.","تربط وحدات ضغط Fluke 700Pxx المتوافقة؛ الوحدة هي التي تحدد مدى الضغط وعنصر القياس."),
+      T("Pressure module interface","واجهة وحدة الضغط","Connects compatible Fluke pressure modules. The 753/754 manual lists 700Pxx models while Fluke's current 754 product page also references 750P Series; verify the exact module part number and compatibility.","تربط وحدات ضغط Fluke 700Pxx المتوافقة؛ الوحدة هي التي تحدد مدى الضغط وعنصر القياس."),
       T("HART and USB interfaces","واجهتا HART وUSB","Support HART communication and PC data transfer as described in the model manual.","تدعمان اتصال HART ونقل البيانات إلى الحاسوب وفق دليل الموديل.")
     ],
     "calibration-mc6":[
