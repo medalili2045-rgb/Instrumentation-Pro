@@ -499,4 +499,9 @@ test("Fluke 754 pressure-module compatibility is bilingual and linked to the off
   assert.match(pressure.functionAr,/750P\/750R/);
   assert.ok(record.references.some(ref=>ref.url==="https://assets.fluke.com/manuals/750P____iseng0000.pdf"),
     "official Fluke 750P/750R instruction sheet must be linked");
+  const dossier=sandbox.window.InstrumentationTechnicalDossiers.get("calibration-f754");
+  const pressureSection=dossier[4].find(section=>section[0]==="قياس الضغط");
+  assert.ok(pressureSection,"Fluke 754 pressure section missing");
+  assert.match(pressureSection[2],/750P\/750R/);
+  assert.match(pressureSection[3],/750P\/750R/);
 });
