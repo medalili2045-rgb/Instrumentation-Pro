@@ -1,7 +1,7 @@
 name: Validate Instrumentation Pro
 on:
   push:
-    branches: [main, field-lab-expansion, 'research-field-guides-*', visual-online-library]
+    branches: [main, field-lab-expansion, 'research-field-guides-*', visual-online-library, 'field-diagnostic-expansion-*']
   pull_request:
     branches: [main]
   workflow_dispatch:
