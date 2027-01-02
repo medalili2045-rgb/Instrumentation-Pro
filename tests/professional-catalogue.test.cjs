@@ -605,5 +605,6 @@ test("valve actuator catalogue covers pneumatic, electric and hydraulic power ty
   assert.ok(r.references?.length>0,id+" official references missing");
  }
  const hydraulic=records.find(item=>item.id==="hydraulic-valve-actuator");
- assert.match(hydraulic.models.join(" "),/Bettis G-Series/);
+ assert.match(hydraulic.principle,/hydraulic actuators/i);
+ assert.ok(hydraulic.references.some(ref=>/rotork|bettis|parker/i.test(ref.url)), "hydraulic actuator needs manufacturer references");
 });
