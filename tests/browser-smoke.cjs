@@ -65,7 +65,32 @@ async function assertNoHorizontalOverflow(page, width) {
 }
 
 async function selectCategory(page, categoryId) {
-  await page.locator('[data-ip-category="' + categoryId + '"]').click();
+  const category = page.locator('[data-ip-category="' + categoryId + '"]');
+  // A fixed bottom navigation bar is outside the document's scroll viewport.
+  // Center the target before tapping so the test does not click through the bar.
+  await category.evaluate(node => node.scrollIntoView({
+    block: "center",
+    inline: "nearest",
+    behavior: "instant"
+  }));
+  const hitTest = await category.evaluate(node => {
+    const rect = node.getBoundingClientRect();
+    const x = rect.left + rect.width / 2;
+    const y = rect.top + rect.height / 2;
+    const hit = document.elementFromPoint(x, y);
+    return {
+      x,
+      y,
+      centerInViewport: x >= 0 && x < window.innerWidth && y >= 0 && y < window.innerHeight,
+      targetReceivesTap: hit === node || node.contains(hit),
+      interceptedBy: hit?.closest(".ip-bottom-nav")?.getAttribute("data-ip-bottom") || null
+    };
+  });
+  assert.ok(
+    hitTest.centerInViewport && hitTest.targetReceivesTap,
+    "Category " + categoryId + " is obscured at the tap point: " + JSON.stringify(hitTest)
+  );
+  await category.click();
   const dialog = page.locator("#ipCategoryDialog");
   if (await dialog.isVisible()) {
     await dialog.locator("[data-ip-subcategory]").first().click();
