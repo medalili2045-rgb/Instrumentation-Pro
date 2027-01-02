@@ -16,19 +16,22 @@
     piping:{ar:"الأنابيب والفلنجات",en:"Piping & flanges"},
     mechanical:{ar:"المعدات الميكانيكية",en:"Mechanical equipment"},
     bolting:{ar:"المسامير والبولونات",en:"Bolting & fasteners"},
-    automation:{ar:"التحكم والكهرباء",en:"Automation & electrical"}
+    automation:{ar:"التحكم والكهرباء",en:"Automation & electrical"},
+    utilities:{ar:"المرافق الصناعية",en:"Utilities"},
+    safety:{ar:"أنظمة السلامة",en:"Safety Systems"},
+    workshop:{ar:"معدات الورش والرفع",en:"Workshop & Lifting"}
   };
   const copy = {
     ar:{
       title:"الموسوعة التقنية الشاملة",sub:"ابحث بالاسم، الاختصار، ISA Tag، الشركة، الموديل، الرقم أو الاسم البديل.",
       placeholder:"مثال: Rosemount 3051 أو PT أو B7M أو Proximity M155",
-      result:"نتيجة",open:"فتح الملف التقني",back:"العودة إلى النتائج",aliases:"الأسماء والاختصارات",models:"عائلات وموديلات معروفة",principle:"المبدأ",components:"المكونات",inspection:"الفحص والتحقق",faults:"أعراض وأسباب شائعة",safety:"حدود السلامة",refs:"مصادر رسمية",photos:"صور هذا النوع / الموديل",photosNote:"تظهر هنا الصور التي أمكن توثيق مصدرها. بعض الصور صور تطبيق عامة وليست للموديل نفسه؛ راجع التعليق والترخيص. بقية الموديلات تتوفر لها وصلة بحث صور خارجية، وتحتاج الإنترنت.",orderCode:"رقم الطلب / Part Number",orderNote:"رقم الطلب الكامل يتغير باختلاف خيارات المادة والمدى والاتصال والشهادات. لا تستنتجه من اسم العائلة؛ طابق لوحة البيانات أو configurator ودليل المصنع.",noResults:"لا توجد نتائج مطابقة. جرّب الاختصار أو رقم الموديل أو الاسم بالإنجليزية.",catalogue:"سجل موسع",base:"المكتبة الأساسية",specialist:"المكتبة التخصصية",searchWeb:"بحث في المراجع والـ Manuals",searchImages:"بحث صور لهذا الموديل",photoTitle:"البحث بمساعدة صورة لوحة البيانات",photoHint:"التقط صورة للوحة البيانات أو اخترها من الهاتف. ستبقى الصورة على جهازك؛ لا يوجد رفع تلقائي أو تعرف آلي داخل التطبيق في هذه النسخة.",choosePhoto:"التقاط / اختيار صورة",lens:"فتح Google Lens يدوياً",textLabel:"اكتب النص المقروء من لوحة البيانات",textPlaceholder:"الشركة، Model، Serial، Order code...",searchText:"ابحث بالنص",noPhoto:"لم تختر صورة بعد",clear:"مسح",records:"سجل تقني",disclaimer:"معلومات التعريف والعائلات هنا للفهرسة الأولية. التوصيل والإعداد والمعايرة والاختبارات يجب أن تتبع دليل الموديل الدقيق ورسومات المشروع وإجراءات الموقع.",
+      result:"نتيجة",open:"فتح الملف التقني",back:"العودة إلى النتائج",aliases:"الأسماء والاختصارات",brands:"الشركات المصنعة",models:"عائلات وموديلات معروفة",principle:"المبدأ",components:"المكونات",inspection:"الفحص والتحقق",faults:"أعراض وأسباب شائعة",safety:"حدود السلامة",refs:"مصادر رسمية",photos:"صور هذا النوع / الموديل",photosNote:"تظهر هنا الصور التي أمكن توثيق مصدرها. بعض الصور صور تطبيق عامة وليست للموديل نفسه؛ راجع التعليق والترخيص. بقية الموديلات تتوفر لها وصلة بحث صور خارجية، وتحتاج الإنترنت.",orderCode:"رقم الطلب / Part Number",orderNote:"رقم الطلب الكامل يتغير باختلاف خيارات المادة والمدى والاتصال والشهادات. لا تستنتجه من اسم العائلة؛ طابق لوحة البيانات أو configurator ودليل المصنع.",noResults:"لا توجد نتائج مطابقة. جرّب الاختصار أو رقم الموديل أو الاسم بالإنجليزية.",catalogue:"سجل موسع",base:"المكتبة الأساسية",specialist:"المكتبة التخصصية",searchWeb:"بحث في المراجع والـ Manuals",searchImages:"بحث صور لهذا الموديل",photoTitle:"البحث بمساعدة صورة لوحة البيانات",photoHint:"التقط صورة للوحة البيانات أو اخترها من الهاتف. ستبقى الصورة على جهازك؛ لا يوجد رفع تلقائي أو تعرف آلي داخل التطبيق في هذه النسخة.",choosePhoto:"التقاط / اختيار صورة",lens:"فتح Google Lens يدوياً",textLabel:"اكتب النص المقروء من لوحة البيانات",textPlaceholder:"الشركة، Model، Serial، Order code...",searchText:"ابحث بالنص",noPhoto:"لم تختر صورة بعد",clear:"مسح",records:"سجل تقني",disclaimer:"معلومات التعريف والعائلات هنا للفهرسة الأولية. التوصيل والإعداد والمعايرة والاختبارات يجب أن تتبع دليل الموديل الدقيق ورسومات المشروع وإجراءات الموقع.",
       manufacturer:"الشركة / العائلة",tag:"الرمز",category:"الفئة"
     },
     en:{
       title:"Industrial Technical Catalogue",sub:"Search by name, abbreviation, ISA tag, manufacturer, model, number or alias.",
       placeholder:"Example: Rosemount 3051, PT, B7M, Proximity M155",
-      result:"results",open:"Open technical record",back:"Back to results",aliases:"Aliases & abbreviations",models:"Known product families / models",principle:"Principle",components:"Main components",inspection:"Inspection & verification",faults:"Common symptoms / causes",safety:"Safety boundary",refs:"Official references",photos:"Images for this type / model",photosNote:"Only images with traceable sources are shown here. Some are generic application photos, not the exact model; check each caption and licence. Other models open an external image search and require internet.",orderCode:"Order code / Part number",orderNote:"The complete order code changes with material, range, connection and approval options. Do not infer it from a family name; match the nameplate or official configurator and manual.",noResults:"No matching records. Try a tag, model number or English name.",catalogue:"Expanded catalogue",base:"Core catalogue",specialist:"Specialist catalogue",searchWeb:"Search manuals and references",searchImages:"Search model images",photoTitle:"Photo-assisted nameplate lookup",photoHint:"Take or choose a nameplate photo. It stays on your device; this release does not upload it or perform automatic visual recognition.",choosePhoto:"Take / choose photo",lens:"Open Google Lens manually",textLabel:"Type text visible on the nameplate",textPlaceholder:"Manufacturer, Model, Serial, Order code...",searchText:"Search text",noPhoto:"No photo selected",clear:"Clear",records:"records",disclaimer:"Identification and family names are for initial indexing. Wiring, setup, calibration and testing must follow the exact model manual, project drawings and site procedures.",
+      result:"results",open:"Open technical record",back:"Back to results",aliases:"Aliases & abbreviations",brands:"Manufacturers / brands",models:"Known product families / models",principle:"Principle",components:"Main components",inspection:"Inspection & verification",faults:"Common symptoms / causes",safety:"Safety boundary",refs:"Official references",photos:"Images for this type / model",photosNote:"Only images with traceable sources are shown here. Some are generic application photos, not the exact model; check each caption and licence. Other models open an external image search and require internet.",orderCode:"Order code / Part number",orderNote:"The complete order code changes with material, range, connection and approval options. Do not infer it from a family name; match the nameplate or official configurator and manual.",noResults:"No matching records. Try a tag, model number or English name.",catalogue:"Expanded catalogue",base:"Core catalogue",specialist:"Specialist catalogue",searchWeb:"Search manuals and references",searchImages:"Search model images",photoTitle:"Photo-assisted nameplate lookup",photoHint:"Take or choose a nameplate photo. It stays on your device; this release does not upload it or perform automatic visual recognition.",choosePhoto:"Take / choose photo",lens:"Open Google Lens manually",textLabel:"Type text visible on the nameplate",textPlaceholder:"Manufacturer, Model, Serial, Order code...",searchText:"Search text",noPhoto:"No photo selected",clear:"Clear",records:"records",disclaimer:"Identification and family names are for initial indexing. Wiring, setup, calibration and testing must follow the exact model manual, project drawings and site procedures.",
       manufacturer:"Manufacturer / family",tag:"Tag",category:"Category"
     }
   };
@@ -171,9 +174,11 @@
   function displayName(r){return textValue(r.name);}
   function cardHtml(r, compact=false) {
     const models=(r.models||[]).slice(0,3).join(" · ");
+    const brands=(r.manufacturers||[]).slice(0,3).join(" · ");
     let html='<button type="button" class="pro-result-card" data-pro-record="'+esc(r.id)+'">';
     html+='<span class="pro-result-top"><b>'+esc(r.tag||"—")+'</b><small>'+esc(categoryNames[r.category]?.[lang()]||r.category||"")+'</small></span>';
     html+='<strong>'+esc(displayName(r))+'</strong>';
+    if(brands)html+='<span class="pro-result-model pro-result-brand">'+esc(brands)+'</span>';
     html+='<span class="pro-result-model">'+esc(models || (r.origin==="base"?tr("base"):r.origin==="specialist"?tr("specialist"):""))+'</span>';
     if(!compact)html+='<span class="pro-result-action">'+esc(tr("open"))+' ›</span>';
     return html+'</button>';
@@ -405,9 +410,10 @@
     const panel=$("recordDialogContent");
     if(!panel) return;
     const models=(r.models||[]);
+    const brands=(r.manufacturers||[]);
     const refs=(r.references||[]);
-    const manufacturerSearch=encodeURIComponent([displayName(r),...models].join(" "));
-    const imageSearch=encodeURIComponent([displayName(r),...models,"industrial instrument product photo"].join(" "));
+    const manufacturerSearch=encodeURIComponent([displayName(r),...brands,...models].join(" "));
+    const imageSearch=encodeURIComponent([displayName(r),...brands,...models,"industrial equipment product photo"].join(" "));
     const imagesUrl="https://www.google.com/search?tbm=isch&q="+imageSearch;
     const webUrl="https://www.google.com/search?q="+manufacturerSearch+" datasheet manual wiring diagram";
     const category=categoryNames[r.category]?.[lang()]||r.category;
@@ -415,6 +421,7 @@
     const technicalHeading=key=>tr(key)+(lang()==="ar"&&r[key]&&!r.arabicTechnical?.[key]?" — النص الأصلي بالإنجليزية":"");
     const hasArabicGaps=lang()==="ar"&&["principle","components","inspection","faults","safety"].some(key=>r[key]&&!r.arabicTechnical?.[key]);
     let html='<div class="pro-detail-heading"><div><small>'+esc(category)+' · '+esc(tr("tag"))+': '+esc(r.tag||"—")+'</small><h3>'+esc(displayName(r))+'</h3></div><button type="button" class="ghost" id="proBack">'+esc(tr("back"))+'</button></div>';
+    if(brands.length)html+='<div class="pro-detail-models"><b>'+esc(tr("brands"))+'</b><p>'+esc(brands.join(" · "))+'</p></div>';
     html+='<div class="pro-detail-models"><b>'+esc(tr("models"))+'</b><p>'+esc(models.join(" · ")||"—")+'</p></div>';
     html+=window.InstrumentationTechnicalDossiers?.renderCoverage(r,lang())||"";
     html+=window.InstrumentationTechnicalDossiers?.render(r,lang())||"";

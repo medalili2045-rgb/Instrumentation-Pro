@@ -31,6 +31,7 @@ jobs:
           node --check professional-catalogue-coverage.js
           node --check professional-enrichment.js
           node --check professional-arabic-enrichment.js
+          node --check industrial-equipment-expansion.js
           node --check professional-catalogue.js
           node --check technical-dossiers.js
           node --check transmitter-center.js
@@ -71,6 +72,7 @@ jobs:
             './professional-catalogue-coverage.js',
             './professional-enrichment.js',
             './professional-arabic-enrichment.js',
+            './industrial-equipment-expansion.js',
             './professional-catalogue.js',
             './global-search-core.js',
             './global-search.js',
