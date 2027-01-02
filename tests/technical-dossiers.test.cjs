@@ -115,7 +115,18 @@ test("Dynalco M155 dossier is model-linked, bilingual and has structured fault c
   const p=api.get("speed-m155");
   assert.ok(p,"M155 dossier missing");
   assert.equal(p[0],"حساس Dynalco M155 المغناطيسي للسرعة");
-  assert.ok(p[4].length>=6);
+  assert.ok(p[4].length>=7);
+  const specs=p[4].find(section=>section[0].includes("المواصفات الكهربائية"));
+  assert.ok(specs,"M155 drawing-backed specifications section missing");
+  assert.match(specs[2],/2000–2300/);
+  assert.match(specs[2],/850mH/);
+  assert.match(specs[2],/−65 إلى \+225°F/);
+  const wiring=p[4].find(section=>section[0]==="البنية والتوصيل");
+  assert.match(wiring[2],/MS3106A-10SL-4S/);
+  assert.match(wiring[2],/B موجباً بالنسبة إلى A/);
+  const output=p[4].find(section=>section[0]==="التغذية والجهد");
+  assert.match(output[2],/1000 in\/s/);
+  assert.match(output[2],/0.005 in/);
   for(const section of p[4])assert.ok(section[0]&&section[1]&&section[2]&&section[3]);
   const cases=api.getDiagnostics("speed-m155");
   assert.equal(cases.length,3);
@@ -123,6 +134,8 @@ test("Dynalco M155 dossier is model-linked, bilingual and has structured fault c
     assert.ok(item[field]?.ar&&item[field]?.en,"M155 case missing bilingual "+field);
   assert.match(api.render({id:"speed-m155"},"en"),/Diagnostic cases/);
   assert.match(api.searchText("speed-m155"),/does not require a 3 V DC supply/i);
+  assert.match(api.searchText("speed-m155"),/High Sensitivity/);
+  assert.match(api.searchText("speed-m155"),/2000–2300/);
 });
 
 test("specialist view distinguishes family explanation from exact-model instruction",()=>{const html=api.render({id:"pressure-pt"},"ar");assert.match(html,/مرسل الضغط/);assert.match(html,/عائلة المنتج/);assert.match(html,/لكل موديل/);assert.match(html,/(رمز|رقم) الطلب/);assert.match(html,/LOTO/);});
