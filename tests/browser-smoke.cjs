@@ -111,26 +111,20 @@ async function selectCategory(page, categoryId) {
           const selected = await selectCategory(page, id);
           results.push({ width, category: id, ...selected });
           await assertNoHorizontalOverflow(page, width);
+          if (id === "actuation-valves") {
+            await page.locator("#professionalResults .pro-result-card").first().click();
+            await page.locator("#recordDialog[open]").waitFor({ state: "visible" });
+            await page.locator("#recordDialogContent .tech-dossier").waitFor({ state: "visible" });
+            const dossierTitle = await page.locator("#recordDialogTitle").innerText();
+            assert.ok(dossierTitle.trim().length > 0, "Device dossier must have a title");
+            fs.mkdirSync(path.join(root, "test-results"), { recursive: true });
+            await page.screenshot({ path: path.join(root, "test-results", "home-" + width + "px.png"), fullPage: true });
+            await page.screenshot({ path: path.join(root, "test-results", "dossier-" + width + "px.png") });
+            await page.locator("#recordDialogClose").click();
+          }
           await page.locator('[data-ip-bottom="home"]').click();
         }
 
-        await page.locator('[data-ip-category="actuation-valves"]').click();
-        const dialog = page.locator("#ipCategoryDialog");
-        if (await dialog.isVisible()) {
-          const desired = dialog.locator('[data-ip-subcategory="valves"]');
-          if (await desired.count()) await desired.click();
-          else await dialog.locator("[data-ip-subcategory]").first().click();
-        }
-        await page.waitForFunction(() => document.querySelectorAll("#professionalResults .pro-result-card").length > 0);
-        await page.locator("#professionalResults .pro-result-card").first().click();
-        await page.locator("#recordDialog[open]").waitFor({ state: "visible" });
-        await page.locator("#recordDialogContent .tech-dossier").waitFor({ state: "visible" });
-        const dossierTitle = await page.locator("#recordDialogTitle").innerText();
-        assert.ok(dossierTitle.trim().length > 0, "Device dossier must have a title");
-        fs.mkdirSync(path.join(root, "test-results"), { recursive: true });
-        await page.screenshot({ path: path.join(root, "test-results", "home-" + width + "px.png"), fullPage: true });
-        await page.screenshot({ path: path.join(root, "test-results", "dossier-" + width + "px.png") });
-        await page.locator("#recordDialogClose").click();
         await page.locator("#ipSettingsButton").click();
         await page.locator("#ipSettingTheme").waitFor({ state: "visible" });
         await page.locator("#ipSettingTheme").selectOption("light");
