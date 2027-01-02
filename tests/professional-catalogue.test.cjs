@@ -17,6 +17,11 @@ vm.runInContext(
   { filename: "professional-catalogue-data.js" }
 );
 vm.runInContext(
+  fs.readFileSync(path.join(__dirname, "../professional-catalogue-coverage.js"), "utf8"),
+  sandbox,
+  { filename: "professional-catalogue-coverage.js" }
+);
+vm.runInContext(
   fs.readFileSync(path.join(__dirname, "../technical-dossiers.js"), "utf8"),
   sandbox,
   { filename: "technical-dossiers.js" }
@@ -62,6 +67,26 @@ test("every catalogue record has a stable unique identifier and core fields", ()
       assert.match(ref.url, /^https:\/\//, "reference must use HTTPS: " + record.id);
     }
   }
+});
+
+
+test("new thread standards, tube fittings, small hardware and fluid-power families are searchable",()=>{
+  const byId=id=>records.find(record=>record.id===id);
+  for(const [id,q] of [
+    ["piping-thread-npt","NPT"],["piping-thread-nptf","Dryseal"],["piping-thread-bspt","BSPT"],
+    ["piping-thread-bspp","BSPP"],["piping-thread-metric","M12x1.5"],["piping-thread-un-unf","UNF adapter"],
+    ["piping-nps-dimension","NPS 2"],["piping-dimensions-od-id","12mm OD tube"],
+    ["piping-nipple","Close Nipple"],["piping-union-coupling","Half Union"],
+    ["piping-adapters-bushings-plugs-caps","Hex Bushing"],["piping-compression-tube-fittings","Double Ferrule"],
+    ["piping-ferrules-single-double","Front Ferrule"],["piping-bulkhead-tube-connectors","Bulkhead Connector"],
+    ["piping-hydraulic-jic-37","37 degree flare"],["piping-hydraulic-sae-orb","SAE ORB"],
+    ["piping-hydraulic-orfs","ORFS"],["piping-hydraulic-bsp-metric-npt-adapters","BSP hydraulic adapter"],
+    ["piping-hydraulic-quick-disconnect-hose","Quick Disconnect"],["piping-branch-olets","Weldolet"],
+    ["piping-elbows-tees-reducers-crosses","Concentric Reducer"],["piping-gaskets-and-sealing","O-Ring"],
+    ["bolting-circlips-pins-keys","Circlip"],["bolting-o-rings-springs-rivets","Helicoil"],
+    ["mechanical-bearings-bushings","bearing"],["pneumatic-air-preparation-cylinders","FRL"],
+    ["hydraulic-hpu-valves-accumulators","Hydraulic Power Unit"]
+  ])assert.ok(search.scoreRecord(byId(id),q)>0,id+" did not match "+q);
 });
 
 test("unified index removes exact duplicate entries across existing catalogues", () => {
