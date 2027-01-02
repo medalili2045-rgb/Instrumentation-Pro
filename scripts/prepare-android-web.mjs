@@ -10,7 +10,7 @@ const files = [
   "extended-instruments.js", "advanced-calculators.js", "field-guides.js",
   "visual-library.js", "engineering-visuals.js",
   "field-workpack-core.js", "field-workpack.js",
-  "professional-catalogue-data.js", "professional-enrichment.js", "professional-arabic-enrichment.js", "professional-catalogue.js", "global-search-core.js", "global-search.js", "global-search.css", "technical-dossiers.js", "technical-dossiers.css", "transmitter-center.js", "transmitter-center.css"
+  "professional-catalogue-data.js", "professional-enrichment.js", "professional-arabic-enrichment.js", "professional-catalogue.js", "global-search-core.js", "global-search.js", "global-search.css", "technical-dossiers.js", "technical-dossiers.css", "transmitter-center.js", "transmitter-center.css", "home-settings-config.js", "home-settings-enhancements.js", "home-settings-enhancements.css"
 ];
 
 const html = await readFile(resolve(root, "index.html"), "utf8");
