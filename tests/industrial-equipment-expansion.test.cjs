@@ -5,7 +5,7 @@ const fs=require("node:fs");
 const path=require("node:path");
 const vm=require("node:vm");
 const root=path.join(__dirname,"..");
-const sandbox={window:{}};
+const sandbox={window:{},document:{documentElement:{lang:"en"}}};
 vm.createContext(sandbox);
 for(const file of [
   "professional-catalogue-data.js",
