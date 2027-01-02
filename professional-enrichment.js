@@ -427,6 +427,30 @@
       T("Two-pin connector","موصل ثنائي الطرفين","Carries the passive pickup signal to a compatible conditioner or speed input.","ينقل إشارة الحساس السلبي إلى مهيئ إشارة أو مدخل سرعة متوافق."),
       T("Locknut","صامولة القفل","Secures the sensor position after the approved gap is set.","تثبت موضع الحساس بعد ضبط الفجوة المعتمدة."),
       T("Target gear / ferrous target","ترس الهدف / الهدف الحديدي","Provides evenly spaced ferrous features that create repeatable pulses as it rotates.","يوفر أسناناً أو معالم حديدية متباعدة بانتظام لتوليد نبضات متكررة أثناء الدوران.")
+    ],
+    "calibration-f754":[
+      T("Display and soft keys","الشاشة ومفاتيح الوظائف","Shows measured/source values, units, status and guided calibration tasks.","تعرض القيم المقاسة أو المولدة والوحدات والحالة ومهام المعايرة."),
+      T("Measure input jacks","مقابس القياس","Accept signals for measurement using the exact jack/function shown in the 753/754 manual.","تستقبل الإشارات للقياس وفق المقبس والوظيفة المحددين في دليل 753/754."),
+      T("Source output jacks","مقابس التوليد","Provide selected electrical signals; do not connect a source output to an energized loop without an approved test boundary.","توفر الإشارات الكهربائية المختارة؛ لا توصل خرج التوليد بحلقة حية دون حدود اختبار معتمدة."),
+      T("Thermocouple connector","موصل الثرموكبل","Accepts the specified thermocouple mini-plug with correct polarity and type.","يستقبل قابس الثرموكبل المصغر المحدد مع مراعاة القطبية والنوع."),
+      T("Pressure module interface","واجهة وحدة الضغط","Connects compatible Fluke 750P pressure modules; the module supplies the pressure range and sensing element.","تربط وحدات ضغط Fluke 750P المتوافقة؛ الوحدة هي التي تحدد مدى الضغط وعنصر القياس."),
+      T("HART and USB interfaces","واجهتا HART وUSB","Support HART communication and PC data transfer as described in the model manual.","تدعمان اتصال HART ونقل البيانات إلى الحاسوب وفق دليل الموديل.")
+    ],
+    "calibration-mc6":[
+      T("Colour touchscreen","شاشة لمس ملونة","Displays the selectable operating modes and guided measurement/calibration functions.","تعرض أوضاع التشغيل والوظائف الموجهة للقياس والمعايرة."),
+      T("Universal TC connectors","موصلات الثرموكبل العامة","Provide thermocouple measurement/simulation using the selected type and polarity.","توفر قياس ومحاكاة الثرموكبل وفق النوع والقطبية المختارين."),
+      T("RTD and resistance terminals","أطراف RTD والمقاومة","Support resistance measurement/simulation and RTD connections according to the port diagram.","تدعم قياس ومحاكاة المقاومة وتوصيلات RTD وفق مخطط المنافذ."),
+      T("Current and voltage terminals","أطراف التيار والجهد","Provide separate input/output functions; check the selected mode and terminal limits.","توفر وظائف إدخال وإخراج منفصلة؛ تحقق من الوضع وحدود الأطراف."),
+      T("Pressure module connections","توصيلات وحدات الضغط","Interface with the installed internal/external pressure modules; range is module-specific.","تتصل بوحدات الضغط الداخلية أو الخارجية المركبة؛ المدى خاص بالوحدة."),
+      T("Communicator interface and options","واجهة وخيارات الاتصال","Provides HART/FOUNDATION Fieldbus/PROFIBUS PA only when the corresponding options are installed.","توفر HART وFOUNDATION Fieldbus وPROFIBUS PA فقط عند تثبيت الخيارات المقابلة.")
+    ],
+    "calibration-dpi611":[
+      T("Touchscreen and task dashboard","شاشة اللمس ولوحة المهام","Selects pressure, electrical and documenting tasks shown by the installed software version.","تختار مهام الضغط والكهرباء والتوثيق المتاحة في إصدار البرنامج المركب."),
+      T("Pressure test port","منفذ اختبار الضغط","Connects the pressure source and device under test using a correctly rated compatible adapter.","يربط مصدر الضغط والجهاز تحت الاختبار بمحول متوافق وذي تصنيف مناسب."),
+      T("Pressure pump and selector","مضخة الضغط ومحدد التشغيل","Provide the internal pressure-generation path; operate only as described in K0571.","يوفران مسار توليد الضغط الداخلي؛ يستخدمان وفق تعليمات K0571 فقط."),
+      T("Volume adjuster","ضابط حجم الضغط","Allows fine pressure adjustment within the selected pressure-generation mode.","يسمح بضبط الضغط بدقة ضمن وضع التوليد المختار."),
+      T("Pressure release valve","صمام تحرير الضغط","Releases pressure through the specified path before disconnecting the test assembly.","يحرر الضغط عبر المسار المحدد قبل فصل مجموعة الاختبار."),
+      T("Electrical input/output terminals","أطراف الإدخال والإخراج الكهربائية","Connect mA and other supported electrical tasks using the labelled ports and the on-screen connection diagram.","تربط مهام mA والإشارات الكهربائية المدعومة عبر المنافذ المسماة ومخطط التوصيل الظاهر.")
     ]
   };
 
@@ -1269,11 +1293,20 @@
     ],
     "speed-m155":[
       {url:"https://cdn.radwell.com/productgoogleimages/e7b8805d85e74022b806cce1e9ffffde.jpg",alt:"Dynalco M155 magnetic pickup speed sensor",caption:"Reseller listing photograph identified as Dynalco M155; illustrative product image only. Confirm connector, dimensions and exact variant against the installed nameplate and manufacturer documentation.",source:"Radwell reseller listing",sourceUrl:"https://www.radwell.com/Buy/BARKSDALE/DYNALCO/M155",license:"Third-party reseller-hosted image; reuse/display terms not independently verified",kind:"specific-model"}
+    ],
+    "calibration-f754":[
+      {url:"https://static.grainger.com/rp/s/is/image/Grainger/F-754_01a_c__QDJG_v3",alt:"Fluke 754 Documenting Process Calibrator",caption:"Product photograph identified by a reseller as Fluke 754. Use it for visual identification only; confirm the instrument label and exact revision on the physical unit.",source:"Grainger reseller listing",sourceUrl:"https://www.grainger.com/product/FLUKE-Multifunction-Calibrator-Documenting-806NJ0",license:"Third-party reseller image; reuse/display rights not independently verified",kind:"specific-model"}
+    ],
+    "calibration-mc6":[
+      {url:"https://www.beamex.com/app/uploads/2022/11/mc6-straight-forward-v1-960x758.png",alt:"Beamex MC6 Advanced Field Calibrator and Communicator",caption:"Official Beamex MC6 product photograph. Connector arrangement and available options must be checked against the exact unit configuration.",source:"Beamex",sourceUrl:"https://www.beamex.com/us/calibrators/beamex-mc6/",license:"Manufacturer-hosted image; reuse subject to Beamex terms",kind:"specific-model"}
+    ],
+    "calibration-dpi611":[
+      {url:"https://www.nexinstrument.com/cdn-cgi/image/quality%3D100/assets/images/DPI611-13G.png",alt:"Druck DPI 611 handheld pressure calibrator",caption:"Reseller product photograph labelled DPI611-13G. Pressure range and pressure type must be read from the actual unit suffix and calibration certificate.",source:"Nex Instrument reseller listing",sourceUrl:"https://www.nexinstrument.com/DPI611-13G",license:"Third-party reseller image; reuse/display rights not independently verified",kind:"specific-model"}
     ]
   };
 
   const categoryName = {
-    pressure:["ضغط","Pressure"],temperature:["حرارة","Temperature"],level:["مستوى","Level"],flow:["تدفق","Flow"],analysis:["تحليل","Analysis"],switches:["مفاتيح وحساسات","Switches & sensors"],valves:["صمامات","Valves"],piping:["أنابيب وفلنجات","Piping & flanges"],mechanical:["معدات ميكانيكية","Mechanical equipment"],bolting:["مسامير وربط","Bolting"],automation:["تحكم وكهرباء","Automation & electrical"],speed:["سرعة وحساسات مغناطيسية","Speed & magnetic pickups"]
+    pressure:["ضغط","Pressure"],temperature:["حرارة","Temperature"],level:["مستوى","Level"],flow:["تدفق","Flow"],analysis:["تحليل","Analysis"],switches:["مفاتيح وحساسات","Switches & sensors"],valves:["صمامات","Valves"],piping:["أنابيب وفلنجات","Piping & flanges"],mechanical:["معدات ميكانيكية","Mechanical equipment"],bolting:["مسامير وربط","Bolting"],automation:["تحكم وكهرباء","Automation & electrical"],speed:["سرعة وحساسات مغناطيسية","Speed & magnetic pickups"],calibration:["معايرة وأجهزة اختبار","Calibration & test equipment"]
   };
 
   const comparisonNotes = {
@@ -1301,7 +1334,22 @@
     "switches-px-ind":[["Pepperl+Fuchs inductive sensors","https://www.pepperl-fuchs.com/global/en/classid_142.htm"]],
     "bolting-stud-b7":[["ASTM A193/A193M bolting material","https://store.astm.org/a0193_a0193m-26.html"],["ASTM A194/A194M nuts","https://store.astm.org/a0194_a0194m-26.html"]],
     "piping-flg-wn":[["ASME B16.5 flange standard","https://www.asme.org/codes-standards/find-codes-standards/b16-5-pipe-flanges-flanged-fittings-nps-1-2-nps-24-metric-inch-standard/2025"]],
-    "valves-cv-globe":[["ASME B16.34 valve standard","https://www.asme.org/codes-standards/find-codes-standards/b16-34-valves-flanged-threaded-welding-end"]]
+    "valves-cv-globe":[["ASME B16.34 valve standard","https://www.asme.org/codes-standards/find-codes-standards/b16-34-valves-flanged-threaded-welding-end"]],
+    "calibration-f754":[
+      ["Fluke 754 official product page and documentation","https://www.fluke.com/en-us/product/calibration-tools/multifunction-calibrators/fluke-754"],
+      ["Fluke 753/754 User Manual","https://assets.fluke.com/manuals/75x_____umeng0100.pdf"],
+      ["Fluke 754 HART Mode User Guide","https://assets.fluke.com/manuals/754hart_ugeng0000.pdf"]
+    ],
+    "calibration-mc6":[
+      ["Beamex MC6 official product page","https://www.beamex.com/us/calibrators/beamex-mc6/"],
+      ["Beamex MC6 technical specifications","https://www.beamex.com/calibrators/beamex-mc6/technical-specifications/"],
+      ["Beamex MC6 User Manual","https://www.beamex.com/app/uploads/2025/10/mc6-user-manualeng.pdf"]
+    ],
+    "calibration-dpi611":[
+      ["Druck DPI 611 official product page and resources","https://druck.com/product/dpi-611-handheld-pressure-calibrator/"],
+      ["Druck DPI 611 User Manual K0571","https://crane.bynder.com/asset/459b854a-2ed3-4a8a-a633-b92e43969a81/K0571-DPI611-User-Manual.pdf"],
+      ["Druck DPI 611 manufacturer support page","https://www.bakerhughes.com/druck/test-and-calibration-instrumentation/dpi-611"]
+    ]
   };
 
   const words = {
