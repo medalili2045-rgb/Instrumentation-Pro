@@ -1,5 +1,26 @@
 # Instrumentation Pro
 
+## Latest development update — equipment diagnostics and actuators (2027-01-02)
+
+This work extends the existing app in place; it does not replace its structure or conflate it with ALILI VAYRON.
+
+- Added bilingual device-owned diagnostic cases for pressure, DP, Bourdon pressure gauge, RTD, temperature transmitter, radar level, guided-wave radar, ultrasonic level, DP level, Coriolis flow, solenoid valve and Fluke 754.
+- Each new case carries symptom, causes, verification, corrective action, safety boundary, evidence scope and manufacturer references where available.
+- Added French field synonyms to improve search across Arabic, English and French terminology.
+- Added dedicated pneumatic, electric and hydraulic valve-actuator dossiers, including component/function descriptions, inspection, fault diagnosis, fail-action boundaries and safety notes for stored pneumatic/hydraulic/spring energy.
+- Added conceptual SVG functional schematics and sourced product photographs for Fisher 657, Rotork IQ3 and Bettis G-Series hydraulic actuator. Schematics are explicitly not manufacturer CAD or model-specific wiring drawings.
+- Device detail pages retain the equipment-centred structure: references and diagnostics appear inside the selected device record.
+- Updated the PWA offline cache to `instr-pro-v3.41.0`.
+
+### Latest verification
+- 143/143 Node tests pass; JavaScript syntax and PWA/offline asset checks pass.
+- Mobile browser smoke checks pass on the current branch head.
+- Android debug APK build is in progress on the latest branch head; no physical-device test or signed release APK is claimed.
+- PR [#25](https://github.com/medalili2045-rgb/Instrumentation-Pro/pull/25) is open, unmerged and undeployed.
+
+This is a verified expansion, not a claim that every one of the catalogue's model families now has a complete manufacturer-specific manual, terminal schedule, exploded drawing or field procedure. Exact model/order code, wiring, ratings, calibration and work instructions must still be matched to current manufacturer documentation and approved site drawings.
+
+
 **Current release: v1.8.0 — 2027-01-01**
 
 ## Development update — multi-family encyclopedia expansion (2027-01-02)
