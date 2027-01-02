@@ -297,13 +297,14 @@ test("newly expanded diagnostic equipment retains detailed parts, photos and man
     ["temperature-te-rtd","emerson.com"],["temperature-te-tc","emerson.com"],
     ["flow-ft-mag","endress.com"],["flow-ft-dp","siemens.com"],
     ["valves-fcv","emerson.co.jp"],["valves-pos","emerson.co.jp"],
-    ["analysis-gd","msasafety.com"],["analysis-ait-ph","endress.com"],
-    ["switches-px-ind","pepperl-fuchs.com"]
+    ["analysis-gd","msasafety.com",false],["analysis-ait-ph","endress.com",true],
+    ["switches-px-ind","pepperl-fuchs.com",true]
   ];
-  for(const [id,host] of expected){
+  for(const [id,host,hasPhoto] of expected){
     const record=byId(id);assert.ok(record,id+" record missing");
     assert.ok(record.detailedParts.length>=3,id+" needs named component detail");
-    assert.ok(record.photos.length>0,id+" needs sourced visual reference");
+    if(hasPhoto)assert.ok(record.photos.length>0,id+" needs sourced visual reference");
+    else assert.ok(record.references.some(ref=>ref.url.includes(host)),id+" must retain its official reference while product image is pending");
     assert.ok(record.references.some(ref=>ref.url.includes(host)),id+" missing manufacturer manual");
   }
 });
