@@ -39,7 +39,7 @@ test("industrial equipment expansion adds 23 unique family dossiers",()=>{
 test("each added equipment dossier has bilingual technical fields and five named functional parts",()=>{
  for(const id of ids){
   const r=byId(id);
-  assert.ok(["mechanical","automation"].includes(r.category),id+" has unexpected catalogue category");
+  assert.ok(["mechanical","automation","utilities","safety","workshop"].includes(r.category),id+" has unexpected catalogue category");
   assert.ok(r.name?.ar&&r.name?.en&&r.tag&&r.aliases?.length,id+" identity incomplete");
   assert.ok(r.manufacturers?.length&&r.models?.length,id+" brand/model discovery fields missing");
   assert.equal(r.evidenceScope,"family-reference");
@@ -62,6 +62,16 @@ test("each added equipment dossier has bilingual technical fields and five named
  }
 });
 
+test("utilities, safety and workshop records appear under their own home domains",()=>{
+ const config=require(path.join(root,"home-settings-config.js"));
+ const categories=Object.fromEntries(config.categories.map(item=>[item.id,item]));
+ assert.ok(categories.utilities.subcategories.some(item=>item[0]==="utilities"));
+ assert.ok(categories.safety.subcategories.some(item=>item[0]==="safety"));
+ assert.ok(categories["calibration-workshop"].subcategories.some(item=>item[0]==="workshop"));
+ assert.equal(byId("utilities-instrument-air-system").category,"utilities");
+ assert.equal(byId("safety-fire-gas-system").category,"safety");
+ assert.equal(byId("mechanical-lifting-hoist-crane").category,"workshop");
+});
 test("equipment relationships connect process, utilities, electrical drives and safety both ways",()=>{
  const pairs=[
   ["mechanical-compressor-screw","utilities-instrument-air-system"],
