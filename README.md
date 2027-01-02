@@ -247,7 +247,9 @@ These are general educational playbooks, not model-specific work instructions. N
 
 ## Model-scoped wiring reference — Rosemount 3051P (2027-01-02)
 
-- Added a clearly bounded Rosemount 3051P In-Line, 4–20 mA HART wiring note to the pressure-transmitter technical dossier.
-- The note records the exact terminal labels `pwr/comm+` and `pwr/comm−`, the `RL ≥ 250 Ω` HART-only condition, the TEST-terminal damage warning, unused conduit sealing, and the live-cover explosive-atmosphere warning.
+- Added a clearly bounded Rosemount 3051P In-Line model-specific supplement to the pressure-transmitter dossier, using Emerson Reference Manual 00809-0700-4001 (Rev AD, April 2024).
+- Added a labelled functional terminal-identification SVG for `PWR/COMM+`, `PWR/COMM−` and `TEST`; it explicitly is not the physical terminal-position drawing.
+- Added exact HART Option A terminal-voltage limits (10.5–42.4 Vdc; 16.6 V minimum with 250 Ω), total loop-load considerations, shield/drain grounding and moisture-protection notes, and separate sensor-trim versus analogue-output-trim decision logic.
+- The wiring note records the exact terminal labels, the `RL ≥ 250 Ω` HART-only condition, TEST-terminal damage warning, unused conduit sealing, and live-cover explosive-atmosphere warning.
 - Source: Emerson Reference Manual 00809-0700-4001, April 2024, Figure 4-6 and electrical-installation instructions: https://www.emerson.com/is/content/emerson/en/measurement-instrumentation/technical/products/pressure/documents/doc-rosemount-3051-00809-0700-4001.pdf
 - This is not generalized to other Rosemount 3051/3051S variants, output options or protocols. Exact order code and manual revision must be matched. An exact-model product photo and additional terminal variants remain pending.
