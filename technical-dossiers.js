@@ -284,6 +284,7 @@ const P={
 ["اختيار النسخة والمدى","Variant and range selection","اسم DPI 611 وحده لا يكفي لتحديد المدى. سجل suffix ورقم القطعة ونوع القياس ومدى الضغط وشهادة المعايرة قبل اعتماد قراءة أو إجراء معايرة.","DPI 611 alone does not identify the range. Record suffix, part number, measurement type, pressure range and calibration certificate before accepting a reading or performing calibration."],
 ["حدود الاستخدام والسلامة","Limits and safety","لا تتجاوز أقل تصنيف ضغط في السلسلة (المعاير/الخرطوم/المحول/الجهاز تحت الاختبار). حرر الضغط عبر المسار المحدد قبل الفصل، وافحص التسرب وثبات القراءة. لا تصفه كجهاز HART؛ دليل K0571 يصف مهام الضغط والكهرباء ولا يثبت اتصال HART.","Never exceed the lowest pressure rating in the chain (calibrator, hose, adapter or device under test). Release pressure through the specified path before disconnecting, and verify leakage and stability. Do not describe it as a HART communicator; the K0571 manual documents pressure/electrical tasks, not HART communication."]
 ]]
+};
 const D={
 "pressure-ps":[{
 symptom:{ar:"مفتاح الضغط لا يبدّل الحالة",en:"Pressure switch does not change state"},
