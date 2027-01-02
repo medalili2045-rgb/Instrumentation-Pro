@@ -253,3 +253,24 @@ These are general educational playbooks, not model-specific work instructions. N
 - The wiring note records the exact terminal labels, the `RL ≥ 250 Ω` HART-only condition, TEST-terminal damage warning, unused conduit sealing, and live-cover explosive-atmosphere warning.
 - Source: Emerson Reference Manual 00809-0700-4001, April 2024, Figure 4-6 and electrical-installation instructions: https://www.emerson.com/is/content/emerson/en/measurement-instrumentation/technical/products/pressure/documents/doc-rosemount-3051-00809-0700-4001.pdf
 - This is not generalized to other Rosemount 3051/3051S variants, output options or protocols. Exact order code and manual revision must be matched. An exact-model product photo and additional terminal variants remain pending.
+
+
+## Multi-category technical dossier and primary-source expansion — 2027-01-02
+
+- Audited the catalogue and dossier coverage: 134 unique catalogue records across 13 categories; 55 have specialist dossiers and 79 previously had no specialist profile.
+- Added a bilingual family-level field-guide fallback for every catalogue record without a specialist dossier. Each guide surfaces the existing record's operating principle, components, installation/inspection, fault patterns and safety boundary. These are explicitly labelled `FAMILY / FIELD GUIDE`, not exact-model instructions.
+- Family-level guides inherit only the existing catalogue record content; they do not invent model terminal layouts, calibration values, Ex/IP ratings, torque tables or manufacturer procedures.
+- Added a searchable dossier-index fallback for those family records so their technical descriptions can be found in the app's technical search.
+- Added a cross-category primary-source register with 31 manufacturer and standards-publisher references covering pressure, temperature, level, flow, analysis, switches, valves/positioners, automation, calibration, mechanical equipment, piping and bolting.
+- Newly indexed sources include Emerson Rosemount 2051/3051S/5408 and 5081 documents; Endress+Hauser product overview; Siemens process instrumentation and SIPART PS2 documents; Fisher 657 actuator and FIELDVUE DVC2000 manuals; ABB TZIDC; Fluke 744; Beamex MC6; API 610 and API publications; ASME B16.5/B16.20; ASTM A193/A194/A320/F3125 publisher pages.
+- Standards-publisher catalogue pages are source metadata, not free copies of controlled standards. No paid standard or service was purchased.
+- Firecrawl credit balance was checked; no credit-consuming Firecrawl search/scrape or Exa Agent run was started. Exa web search was used for source discovery. Notion records the current scope and checkpoint.
+- Updated PWA cache version to `instr-pro-v3.30.0`.
+
+### Verification checkpoint
+
+- Latest development head: `43084edf18fb1ba18f95c23136dd80803ffe7dc4`.
+- GitHub Actions validation run [53235001327](https://github.com/medalili2045-rgb/Instrumentation-Pro/actions/runs/53235001327): 125 tests passed, 0 failed; JavaScript syntax, PWA manifest, offline assets and Android web-bundle inputs passed.
+- Android Debug APK run [53235001321](https://github.com/medalili2045-rgb/Instrumentation-Pro/actions/runs/53235001321) is still in progress at this checkpoint.
+- PR [#22](https://github.com/medalili2045-rgb/Instrumentation-Pro/pull/22) remains open and unmerged into `main`.
+- Physical handset testing, release signing and production deployment remain outstanding.
