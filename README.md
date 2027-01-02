@@ -2,6 +2,15 @@
 
 **Current release: v1.8.0 — 2027-01-01**
 
+## Development update — Dynalco M155 model record
+
+- Added a bilingual catalogue record for the Dynalco M155 passive variable-reluctance magnetic pickup, including its use as a low-drag flowmeter pickup, two-pin variant identification, component descriptions, signal behaviour, safe checks and linked fault cases.
+- Added a reseller-hosted product photograph with an explicit third-party source/rights caveat; it is illustrative and must be checked against the installed nameplate.
+- Added the official Barksdale Dynalco magnetic-pickup selection guide and the M155 product listing as references. The official guide classifies M155 as a high-sensitivity pickup in the >300 RPM minimum-speed category; this is not a universal guaranteed operating threshold.
+- Integrated the specialist dossier renderer into catalogue detail pages so model-linked technical sections are actually displayed, not only counted in the coverage indicator.
+- Service Worker cache advanced to `instr-pro-v3.22.0` so returning PWA users can receive the updated scripts.
+- Validation remains pending until the branch's GitHub Actions run is observed; no successful run is claimed here.
+
 ## Release v1.8.0 — visual technical records and comparison layer
 
 - Added an enrichment layer to the 127-record catalogue: generated identification diagrams, simplified instrument/function marks, named component cards, component functions, related-device navigation, and focused comparison notes for key instrument families.
