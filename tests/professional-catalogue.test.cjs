@@ -382,9 +382,9 @@ test("valve, piping, mechanical and bolting Arabic references are complete", () 
 });
 
 
-test("all 134 catalogue records have full Arabic technical base fields", () => {
+test("all 161 catalogue records have full Arabic technical base fields", () => {
   const layer=sandbox.window.InstrumentationArabicTechnicalContent;
-  assert.equal(records.length,134);
+  assert.equal(records.length,161);
   assert.equal(layer.translatedRecordCount,records.length);
   assert.equal(new Set(layer.recordIds).size,records.length);
   for(const record of records) {
@@ -545,7 +545,7 @@ test("catalogue detail modal uses one technical dossier renderer",()=>{
 
 test("all catalogue records receive a visible specialist or family-level dossier, not an empty fallback",()=>{
   const dossiers=sandbox.window.InstrumentationTechnicalDossiers;
-  assert.equal(records.length,134);
+  assert.equal(records.length,161);
   const without=[];
   for(const record of records){
     const html=dossiers.render(record,"en");
