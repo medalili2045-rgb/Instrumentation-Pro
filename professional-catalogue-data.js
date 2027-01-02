@@ -451,7 +451,7 @@
       {label:"ASTM A193/A193M-26 — official alloy/stainless bolting specification page; verify grade and order requirements against purchased controlled edition",url:"https://store.astm.org/a0193_a0193m-26.html",sourceKind:"standards-publisher-catalogue"},
       {label:"ASTM A194/A194M-26 — official high-pressure/high-temperature nut specification page",url:"https://store.astm.org/a0194_a0194m-26.html",sourceKind:"standards-publisher-catalogue"},
       {label:"ASTM A320/A320M-26 — official low-temperature bolting specification page",url:"https://store.astm.org/a0320_a0320m-26.html",sourceKind:"standards-publisher-catalogue"},
-      {label:"ASTM F3125/F3125M-26 — official high-strength structural bolt specification page",url:"https://store.astm.org/f3125_f3125m-25.html",sourceKind:"standards-publisher-catalogue"}
+      {label:"ASTM F3125/F3125M-25 — official historical edition page; check the active edition before procurement",url:"https://store.astm.org/f3125_f3125m-25.html",sourceKind:"standards-publisher-catalogue"}
     ]
   };
   const exactModelSourceRegister = {
