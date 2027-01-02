@@ -41,7 +41,7 @@ const search = sandbox.window.InstrumentationCatalogueSearch;
 
 test("expanded catalogue has broad industrial coverage", () => {
   assert.ok(records.length >= 80, "catalogue should contain at least 80 records");
-  for (const category of ["pressure","temperature","level","flow","analysis","switches","valves","piping","mechanical","bolting","automation","speed"]) {
+  for (const category of ["pressure","temperature","level","flow","analysis","switches","valves","piping","mechanical","bolting","automation","speed","calibration"]) {
     assert.ok(records.some(record => record.category === category), "missing category: " + category);
   }
 });
@@ -255,6 +255,17 @@ test("Dynalco M155 has a sourced reseller photo and model-linked bilingual compo
   assert.ok(record.references.some(item=>item.url.includes("barksdale.com")));
 });
 
+test("calibration tool catalogue contains three source-linked model records",()=>{
+  for(const [id,host] of [["calibration-f754","fluke.com"],["calibration-mc6","beamex.com"],["calibration-dpi611","druck.com"]]){
+    const r=records.find(x=>x.id===id);assert.ok(r,id+" missing");
+    assert.equal(r.category,"calibration");
+    assert.ok(r.models.length>0);
+    assert.ok(r.references.some(ref=>ref.url.includes(host)),id+" missing manufacturer source");
+    assert.ok(r.detailedParts.length>=6,id+" missing component detail");
+    assert.ok(r.photos.some(photo=>photo.kind==="specific-model"),id+" missing model image");
+  }
+});
+
 test("catalogue keeps exact order-code selection explicit instead of inventing full order codes", () => {
   for (const record of records) {
     assert.deepEqual(Array.from(record.orderCodes), [], "unverified full order codes must stay empty: " + record.id);
@@ -276,7 +287,7 @@ test("priority records load reviewed Arabic technical explanations without chang
     "temperature-te-rtd","temperature-te-tc","level-lt-radar","level-lt-dp",
     "flow-ft-mag","flow-ft-coriolis","flow-fe-orifice","analysis-gd",
     "switches-px-ind","valves-fcv","valves-pos","bolting-stud-b7",
-    "piping-flange-joint","automation-plc","automation-dcs","automation-hart","speed-m155"
+    "piping-flange-joint","automation-plc","automation-dcs","automation-hart","speed-m155","calibration-f754","calibration-mc6","calibration-dpi611"
   ]) {
     const record=records.find(item=>item.id===id);
     assert.ok(record, "missing priority record "+id);
@@ -330,9 +341,9 @@ test("valve, piping, mechanical and bolting Arabic references are complete", () 
 });
 
 
-test("all 128 catalogue records have full Arabic technical base fields", () => {
+test("all 131 catalogue records have full Arabic technical base fields", () => {
   const layer=sandbox.window.InstrumentationArabicTechnicalContent;
-  assert.equal(records.length,128);
+  assert.equal(records.length,131);
   assert.equal(layer.translatedRecordCount,records.length);
   assert.equal(new Set(layer.recordIds).size,records.length);
   for(const record of records) {
