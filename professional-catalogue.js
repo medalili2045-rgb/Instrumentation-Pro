@@ -9,6 +9,7 @@
     level:{ar:"المستوى",en:"Level"},
     flow:{ar:"التدفق",en:"Flow"},
     speed:{ar:"السرعة والحساسات المغناطيسية",en:"Speed & magnetic pickups"},
+    calibration:{ar:"أجهزة المعايرة والاختبار",en:"Calibration & test equipment"},
     analysis:{ar:"التحليل وكشف الغاز",en:"Analysis & gas detection"},
     switches:{ar:"المفاتيح والحساسات",en:"Switches & sensors"},
     valves:{ar:"الصمامات والمشغلات",en:"Valves & actuators"},
