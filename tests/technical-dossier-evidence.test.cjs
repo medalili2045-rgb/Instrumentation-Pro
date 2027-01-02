@@ -34,8 +34,8 @@ test("specialist profile is distinguished from a family fallback", () => {
     photos: [],
     references: []
   }, "ar");
-  assert.match(html, /ملف متخصص/);
   assert.match(html, /مثال موديل محدد/);
+  assert.doesNotMatch(html, /دليل عائلي/);
 });
 
 test("family dossier explicitly retains family-level wording", () => {
