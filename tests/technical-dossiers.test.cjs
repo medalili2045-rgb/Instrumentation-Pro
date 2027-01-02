@@ -217,14 +217,12 @@ test("previously uncovered core families now have bilingual diagnostics with man
    if(item.sources?.length)for(const ref of item.sources)assert.match(ref.url,/^https:\/\//);
   }
   const sourced=cases.filter(item=>item.sources?.length);assert.ok(sourced.length>0,id+" sourced diagnostic case missing");
-  }
   const html=api.render({id},"en");assert.match(html,/Diagnostic cases/);assert.match(html,/Manufacturer references/);assert.match(api.searchText(id),/sources/);
  }
  assert.match(api.searchText("pressure-pt"),/Plugged Impulse Line/);
  assert.match(api.searchText("level-lt-ult"),/Confidence Threshold/);
  assert.match(api.searchText("calibration-f754"),/HART Mode/);
 });
-
 test("new diagnostic families are discoverable through French field synonyms",()=>{
  const checks={"pressure-pt":"transmetteur de pression","pressure-pdt":"pression différentielle","pressure-pg":"manomètre bourdon","temperature-te-rtd":"Pt100","temperature-tt":"transmetteur température","level-lt-radar":"courbe écho","level-lt-gwr":"radar guidé","level-lt-ult":"perte écho LOE","level-lt-dp":"wet leg","flow-ft-coriolis":"débitmètre coriolis","valves-cv-sol":"électrovanne","calibration-f754":"calibrateur Fluke 754"};
  for(const [id,term] of Object.entries(checks))assert.ok(api.searchText(id).toLowerCase().includes(term.toLowerCase()),id+" missing French search alias "+term);
