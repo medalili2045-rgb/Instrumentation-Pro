@@ -22,12 +22,12 @@ test("settings preferences are safe, bounded and default to the agreed field-rea
   const config = require(configPath);
   assert.equal(config.defaults.theme, "dark");
   assert.equal(config.defaults.language, "ar");
-  assert.equal(config.defaults.units, "metric");
+  assert.equal(config.defaults.units, "metric");\n  assert.equal(config.defaults.searchPriority, "tags");
   assert.equal(config.normalizePreferences({ theme: "unknown", language: "xx", units: "other", fontScale: 9 }).theme, "dark");
   const normalized = config.normalizePreferences({ theme: "field", language: "en", units: "imperial", fontScale: 9, voiceRate: 0.1 });
   assert.equal(normalized.theme, "field");
   assert.equal(normalized.language, "en");
   assert.equal(normalized.units, "imperial");
   assert.equal(normalized.fontScale, 1.25);
-  assert.equal(normalized.voiceRate, 0.7);
+  assert.equal(normalized.voiceRate, 0.7);\n  assert.equal(config.normalizePreferences({searchPriority:"names"}).searchPriority, "names");\n  assert.equal(config.normalizePreferences({searchPriority:"invalid"}).searchPriority, "tags");
 });
