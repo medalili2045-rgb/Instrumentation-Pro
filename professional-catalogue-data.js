@@ -283,5 +283,23 @@
     ]
   };
   for (const record of entries) record.references.push(...(extendedDiagnosticManuals[record.id] || []));
+  const analyzerManuals = {
+    "analysis-ait-do":[
+      {label:"Endress+Hauser Oxymax COS61D — official operating instructions, troubleshooting and maintenance",url:"https://bdih-download.endress.com/file/005056A5E3831EEC978414A3E5ADDDCA/BA00460CEN_1721-00.pdf"},
+      {label:"Endress+Hauser Oxymax COS61D — official product support and downloads",url:"https://www.endress.com/en/support-overview/contact-support/support-oxymax-cos61d"}
+    ],
+    "analysis-ait-orp":[
+      {label:"Endress+Hauser Memosens CPS12E — official ORP sensor product specifications",url:"https://www.endress.com/en/field-instruments-overview/liquid-analysis-product-overview/ORP-digital-sensor-CPS12E"},
+      {label:"Endress+Hauser CPS12E — official product support and order-code downloads",url:"https://www.endress.com/en/support-overview/contact-support/support-memosens-cps12e"}
+    ],
+    "analysis-ait-o2":[
+      {label:"Siemens SIPROCESS GA700 OXYMAT 7 — official operating instructions, faults and reference gas",url:"https://cache.industry.siemens.com/dl/files/654/109811654/att_1106842/v1/A5E35640463-07_GA700_FG_EN_en-US.pdf"},
+      {label:"Siemens SIPROCESS GA700 OXYMAT 7 — official PDM message list",url:"https://cache.industry.siemens.com/dl/files/843/69268843/att_76158/v1/A5E31930531-01_SIPROCESS_GA700_PDM_BHB_en.pdf"}
+    ],
+    "analysis-ait-gas":[
+      {label:"Siemens ULTRAMAT 23 — official operating instructions, fault log and troubleshooting",url:"https://cache.industry.siemens.com/dl/files/244/109814244/att_1118227/v1/A5E37100388_012_U23_OI_EN_en-US.pdf"}
+    ]
+  };
+  for (const record of entries) record.references.push(...(analyzerManuals[record.id] || []));
   window.InstrumentationProfessionalCatalogue = entries;
 })();
