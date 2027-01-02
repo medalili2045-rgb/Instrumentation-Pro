@@ -148,10 +148,22 @@
     return score;
   }
 
-  window.InstrumentationCatalogueSearch = {normalize, scoreRecord, buildIndex};
+  window.InstrumentationCatalogueSearch = {normalize, scoreRecord, buildIndex, searchRecords, searchPriorityBonus};
   const state={query:"",category:"all",selected:null,records:[]};
+  function searchPriorityBonus(record,query,priority) {
+    const q=normalize(query);
+    if(!q)return 0;
+    const tagMatch=normalize(record?.tag).includes(q);
+    const nameMatch=normalize([record?.name?.ar,record?.name?.en].join(" ")).includes(q);
+    return priority==="names"?(nameMatch?18:0):(tagMatch?18:0);
+  }
   function searchRecords(query, category) {
-    return state.records.map(record=>({record,score:scoreRecord(record,query)}))
+    const q=normalize(query);
+    const sourceRecords=state.records.length?state.records:buildIndex();
+    if(!q) return category==="all"?[]:sourceRecords.filter(record=>record.category===category);
+    let priority="tags";
+    try { priority=JSON.parse(window.localStorage?.getItem("ip.home-settings.v1")||"{}").searchPriority==="names"?"names":"tags"; } catch (_) {}
+    return sourceRecords.map(record=>({record,score:scoreRecord(record,query)+searchPriorityBonus(record,query,priority)}))
       .filter(x=>x.score>0 && (category==="all" || x.record.category===category))
       .sort((a,b)=>b.score-a.score || String(a.record.name?.en).localeCompare(String(b.record.name?.en)))
       .map(x=>x.record);

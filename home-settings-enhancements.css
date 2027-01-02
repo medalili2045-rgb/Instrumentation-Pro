@@ -1,0 +1,80 @@
+/* Instrumentation Pro — home and settings refinement */
+body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+#nav{display:none!important}
+body[data-ip-active-view="home"] .hero{display:block}
+body:not([data-ip-active-view="home"]) .hero{display:none}
+header .head-actions{gap:8px}
+.ip-settings-button{width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--cyan);font-size:17px;cursor:pointer}
+#home .ip-home-legacy-tiles{display:none!important}
+.ip-home-categories{margin:4px 0 24px}
+.ip-home-section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:14px 0}
+.ip-home-section-heading small{display:block;color:var(--cyan);font-size:9px;letter-spacing:1.3px}
+.ip-home-section-heading h3{margin:4px 0;font-size:19px}
+.ip-home-section-heading p{margin:3px 0 0;color:var(--muted);font-size:12px;line-height:1.7}
+.ip-home-count{font-size:10px;color:var(--muted);border:1px solid var(--line);padding:5px 8px;border-radius:30px;white-space:nowrap}
+.ip-category-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ip-category-card{min-width:0;min-height:92px;display:flex;align-items:center;gap:10px;padding:13px;text-align:start;border:1px solid var(--line);border-radius:13px;background:linear-gradient(145deg,#142b3b,#0a1722);color:var(--text);cursor:pointer;transition:border-color .16s ease,transform .16s ease}
+.ip-category-card:hover,.ip-category-card:focus-visible{border-color:var(--cyan);transform:translateY(-1px);outline:none}
+.ip-category-icon{width:35px;height:35px;flex:0 0 35px;display:grid;place-items:center;border-radius:10px;background:#17394a;color:#9ceaf0;font-size:18px}
+.ip-category-copy{min-width:0;display:grid;gap:5px}
+.ip-category-copy strong{font-size:12px;line-height:1.5}
+.ip-category-copy small{font-size:10px;line-height:1.55;color:var(--muted)}
+.ip-category-arrow{margin-inline-start:auto;color:var(--cyan);font-size:18px}
+.ip-quick-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:18px 0}
+.ip-quick-actions button{min-width:0;min-height:78px;display:grid;justify-items:center;align-content:center;gap:7px;padding:9px 5px;border:1px solid var(--line);border-radius:11px;background:#0c1c28;color:var(--text);font:inherit;cursor:pointer}
+.ip-quick-actions b{font-size:19px;color:var(--cyan)}
+.ip-quick-actions span{font-size:10px;text-align:center;line-height:1.4}
+.ip-recent-block{margin-top:20px;padding-top:13px;border-top:1px solid var(--line)}
+.ip-recent-list,.ip-recent-searches{display:flex;gap:8px;overflow-x:auto;padding:3px 0 8px}
+.ip-recent-list button,.ip-recent-searches button{flex:0 0 auto;max-width:220px;display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:#102331;color:var(--text);font:inherit;font-size:11px;cursor:pointer}
+.ip-recent-list button b{color:var(--cyan)}
+.ip-recent-list button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ip-text-action{border:0;background:none;color:var(--cyan);font:inherit;font-size:11px;cursor:pointer}
+.ip-empty-note{margin:4px 0;color:var(--muted);font-size:11px}
+.ip-more-tools{width:100%;display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding:12px 14px;border:1px solid #315266;border-radius:10px;background:#102838;color:var(--text);font:inherit;font-size:12px;cursor:pointer}
+.ip-more-tools span:last-child{color:var(--cyan);font-size:18px}
+.ip-bottom-nav{position:fixed;z-index:50;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));background:#07131df2;border-top:1px solid #294354;backdrop-filter:blur(14px)}
+.ip-bottom-nav button{min-width:0;min-height:48px;display:grid;justify-items:center;gap:3px;padding:4px 2px;border:0;border-radius:8px;background:transparent;color:#8da1af;font:inherit;cursor:pointer}
+.ip-bottom-nav button b{font-size:18px;font-weight:500;line-height:1.2}
+.ip-bottom-nav button span{font-size:10px}
+.ip-bottom-nav button.is-active{color:#7ee4ed;background:#12303e}
+.ip-dialog{width:min(92vw,470px);max-height:82vh;padding:16px;border:1px solid #315266;border-radius:16px;background:#0c1c28;color:var(--text)}
+.ip-dialog::backdrop{background:#0009;backdrop-filter:blur(3px)}
+.ip-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.ip-dialog-head strong{font-size:16px}
+.ip-dialog-head button{width:32px;height:32px;border:1px solid var(--line);border-radius:8px;background:#132a39;color:var(--text);font-size:20px}
+.ip-dialog-hint{color:var(--muted);font-size:12px}
+.ip-subcategory-list,.ip-tools-grid{display:grid;gap:8px}
+.ip-subcategory-list button,.ip-tools-grid button{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid var(--line);border-radius:9px;background:#102636;color:var(--text);text-align:start;font:inherit;cursor:pointer}
+.ip-subcategory-list button small,.ip-tools-grid button small{color:var(--muted);font-size:10px}
+.ip-settings-extra{display:grid;gap:12px;margin-top:16px}
+.ip-settings-group{padding:14px;border:1px solid var(--line);border-radius:12px;background:#0d1d29}
+.ip-settings-group-title{display:grid;gap:4px;margin-bottom:11px}
+.ip-settings-group-title b{font-size:13px}
+.ip-settings-group-title small,.ip-settings-note{color:var(--muted);font-size:11px;line-height:1.7}
+.ip-settings-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ip-settings-fields label{display:grid;gap:6px;color:var(--muted);font-size:11px}
+.ip-settings-fields select{width:100%;min-width:0;padding:10px;border:1px solid var(--line);border-radius:8px;background:#081722;color:var(--text);font:inherit}
+.ip-setting-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0}
+.ip-setting-row span{display:grid;gap:4px}
+.ip-setting-row b{font-size:12px}
+.ip-setting-row small{font-size:10px;color:var(--muted);line-height:1.5}
+.ip-setting-row input{width:20px;height:20px;accent-color:#43c5d4}.ip-setting-row select{min-width:118px;max-width:48%;padding:9px;border:1px solid var(--line);border-radius:8px;background:#081722;color:var(--text);font:inherit;font-size:11px}.ip-secondary-action{min-height:40px}
+.ip-settings-note{margin:8px 0 0;padding:9px;border-inline-start:3px solid var(--cyan);background:#112b39;border-radius:6px}
+.ip-offline-status{display:inline-flex;margin:0 0 10px;padding:6px 9px;border:1px solid var(--line);border-radius:20px;color:var(--cyan);font-size:11px}
+.ip-secondary-action,.ip-settings-footer button{padding:9px 11px;border:1px solid #36576a;border-radius:8px;background:#143144;color:var(--text);font:inherit;font-size:11px;cursor:pointer}
+.ip-settings-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--muted);font-size:10px}
+html[data-ip-theme="light"] body{background:#f2f5f7!important;color:#17222b!important}
+html[data-ip-theme="light"] header,html[data-ip-theme="light"] .ip-bottom-nav{background:#fff!important;color:#17222b!important;border-color:#cbd5dc!important}
+html[data-ip-theme="light"] .ip-category-card,html[data-ip-theme="light"] .ip-quick-actions button,html[data-ip-theme="light"] .ip-recent-list button,html[data-ip-theme="light"] .ip-recent-searches button,html[data-ip-theme="light"] .ip-settings-group,html[data-ip-theme="light"] .ip-dialog,html[data-ip-theme="light"] .ip-subcategory-list button,html[data-ip-theme="light"] .ip-tools-grid button{background:#fff!important;color:#17222b!important;border-color:#cbd5dc!important}
+html[data-ip-theme="light"] .ip-category-icon{background:#e3f4f6;color:#087f8c}
+html[data-ip-theme="light"] .ip-settings-fields select{background:#f7fafb;color:#17222b;border-color:#cbd5dc}
+html[data-ip-theme="field"] body{background:#000!important;color:#fff!important}
+html[data-ip-theme="field"] .ip-category-card,html[data-ip-theme="field"] .ip-quick-actions button,html[data-ip-theme="field"] .ip-settings-group,html[data-ip-theme="field"] .ip-dialog,html[data-ip-theme="field"] .ip-subcategory-list button,html[data-ip-theme="field"] .ip-tools-grid button{background:#080808!important;color:#fff!important;border:2px solid #fff!important}
+html[data-ip-theme="field"] .ip-category-icon,html[data-ip-theme="field"] .ip-bottom-nav button.is-active{background:#222!important;color:#ffe600!important}
+html[data-ip-theme="field"] .ip-category-arrow,html[data-ip-theme="field"] .ip-quick-actions b{color:#ffe600!important}
+html[data-ip-theme="field"] .ip-bottom-nav{background:#000!important;border-top:2px solid #fff!important}
+html[data-ip-theme="field"] .ip-category-copy small,html[data-ip-theme="field"] .ip-settings-group-title small,html[data-ip-theme="field"] .ip-setting-row small{color:#eee!important}
+@media(max-width:760px){.ip-category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ip-category-card{min-height:100px;padding:10px;gap:8px}.ip-category-copy strong{font-size:11px}.ip-category-copy small{font-size:9px}.ip-quick-actions{grid-template-columns:repeat(2,minmax(0,1fr))}.ip-quick-actions button{min-height:68px}.ip-settings-fields{grid-template-columns:1fr}.ip-home-section-heading h3{font-size:17px}}
+@media(max-width:360px){main{padding-inline:10px}.ip-category-grid{gap:7px}.ip-category-card{padding:8px;min-height:92px}.ip-category-icon{width:30px;height:30px;flex-basis:30px}.ip-category-copy strong{font-size:10px}.ip-category-copy small{font-size:9px}.ip-bottom-nav{padding-inline:4px}}
+@media(prefers-reduced-motion:reduce){.ip-category-card{transition:none;transform:none}}

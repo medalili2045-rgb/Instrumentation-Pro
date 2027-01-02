@@ -1450,7 +1450,7 @@
     if(detailed[record.id]) return detailed[record.id].map((p,i)=>({...p,number:i+1,verifiedArabic:true}));
     return String(record.components||"").split(";").map(x=>x.trim()).filter(Boolean).slice(0,12).map((en,i)=>{
       const m=partNames[clean(en)]||partNames[clean(en.replace(/\.$/,""))];
-      return {number:i+1,en,ar:m?.[0]||"",functionEn:m?.[1]||"",functionAr:"",verifiedArabic:!!m};
+      return {number:i+1,en,ar:m?.[0]||fallbackArabicPart(en,record.category),functionEn:m?.[1]||"",functionAr:"",verifiedArabic:!!m,arabicLabelSource:m?"curated":"family-term-map"};
     });
   }
   function kindOf(r){
@@ -1495,10 +1495,22 @@
     }
     return '<svg viewBox="0 0 230 118" role="img" aria-label="Equipment reference block"><rect x="48" y="20" width="134" height="76" rx="12" fill="#102b40" stroke="#75dce5" stroke-width="3"/><text x="115" y="62" font-size="16" font-weight="700" text-anchor="middle" fill="#f2f7f9">'+tag+'</text><text x="115" y="111" text-anchor="middle" fill="#9eb4c1" font-size="9">EQUIPMENT REFERENCE</text></svg>';
   }
+  function fallbackArabicPart(en,category){
+    const value=String(en||"").toLowerCase();
+    const rules=[
+      [/o[- ]?ring/,"حلقة O-Ring"],[/ferrule/,"حلقة الضغط Ferrule"],[/thread|pitch|tapered|parallel/,"القلاوظ وخطوته"],[/male.*female|female.*male/,"الأطراف الذكرية والأنثوية"],[/male|female/,"طرف التوصيل الذكري أو الأنثوي"],[/outside diameter|\bod\b/,"القطر الخارجي OD"],[/inside diameter|\bid\b/,"القطر الداخلي ID"],[/wall thickness|schedule/,"سماكة الجدار والجدول"],[/sealant|sealing|gasket|washer/,"عنصر الإحكام"],[/adapter/,"المهايئ"],[/bushing/,"الجلبة"],[/bulkhead|panel/,"وصلة العبور عبر اللوحة"],[/union/,"وصلة يونيون"],[/coupling/,"وصلة كوبلن"],[/nipple/,"وصلة نيبل"],[/plug/,"السدادة"],[/cap/,"الغطاء"],[/flange/,"الفلنجة"],[/elbow/,"الكوع"],[/tee/,"وصلة تي"],[/reducer/,"المخفض"],[/cross/,"وصلة صليبية"],[/branch|olet/,"وصلة التفريع"],[/pipe/,"الأنبوب"],[/tube/,"التيوب"],[/bolt|stud/,"مسمار الربط"],[/nut/,"الصامولة"],[/pin/,"الدبوس"],[/key/,"المفتاح"],[/circlip|snap ring|retaining ring/,"حلقة التثبيت"],[/spring/,"النابض"],[/rivet/,"البرشام"],[/bearing/,"المحمل"],[/shaft/,"العمود"],[/gear/,"الترس"],[/rotor/,"الدوار"],[/cylinder/,"الأسطوانة"],[/filter/,"المرشح"],[/regulator/,"المنظم"],[/pump/,"المضخة"],[/accumulator/,"المراكم"],[/reservoir/,"الخزان"],[/valve/,"الصمام"],[/motor/,"المحرك"],[/body/,"الجسم"],[/seat/,"مقعد الإحكام"],[/port/,"المنفذ"],[/coil/,"الملف"],[/diaphragm/,"الغشاء"],[/seal/,"مانع التسرب"],[/material|coating/,"المادة والطلاء"],[/pressure/,"جزء مرتبط بالضغط"],[/air/,"مجموعة الهواء"],[/hydraulic/,"المجموعة الهيدروليكية"],[/pneumatic/,"المجموعة الهوائية"]
+    ];
+    const found=rules.find(([pattern])=>pattern.test(value));
+    if(found)return found[1];
+    if(category==="piping")return "مكوّن من مجموعة الأنابيب والوصلات";
+    if(category==="bolting")return "عنصر تثبيت ميكانيكي";
+    if(category==="mechanical")return "مكوّن من المعدة الميكانيكية";
+    return "مكوّن من المجموعة الصناعية";
+  }
   function enrich(r){
     const sourceParts=detailed[r.id]||String(r.components||"").split(";").map(x=>x.trim()).filter(Boolean).slice(0,12).map((en,i)=>{
       const m=partNames[clean(en)]||partNames[clean(en.replace(/\.$/,""))];
-      return {number:i+1,en,ar:m?.[0]||"",functionEn:m?.[1]||"",functionAr:"",verifiedArabic:!!m};
+      return {number:i+1,en,ar:m?.[0]||fallbackArabicPart(en,r.category),functionEn:m?.[1]||"",functionAr:"",verifiedArabic:!!m,arabicLabelSource:m?"curated":"family-term-map"};
     });
     // Manufacturer image records embedded in the source list are images, not physical components.
     const inlinePhotos=sourceParts.filter(part=>part&&typeof part==="object"&&typeof part.url==="string");

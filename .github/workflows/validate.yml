@@ -1,7 +1,7 @@
 name: Validate Instrumentation Pro
 on:
   push:
-    branches: [main, field-lab-expansion, 'research-field-guides-*', visual-online-library, 'field-diagnostic-expansion-*']
+    branches: [main, field-lab-expansion, 'research-field-guides-*', visual-online-library, 'field-diagnostic-expansion-*', 'home-settings-ia-*']
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -28,11 +28,14 @@ jobs:
           node --check visual-library.js
           node --check engineering-visuals.js
           node --check professional-catalogue-data.js
+          node --check professional-catalogue-coverage.js
           node --check professional-enrichment.js
           node --check professional-arabic-enrichment.js
           node --check professional-catalogue.js
           node --check technical-dossiers.js
           node --check transmitter-center.js
+          node --check home-settings-config.js
+          node --check home-settings-enhancements.js
           node --check global-search-core.js
           node --check global-search.js
           node --check sw.js
@@ -65,6 +68,7 @@ jobs:
             './field-workpack-core.js',
             './field-workpack.js',
             './professional-catalogue-data.js',
+            './professional-catalogue-coverage.js',
             './professional-enrichment.js',
             './professional-arabic-enrichment.js',
             './professional-catalogue.js',
@@ -74,7 +78,10 @@ jobs:
             './technical-dossiers.js',
             './technical-dossiers.css',
             './transmitter-center.js',
-            './transmitter-center.css'
+            './transmitter-center.css',
+            './home-settings-config.js',
+            './home-settings-enhancements.js',
+            './home-settings-enhancements.css'
           ];
           const pngSignature = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
           for (const [file, size] of [['icon-192.png', 192], ['icon-512.png', 512]]) {
