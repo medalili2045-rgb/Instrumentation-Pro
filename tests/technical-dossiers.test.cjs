@@ -262,7 +262,7 @@ test("six selected device dossiers embed accessible detailed bilingual technical
     const drawing=p[4].find(section=>section[4]&&section[4].includes("<svg"));
     assert.ok(drawing,id+" inline drawing missing");
     assert.ok(drawing[0]&&drawing[1]&&drawing[2]&&drawing[3],id+" drawing notes must be bilingual");
-    assert.match(drawing[4],/<title>/);assert.match(drawing[4],/<desc>/);assert.match(drawing[4],/role="img"/);
+    assert.match(drawing[4],/<title(?:\\s|>)/);assert.match(drawing[4],/<desc(?:\\s|>)/);assert.match(drawing[4],/role="img"/);
     const html=api.render({id}, "en");
     assert.match(html,/tech-dossier-model-diagram/);
     assert.ok(html.includes(drawing[4]),id+" diagram must render inside its own dossier");
