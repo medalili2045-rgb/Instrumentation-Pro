@@ -229,7 +229,7 @@ test("new diagnostic families are discoverable through French field synonyms",()
 });
 
 test("pneumatic, electric and hydraulic actuators have dedicated bilingual dossiers and diagnostics",()=>{
- for(const id of ["valves-aov","valves-mov","valves-act-hyd"]){
+ for(const id of ["valves-aov","valves-mov","hydraulic-valve-actuator"]){
   const p=api.get(id);assert.ok(p,id+" specialist dossier missing");assert.ok(p[0]&&p[1]&&p[2]&&p[3]);assert.ok(p[4].length>=5);
   for(const section of p[4])assert.ok(section[0]&&section[1]&&section[2]&&section[3]);
   const cases=api.getDiagnostics(id);assert.ok(cases.length>0,id+" diagnostic case missing");
@@ -237,7 +237,7 @@ test("pneumatic, electric and hydraulic actuators have dedicated bilingual dossi
   assert.match(api.render({id},"en"),/Diagnostic cases/);
   assert.ok(api.searchText(id).length>300);
  }
- assert.match(api.searchText("valves-act-hyd"),/Accumulator/);
+ assert.match(api.searchText("hydraulic-valve-actuator"),/Accumulator/);
  assert.match(api.searchText("valves-mov"),/Torque Trip/);
  assert.match(api.searchText("valves-aov"),/Spring Return/);
 });
