@@ -1224,6 +1224,15 @@
   };
 
   const photos = {
+    "valves-aov":[
+      {url:"https://www.emerson.com/is/image/emerson/a-prod-fish-fisher-657-actuator-x1232-1?fmt=png-alpha",alt:"Emerson Fisher 657 pneumatic diaphragm actuator with FIELDVUE positioner",caption:"Fisher 657 diaphragm actuator product photograph; confirms a 657 example, not every 657/667 size or spring configuration.",source:"Emerson Fisher",sourceUrl:"https://www.emerson.com/en/final-control/products/fisher-657",license:"Manufacturer-hosted product image; reuse subject to Emerson website terms",kind:"specific-model"}
+    ],
+    "valves-mov":[
+      {url:"https://rcl-p-001.sitecorecontenthub.cloud/api/public/content/webpolka-rotork2015-15-12184494cropped-size600-rtkimportassetqintgb.jpg?mw=16",alt:"Rotork IQ3 electric intelligent valve actuator",caption:"Rotork IQ3 electric actuator product photograph; exact torque, voltage and enclosure variant must be checked from nameplate.",source:"Rotork",sourceUrl:"https://www.rotork.com/en/products/iq-range/iq3",license:"Manufacturer-hosted product image; reuse subject to Rotork website terms",kind:"specific-model"}
+    ],
+    "hydraulic-valve-actuator":[
+      {url:"https://www.emerson.com/is/image/emerson/bettis-g-series-scotch-yoke-hydraulic-valve-actuator-01-1?fmt=png-alpha",alt:"Emerson Bettis G-Series hydraulic scotch-yoke valve actuator",caption:"Bettis G-Series hydraulic scotch-yoke actuator; product-family image, not a substitute for identifying the exact spring/power module.",source:"Emerson Bettis",sourceUrl:"https://www.emerson.com/en/final-control/products/bettis-g-series-hydraulic",license:"Manufacturer-hosted product image; reuse subject to Emerson website terms",kind:"specific-model"}
+    ],
     "pressure-pt":[
       {url:"https://commons.wikimedia.org/wiki/Special:FilePath/Pressure-transducer_hg.jpg",alt:"SETRA Systems Model 205-2 pressure transducer, 0–25 psi",caption:"SETRA Systems Model 205-2 pressure transducer, 0–25 psi; specific model photograph.",source:"Hannes Grobe",sourceUrl:"https://commons.wikimedia.org/wiki/File:Pressure-transducer_hg.jpg",license:"CC BY-SA 4.0",kind:"specific-model"},
       {url:"https://commons.wikimedia.org/wiki/Special:FilePath/Vessel_pressure_instrumentation.jpg",alt:"Pressure instruments on a process vessel",caption:"Pressure-instrument installation example; not an exact transmitter model.",source:"Alnitak3",sourceUrl:"https://commons.wikimedia.org/wiki/File:Vessel_pressure_instrumentation.jpg",license:"CC BY-SA 4.0",kind:"application"}
