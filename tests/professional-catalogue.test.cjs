@@ -578,3 +578,10 @@ test("tags-first and names-first preferences adjust search ranking predictably",
   assert.equal(search.searchPriorityBonus(sample,"Pressure","names"),18);
   assert.equal(search.searchPriorityBonus(sample,"Pressure","tags"),0);
 });
+
+test("category browsing returns the selected category when the search field is blank",()=>{
+  assert.ok(search.searchRecords("","piping").length>0);
+  assert.ok(search.searchRecords("","bolting").length>0);
+  assert.ok(search.searchRecords("","mechanical").length>0);
+  assert.equal(search.searchRecords("","all").length,0);
+});
