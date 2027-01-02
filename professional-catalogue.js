@@ -51,10 +51,12 @@
     "sonde":["probe","sensor","rtd","thermocouple"], "detecteur":["detector","gas"],
     "electrode":["sensor","probe"], "proximite":["proximity","sensor"],
     "vibration":["vibration","oscillation"], "deviation":["travel deviation","position deviation"],
+    "conductivite":["conductivity","conductance"], "flamme":["flame","fire"],
     "thermocouple":["temperature sensor"],
     "ضغط":["pressure"], "مستوى":["level"], "تدفق":["flow"], "حرارة":["temperature"],
     "حساس":["sensor"], "مسبار":["probe","sensor"], "كاشف":["detector","gas"],
     "قطب":["electrode"], "اهتزاز":["vibration"], "انحراف":["deviation"],
+    "توصيلية":["conductivity"], "لهب":["flame"], "مانيفولد":["manifold"], "سرعة":["speed"],
     "صمام":["valve"], "معايرة":["calibration"], "عطل":["fault","failure"],
     "تشخيص":["diagnostics"], "مرسل":["transmitter"]
   };
