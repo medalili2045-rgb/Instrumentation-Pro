@@ -143,7 +143,7 @@ test("calibration equipment dossiers cover Fluke 754, Beamex MC6 and Druck DPI 6
     const p=api.get(id);assert.ok(p,id+" profile missing");
     assert.ok(p[0]&&p[1]&&p[2]&&p[3]&&p[4].length>=6);
     for(const section of p[4])assert.ok(section[0]&&section[1]&&section[2]&&section[3]);
-    const cases=api.getDiagnostics(id);assert.equal(cases.length,3);
+    const cases=api.getDiagnostics(id);assert.equal(cases.length,id==="calibration-f754"?4:3);
     for(const item of cases)for(const field of ["symptom","causes","verification","correctiveAction","safety","evidenceScope"])
       assert.ok(item[field]?.ar&&item[field]?.en,id+" missing bilingual "+field);
   }
