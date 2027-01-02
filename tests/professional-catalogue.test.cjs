@@ -22,6 +22,11 @@ vm.runInContext(
   { filename: "technical-dossiers.js" }
 );
 vm.runInContext(
+  fs.readFileSync(path.join(__dirname, "../professional-enrichment.js"), "utf8"),
+  sandbox,
+  { filename: "professional-enrichment.js" }
+);
+vm.runInContext(
   fs.readFileSync(path.join(__dirname, "../professional-catalogue.js"), "utf8"),
   sandbox,
   { filename: "professional-catalogue.js" }
@@ -280,6 +285,23 @@ test("expanded component detail is available for another set of field-critical d
     for(const part of record.detailedParts.slice(0,5)) {
       assert.ok(part.en && part.ar && part.functionEn && part.functionAr,"part needs bilingual name and function: "+id);
     }
+  }
+});
+
+test("newly expanded diagnostic equipment retains detailed parts, photos and manufacturer sources",()=>{
+  const byId=id=>records.find(record=>record.id===id);
+  const expected=[
+    ["temperature-te-rtd","emerson.com"],["temperature-te-tc","emerson.com"],
+    ["flow-ft-mag","endress.com"],["flow-ft-dp","siemens.com"],
+    ["valves-fcv","emerson.com"],["valves-pos","emerson.com"],
+    ["analysis-gd","msasafety.com"],["analysis-ait-ph","endress.com"],
+    ["switches-px-ind","pepperl-fuchs.com"]
+  ];
+  for(const [id,host] of expected){
+    const record=byId(id);assert.ok(record,id+" record missing");
+    assert.ok(record.detailedParts.length>=3,id+" needs named component detail");
+    assert.ok(record.photos.length>0,id+" needs sourced visual reference");
+    assert.ok(record.references.some(ref=>ref.url.includes(host)),id+" missing manufacturer manual");
   }
 });
 
