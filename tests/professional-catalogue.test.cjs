@@ -310,7 +310,7 @@ test("newly expanded diagnostic equipment retains detailed parts, photos and man
     ["valves-fcv","emerson.co.jp"],["valves-pos","emerson.co.jp"],
     ["analysis-gd","msasafety.com",false],["analysis-ait-ph","endress.com",true],
     ["switches-px-ind","pepperl-fuchs.com",true],["pressure-msv","emerson.com",true],
-    ["analysis-ait-cond","endress.com",true],["analysis-fd","msasafety.com",false],
+    ["analysis-ait-cond","endress.com",true],["analysis-fd","msasafety.com",true],
     ["switches-pickup","barksdale.com",true]
   ];
   for(const [id,host,hasPhoto] of expected){
