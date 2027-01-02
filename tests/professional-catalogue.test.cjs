@@ -487,3 +487,16 @@ test("manufacturer image metadata is kept in photo galleries, not rendered as de
     assert.ok(record.photos.some(photo => photo.kind==="specific-model"), "missing manufacturer photo: "+id);
   }
 });
+
+test("Fluke 754 pressure-module compatibility is bilingual and linked to the official 750P/750R instruction sheet",()=>{
+  const record=records.find(item=>item.id==="calibration-f754");
+  assert.ok(record,"Fluke 754 record missing");
+  const pressure=record.detailedParts.find(part=>part.en==="Pressure module interface");
+  assert.ok(pressure,"Fluke 754 pressure-module component missing");
+  assert.match(pressure.functionEn,/700Pxx/);
+  assert.match(pressure.functionEn,/750P\/750R/);
+  assert.match(pressure.functionAr,/700Pxx/);
+  assert.match(pressure.functionAr,/750P\/750R/);
+  assert.ok(record.references.some(ref=>ref.url==="https://assets.fluke.com/manuals/750P____iseng0000.pdf"),
+    "official Fluke 750P/750R instruction sheet must be linked");
+});
