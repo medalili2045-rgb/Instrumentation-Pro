@@ -128,6 +128,17 @@ async function selectCategory(page, categoryId) {
       page.on("pageerror", error => pageErrors.push(width + "px: " + error.message));
       await page.goto(baseUrl, { waitUntil: "networkidle" });
       await page.locator(".ip-category-card").first().waitFor({ state: "visible" });
+      if (width === 360) {
+        fs.mkdirSync(path.join(root, "test-results"), { recursive: true });
+        await page.screenshot({ path: path.join(root, "test-results", "home-" + width + "px.png"), fullPage: true });
+        assert.equal(await page.locator("html").getAttribute("dir"), "rtl", "Arabic home must use RTL");
+        await page.locator("#langToggle").click();
+        await page.waitForFunction(() => document.documentElement.dir === "ltr");
+        await assertNoHorizontalOverflow(page, width);
+        await page.locator("#langToggle").click();
+        await page.waitForFunction(() => document.documentElement.dir === "rtl");
+        await assertNoHorizontalOverflow(page, width);
+      }
       const categoryCount = await page.locator(".ip-category-card").count();
       assert.equal(categoryCount, 12, "Expected 12 home categories at " + width + "px");
       await assertBottomNavigation(page, width);
@@ -163,15 +174,18 @@ async function selectCategory(page, categoryId) {
             assert.match(await wiringPane.innerText(), /الرسم التوضيحي|illustration in this dossier/);
             await page.locator('[data-ip-dossier-tab="faults"]').click();
             await page.locator('[data-ip-dossier-panel="faults"]').waitFor({ state: "visible" });
+            await page.locator('[data-ip-dossier-tab="parts"]').click();
+            const partsPane = page.locator('[data-ip-dossier-panel="parts"]');
+            await partsPane.waitFor({ state: "visible" });
+            assert.ok(await partsPane.locator(".tech-dossier-model-diagram svg").count() > 0,
+              "Selected control-valve dossier must show its detailed drawing in Parts");
+            await page.screenshot({ path: path.join(root, "test-results", "dossier-" + width + "px.png") });
             await page.locator('[data-ip-dossier-tab="overview"]').click();
             assert.equal(
               await page.locator('[data-ip-dossier-tab="overview"]').getAttribute("aria-selected"),
               "true",
               "Overview tab must update its accessible selected state"
             );
-            fs.mkdirSync(path.join(root, "test-results"), { recursive: true });
-            await page.screenshot({ path: path.join(root, "test-results", "home-" + width + "px.png"), fullPage: true });
-            await page.screenshot({ path: path.join(root, "test-results", "dossier-" + width + "px.png") });
             await page.locator("#recordDialogClose").click();
             await page.waitForFunction(() => {
               const dialog = document.querySelector("#recordDialog");
@@ -200,7 +214,7 @@ async function selectCategory(page, categoryId) {
       viewports: [320, 360, 390, 430],
       categoryCards: 12,
       categoryInteractionsAt360: results,
-      checks: ["responsive width", "no horizontal document overflow", "all 12 category filters", "actuator/valve dossier opening", "settings persistence", "uncaught page errors"]
+      checks: ["responsive width", "no horizontal document overflow", "true home screenshot", "RTL/LTR switching", "all 12 category filters", "actuator/valve dossier opening", "detailed drawing visible in Parts tab", "settings persistence", "uncaught page errors"]
     }, null, 2));
   } finally {
     await browser.close();
