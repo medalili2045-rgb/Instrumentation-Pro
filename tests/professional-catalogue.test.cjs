@@ -164,6 +164,19 @@ test("pressure switch conductive level magnetostrictive rotameter and PSV faults
   assert.ok(search.scoreRecord(byId("level-ls-con"),"موصلية")>0);
 });
 
+test("pressure gauge flow switch dew point limit switch and IS barrier faults are searchable",()=>{
+  const byId=id=>records.find(record=>record.id===id);
+  for(const [id,q] of [
+    ["pressure-dpg","differential pressure gauge"],["flow-fs","DTT31"],
+    ["analysis-ait-dp","ErrH"],["switches-ls-limit","NO NC COM"],
+    ["automation-barrier","line fault detection"]
+  ])assert.ok(search.scoreRecord(byId(id),q)>0,id+" did not match "+q);
+  assert.ok(search.scoreRecord(byId("pressure-dpg"),"manometre")>0);
+  assert.ok(search.scoreRecord(byId("analysis-ait-dp"),"rosee")>0);
+  assert.ok(search.scoreRecord(byId("automation-barrier"),"barriere")>0);
+  assert.ok(search.scoreRecord(byId("automation-barrier"),"حاجز")>0);
+});
+
 test("specialist dossier symptoms and checks are searchable from non-transmitter equipment profiles", () => {
   const byId = id => records.find(record => record.id === id);
   assert.ok(search.scoreRecord(byId("temperature-te-tc"), "CJC") > 0, "thermocouple CJC diagnostics must find the thermocouple profile");
@@ -339,7 +352,9 @@ test("newly expanded diagnostic equipment retains detailed parts, photos and man
     ["analysis-ait-orp","endress.com",true],["analysis-ait-o2","siemens.com",true],
     ["pressure-psh-psl","danfoss.com",true],["level-ls-con","endress.com",true],
     ["level-lt-mag","temposonics.com",false],["flow-ft-rotameter","krohne.com",false],
-    ["valves-cv-psv","emerson.com",true],
+    ["valves-cv-psv","emerson.com",true],["pressure-dpg","wika.com",false],
+    ["flow-fs","endress.com",false],["analysis-ait-dp","processsensing.com",false],
+    ["switches-ls-limit","honeywell.com",false],["automation-barrier","pepperl-fuchs.com",false],
     ["analysis-ait-gas","siemens.com",false]
   ];
   for(const [id,host,hasPhoto] of expected){
