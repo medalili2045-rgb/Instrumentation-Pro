@@ -241,3 +241,14 @@ test("pneumatic, electric and hydraulic actuators have dedicated bilingual dossi
  assert.match(api.searchText("valves-mov"),/Torque Trip/);
  assert.match(api.searchText("valves-aov"),/Spring Return/);
 });
+
+test("pneumatic electric and hydraulic actuator dossiers include labeled conceptual schematics",()=>{
+ for(const id of ["valves-aov","valves-mov","hydraulic-valve-actuator"]){
+  const p=api.get(id);assert.ok(p,id+" dossier missing");
+  const diagram=p[4].find(section=>section[4]&&section[4].includes("<svg"));
+  assert.ok(diagram,id+" conceptual diagram missing");
+  assert.match(diagram[4],/role="img"/);
+  assert.match(api.render({id},"en"),/tech-dossier-model-diagram/);
+  assert.match(diagram[3],/Conceptual only/);
+ }
+});
