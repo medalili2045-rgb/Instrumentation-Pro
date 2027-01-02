@@ -569,3 +569,11 @@ test("family-level dossiers are searchable through the technical dossier index",
     assert.ok(dossiers.searchText(id).length>100,id+" should be indexed");
   }
 });
+
+test("tags-first and names-first preferences adjust search ranking predictably",()=>{
+  const sample={tag:"PT",name:{en:"Pressure transmitter",ar:"مرسل ضغط"}};
+  assert.equal(search.searchPriorityBonus(sample,"PT","tags"),18);
+  assert.equal(search.searchPriorityBonus(sample,"PT","names"),0);
+  assert.equal(search.searchPriorityBonus(sample,"Pressure","names"),18);
+  assert.equal(search.searchPriorityBonus(sample,"Pressure","tags"),0);
+});
