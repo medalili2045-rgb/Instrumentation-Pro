@@ -249,6 +249,6 @@ test("pneumatic electric and hydraulic actuator dossiers include labeled concept
   assert.ok(diagram,id+" conceptual diagram missing");
   assert.match(diagram[4],/role="img"/);
   assert.match(api.render({id},"en"),/tech-dossier-model-diagram/);
-  assert.match(diagram[3],/Conceptual only/);
+  assert.match(diagram[4],/Conceptual only/);
  }
 });
