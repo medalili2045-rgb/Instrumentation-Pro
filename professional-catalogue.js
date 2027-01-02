@@ -159,10 +159,11 @@
   }
   function searchRecords(query, category) {
     const q=normalize(query);
-    if(!q) return category==="all"?[]:state.records.filter(record=>record.category===category);
+    const sourceRecords=state.records.length?state.records:buildIndex();
+    if(!q) return category==="all"?[]:sourceRecords.filter(record=>record.category===category);
     let priority="tags";
     try { priority=JSON.parse(window.localStorage?.getItem("ip.home-settings.v1")||"{}").searchPriority==="names"?"names":"tags"; } catch (_) {}
-    return state.records.map(record=>({record,score:scoreRecord(record,query)+searchPriorityBonus(record,query,priority)}))
+    return sourceRecords.map(record=>({record,score:scoreRecord(record,query)+searchPriorityBonus(record,query,priority)}))
       .filter(x=>x.score>0 && (category==="all" || x.record.category===category))
       .sort((a,b)=>b.score-a.score || String(a.record.name?.en).localeCompare(String(b.record.name?.en)))
       .map(x=>x.record);
