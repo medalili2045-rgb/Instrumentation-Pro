@@ -122,6 +122,9 @@ test("nine new equipment diagnostic cases are discoverable in English Arabic and
     ["switches-px-ind","inductive proximity"]
   ])assert.ok(search.scoreRecord(byId(id),query)>0,id+" did not match "+query);
   assert.ok(search.scoreRecord(byId("analysis-gd"),"غاز صفر")>0);
+  assert.ok(search.scoreRecord(byId("temperature-te-rtd"),"حساس")>0);
+  assert.ok(search.scoreRecord(byId("temperature-te-rtd"),"sonde")>0);
+  assert.ok(search.scoreRecord(byId("analysis-gd"),"détecteur")>0);
   assert.ok(search.scoreRecord(byId("flow-ft-mag"),"débit")>0);
   assert.ok(search.scoreRecord(byId("valves-fcv"),"vanne")>0);
 });
