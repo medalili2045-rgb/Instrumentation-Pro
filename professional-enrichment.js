@@ -451,6 +451,30 @@
       T("Volume adjuster","ضابط حجم الضغط","Allows fine pressure adjustment within the selected pressure-generation mode.","يسمح بضبط الضغط بدقة ضمن وضع التوليد المختار."),
       T("Pressure release valve","صمام تحرير الضغط","Releases pressure through the specified path before disconnecting the test assembly.","يحرر الضغط عبر المسار المحدد قبل فصل مجموعة الاختبار."),
       T("Electrical input/output terminals","أطراف الإدخال والإخراج الكهربائية","Connect mA and other supported electrical tasks using the labelled ports and the on-screen connection diagram.","تربط مهام mA والإشارات الكهربائية المدعومة عبر المنافذ المسماة ومخطط التوصيل الظاهر.")
+    ],
+    "valves-act-657-667":[
+      T("Diaphragm casing","غلاف الغشاء","Contains the diaphragm and pressure chamber; casing details vary by actuator size.","يحتوي على الغشاء وحجرة الضغط؛ تختلف تفاصيل الغلاف حسب حجم المشغل."),
+      T("Molded diaphragm","الغشاء المصبوب","Converts loading pressure into force on the diaphragm plate.","يحول ضغط التحميل إلى قوة على لوحة الغشاء."),
+      T("Actuator spring and seat","نابض المشغل ومقعده","Opposes diaphragm force and determines spring action/range with the selected size.","يعاكس قوة الغشاء ويحدد فعل النابض ومداه مع الحجم المختار."),
+      T("Actuator stem and connector","ساق المشغل والوصلة","Transfers actuator motion to the valve stem; adjustment is size and valve-specific.","ينقل حركة المشغل إلى ساق الصمام؛ الضبط خاص بالحجم والصمام."),
+      T("Yoke and mounting","اليوك والتثبيت","Supports the actuator and interfaces with the valve bonnet/positioner mounting.","يدعم المشغل ويربطه بغطاء الصمام وحامل Positioner."),
+      T("Travel indicator and stops","مؤشر المشوار والمحددات","Indicates travel and limits stroke where the approved configuration includes stops.","يبين المشوار ويحد الحركة عند وجود محددات في التكوين المعتمد.")
+    ],
+    "analysis-gc-maxum-ii":[
+      T("Analyzer cabinet and purge enclosure","خزانة المحلل وحجرة التطهير","Protects internal modules; purge/pressurization configuration is application and certification-specific.","تحمي الوحدات الداخلية؛ نظام التطهير والضغط خاص بالتطبيق والاعتماد."),
+      T("Sample conditioning system","نظام تهيئة العينة","Controls sample delivery, filtration and conditioning before injection; exact layout is project-specific.","ينظم وصول العينة وترشيحها وتهيئتها قبل الحقن؛ التخطيط خاص بالمشروع."),
+      T("Sample valve / injector","صمام العينة / الحاقن","Introduces a repeatable sample quantity into the chromatographic flow path.","يدخل كمية عينة متكررة إلى مسار الكروماتوغراف."),
+      T("Column and oven assembly","مجموعة العمود والفرن","Separates components under the configured column and temperature program.","تفصل المكونات وفق العمود وبرنامج الحرارة المحددين."),
+      T("Detector module","وحدة الكاشف","Measures separated components; TCD/FID/FPD/PDD availability depends on the analyzer application.","تقيس المكونات المفصولة؛ توفر TCD/FID/FPD/PDD يعتمد على تطبيق المحلل."),
+      T("Electronics and maintenance panel","الإلكترونيات ولوحة الصيانة","Controls analysis functions and exposes diagnostics/chromatograms for maintenance.","تتحكم بوظائف التحليل وتعرض التشخيصات والكروماتوغرامات للصيانة.")
+    ],
+    "automation-sis-1756-l84es":[
+      T("Primary GuardLogix controller","المتحكم الأساسي GuardLogix","Executes standard and safety application tasks according to the approved configuration.","ينفذ مهام التحكم القياسي والسلامة وفق التكوين المعتمد."),
+      T("Safety partner controller","شريك السلامة","Required for the documented SIL 3 GuardLogix 5580 configuration; model compatibility must be verified.","مطلوب في تكوين GuardLogix 5580 الموثق لـSIL 3؛ يجب التحقق من توافق الموديل."),
+      T("ControlLogix chassis and power supply","هيكل ControlLogix ومصدر التغذية","Provides the platform and power for compatible controller and I/O modules.","يوفر المنصة والتغذية لوحدات المتحكم وI/O المتوافقة."),
+      T("Safety I/O modules","وحدات Safety I/O","Interface safety sensors and final elements through approved safety-rated connections.","تربط حساسات السلامة والعناصر النهائية عبر توصيلات معتمدة للسلامة."),
+      T("EtherNet/IP ports and network","منافذ وشبكة EtherNet/IP","Carry controller and I/O communications; topology and safety connections are project-specific.","تنقل اتصالات المتحكم وI/O؛ الطوبولوجيا واتصالات السلامة خاصة بالمشروع."),
+      T("Safety task and signature","مهمة السلامة والتوقيع","Provide the verified safety application context and change-detection record.","يوفران سياق تطبيق السلامة المتحقق منه وسجل كشف التغييرات.")
     ]
   };
 
@@ -1349,6 +1373,23 @@
       ["Druck DPI 611 official product page and resources","https://druck.com/product/dpi-611-handheld-pressure-calibrator/"],
       ["Druck DPI 611 User Manual K0571","https://crane.bynder.com/asset/459b854a-2ed3-4a8a-a633-b92e43969a81/K0571-DPI611-User-Manual.pdf"],
       ["Druck DPI 611 manufacturer support page","https://www.bakerhughes.com/druck/test-and-calibration-instrumentation/dpi-611"]
+    ],
+    "valves-act-657-667":[
+      ["Emerson Fisher 657 official product page","https://www.emerson.com/en/final-control/products/fisher-657"],
+      ["Emerson Fisher 667 official product page","https://www.emerson.com/en/final-control/products/fisher-667"],
+      ["Fisher 657 instruction manual D100306X012 (sizes 30/30i–70/70i and 87)","https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/d100306x012-instruction-manual-657-diaphragm-actuator-sizes-30-30i-through-70-70i-and-87-fisher.pdf"],
+      ["Fisher 657/667 safety manual D104327X012","https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/d104327x012.pdf"]
+    ],
+    "analysis-gc-maxum-ii":[
+      ["Siemens MAXUM edition II Process Gas Chromatograph manual 2000596-001","https://support.industry.siemens.com/cs/attachments/42017550/MAXUM_Edition_II_Manual_2000596.pdf"],
+      ["Siemens MAXUM edition II General Maintenance Manual A5E42019842001","https://cache.industry.siemens.com/dl/files/983/109759983/att_972239/v1/a5e42019842001-Maxum-ii-general-maintenance.pdf"],
+      ["Siemens MAXUM edition II Application Catalog AP 01","https://cache.industry.siemens.com/dl/files/414/109765414/att_978610/v1/maxumII_ap01_en.pdf"]
+    ],
+    "automation-sis-1756-l84es":[
+      ["Rockwell GuardLogix 5580 controller 1756-L84ES official product page","https://www.rockwellautomation.com/en-us/products/details.1756-l84es.html"],
+      ["Rockwell GuardLogix 5580 safety partner 1756-L8SP official product page","https://www.rockwellautomation.com/en-us/products/details.1756-l8sp.html"],
+      ["GuardLogix 5580 Safety Application Instructions","https://www.rockwellautomation.com/en-gb/docs/technical/logix5000/_online/1756-rm012/guardlogix-5580-and-compact-guardlogix-5580-safety/safety-application-instructions.html"],
+      ["GuardLogix 5580 and 5570 Systems Selection Guide 1756-SG002","https://literature.rockwellautomation.com/idc/groups/literature/documents/sg/1756-sg002_-en-p.pdf"]
     ]
   };
 
