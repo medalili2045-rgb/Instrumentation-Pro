@@ -1139,6 +1139,30 @@
       T("Galvanic isolation","العزل الكهربائي","Separates hazardous-area circuit from safe-area output and supply.","يفصل دائرة المنطقة الخطرة عن خرج وتغذية المنطقة الآمنة."),
       T("Line fault detection","كشف أعطال الخط","Detects open/short circuit when enabled and supported by the model.","يكشف قطع/قصر الخط عند تفعيله ودعمه في الموديل."),
       T("Relay output and status LEDs","خرج الريليه ومؤشرات الحالة","Transfers the input state and indicates fault/power status.","ينقل حالة المدخل ويعرض حالة العطل/التغذية.")
+    ],
+    "flow-ft-turb":[
+      T("Rotor and blades","الدوار والشفرات","The rotor turns with fluid velocity and produces pulses proportional to flow.","يدور مع سرعة المائع وينتج نبضات متناسبة مع التدفق."),
+      T("Bearings and shaft","المحامل والعمود","Support rotor rotation and determine mechanical friction/life.","تدعم دوران الدوار وتحدد الاحتكاك والعمر الميكانيكي."),
+      T("Pickup coil / sensor","ملف الالتقاط / الحساس","Detects blade passage and produces a pulse train.","يكشف مرور الشفرات وينتج سلسلة نبضات."),
+      T("Meter body and flow conditioner","جسم المقياس ومهيئ التدفق","Houses the rotor and provides the specified flow path.","يحتوي الدوار ويوفر مسار التدفق المحدد.")
+    ],
+    "flow-fe-orifice":[
+      T("Orifice plate and bore","الصفيحة وفتحة القياس","Creates a defined restriction and DP proportional to flow squared.","تنشئ اختناقاً محدداً وفرق ضغط يتناسب مع مربع التدفق."),
+      T("Upstream / downstream taps","نقاط الضغط قبل/بعد","Provide pressure signals for DP measurement.","توفر إشارات الضغط لقياس DP."),
+      T("Orifice carrier / flange union","حامل الصفيحة / وصلة الفلنجات","Holds and centers the plate within the pipe.","يثبت الصفيحة ويوسّطها داخل الأنبوب."),
+      T("Gaskets and bolting","الحشيات والمسامير","Seal the pressure boundary and maintain alignment.","تحكم حدود الضغط وتحافظ على المحاذاة.")
+    ],
+    "flow-fe-venturi":[
+      T("Converging cone","مخروط التقارب","Accelerates fluid toward the throat and lowers static pressure.","يسرع المائع نحو الحلق ويخفض الضغط الساكن."),
+      T("Throat section","منطقة الحلق","Defines the minimum area and downstream pressure tap.","تحدد أصغر مساحة ونقطة الضغط عند الحلق."),
+      T("Diffuser","الناشر","Recovers pressure as flow area increases.","يستعيد الضغط مع زيادة مساحة المقطع."),
+      T("Pressure taps / impulse lines","نقاط الضغط / خطوط النبض","Transmit upstream and throat pressures to DP transmitter.","تنقل ضغط upstream والحلق إلى مرسل DP.")
+    ],
+    "flow-fe-pitot":[
+      T("Averaging head","رأس أخذ المتوسط","Collects multiple stagnation-pressure points across the pipe profile.","يجمع عدة نقاط من ضغط الركود عبر مقطع الأنبوب."),
+      T("High / low pressure ports","منافذ الضغط العالي/المنخفض","Generate the differential pressure signal.","تولد إشارة فرق الضغط."),
+      T("Probe stem and support","ساق المسبار والدعامة","Positions the head at the specified insertion depth and orientation.","تضع الرأس عند عمق الإدخال والاتجاه المحددين."),
+      T("Isolation valve / Flo-Tap","صمام العزل / Flo-Tap","Allows insertion/retraction only on approved retractable designs.","يسمح بالإدخال والسحب فقط في التصاميم القابلة للسحب والمعتمدة.")
     ]
   };
 
@@ -1219,6 +1243,9 @@
     ],
     "valves-cv-psv":[
       {url:"https://www.emerson.com/is/image/emerson/omni-trim-direct-pressure-relief-valves-2?fmt=png-alpha",alt:"Emerson Crosby OMNI-TRIM pressure relief valves",caption:"Official Crosby OMNI-TRIM relief valve family photograph; exact type, set pressure and certification must be verified from the nameplate.",source:"Emerson",sourceUrl:"https://www.emerson.com/en/final-control/products/crosby-omni-900-series",license:"Manufacturer-hosted image; reuse subject to Emerson website terms",kind:"product-family"}
+    ],
+    "flow-ft-turb":[
+      {url:"https://hofferflow.com/wp-content/uploads/2023/08/triflowmeter-300x300-1.jpg",alt:"Hoffer turbine flowmeter product assembly",caption:"Official Hoffer turbine flowmeter product-family photograph; exact rotor, pickup and process connection depend on model.",source:"Hoffer Flow Control",sourceUrl:"https://hofferflow.com/turbine-flow-meters/",license:"Manufacturer-hosted image; reuse subject to Hoffer website terms",kind:"product-family"}
     ],
     "analysis-ait-do":[
       {url:"https://www.de.endress.com/__image/a/42254/ar/1-1/w/512/t/jpg/b/ffffff/n/true/fn/COS61D_front.jpg",alt:"Endress+Hauser Oxymax COS61D optical dissolved oxygen sensor",caption:"Official Oxymax COS61D sensor photograph; confirm exact cable/head and order-code variant.",source:"Endress+Hauser",sourceUrl:"https://www.endress.com/en/field-instruments-overview/liquid-analysis-product-overview/oxygen-optical-sensor-cos61d",license:"Manufacturer-hosted image; reuse subject to Endress+Hauser website terms",kind:"specific-model"}
