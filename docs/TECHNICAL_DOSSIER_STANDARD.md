@@ -62,3 +62,9 @@ Prioritise pressure/DP, temperature, level, flow, control valves/positioners, sw
 - Preserve gauge range/static-pressure limits, flow switch insertion/threshold variants, Easidew fault codes, limit-switch actuator/contact variants, and intrinsic-safety entity parameters / line-fault configuration.
 - Attach official manufacturer documents and detailed component breakdowns; no unverified images are inserted where a stable manufacturer asset was not found.
 - Add Arabic/French aliases and reverse-search regression tests.
+
+## Flow primary elements — 2027-01-02
+- Add turbine flowmeter, orifice plate, Venturi tube and averaging Pitot/Annubar dossiers with model-aware component breakdowns and fault cases.
+- Preserve turbine K-factor/linear range and pickup; orifice bore/bevel/beta ratio and tap arrangement; Venturi throat/pressure recovery/ISO 5167-4 scope; Annubar port geometry, pipe ID/wall thickness and Flo-Tap insertion limits.
+- Attach Hoffer, Daniel, KROHNE and Emerson manufacturer documentation; include official Hoffer turbine image and leave other imagery pending where no stable source image was available.
+- Add Arabic search aliases and reverse-search regression tests.
