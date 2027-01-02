@@ -400,5 +400,65 @@
     ]
   };
   for (const record of entries) record.references.push(...(flowElementManuals[record.id] || []));
+
+  // Cross-category manufacturer source register. Category references are overviews unless an exact family is named.
+  const categorySourceRegister = {
+    pressure:[
+      {label:"Endress+Hauser official product overview — pressure measurement families (overview only)",url:"https://portal.endress.com/dla/5000611/3480/000/15/EHUS-ProductOverview-EC00009Z24EN232500.pdf",sourceKind:"manufacturer-overview"},
+      {label:"Siemens official process instrumentation catalogue — SITRANS P families (overview only)",url:"https://cache.industry.siemens.com/dl/files/811/109765811/att_1116928/v1/One-Stop-Shop-en.pdf",sourceKind:"manufacturer-overview"}
+    ],
+    temperature:[
+      {label:"Endress+Hauser official product overview — RTD, thermocouple and temperature transmitter families",url:"https://portal.endress.com/dla/5000611/3480/000/15/EHUS-ProductOverview-EC00009Z24EN232500.pdf",sourceKind:"manufacturer-overview"},
+      {label:"Siemens official process instrumentation catalogue — SITRANS T families",url:"https://cache.industry.siemens.com/dl/files/811/109765811/att_1116928/v1/One-Stop-Shop-en.pdf",sourceKind:"manufacturer-overview"}
+    ],
+    level:[
+      {label:"Endress+Hauser official product overview — radar, guided radar, hydrostatic and mechanical level",url:"https://portal.endress.com/dla/5000611/3480/000/15/EHUS-ProductOverview-EC00009Z24EN232500.pdf",sourceKind:"manufacturer-overview"},
+      {label:"Siemens official process instrumentation catalogue — SITRANS level and Pointek families",url:"https://cache.industry.siemens.com/dl/files/811/109765811/att_1116928/v1/One-Stop-Shop-en.pdf",sourceKind:"manufacturer-overview"},
+      {label:"Emerson Rosemount 5408 / 5408:SIS non-contact radar level transmitter reference manual 00809-0100-4408 Rev CH, January 2025",url:"https://www.emerson.com/is/content/emerson/en/measurement-instrumentation/technical/products/level/documents/doc-rmt-00809-0100-4408.pdf",sourceKind:"exact-family-manual"}
+    ],
+    flow:[
+      {label:"Endress+Hauser official product overview — electromagnetic, Coriolis, ultrasonic, vortex and thermal flow",url:"https://portal.endress.com/dla/5000611/3480/000/15/EHUS-ProductOverview-EC00009Z24EN232500.pdf",sourceKind:"manufacturer-overview"},
+      {label:"Siemens official process instrumentation catalogue — SITRANS F flowmeter technologies",url:"https://cache.industry.siemens.com/dl/files/811/109765811/att_1116928/v1/One-Stop-Shop-en.pdf",sourceKind:"manufacturer-overview"}
+    ],
+    analysis:[
+      {label:"Endress+Hauser official product overview — pH, ORP, conductivity and dissolved oxygen analysis",url:"https://portal.endress.com/dla/5000611/3480/000/15/EHUS-ProductOverview-EC00009Z24EN232500.pdf",sourceKind:"manufacturer-overview"},
+      {label:"Emerson Rosemount 5081 reference manual 00809-0100-3581 Rev AC, October 2019 — analytical sensor options",url:"https://www.emerson.com/is/content/emerson/en/measurement-instrumentation/technical/products/liquid-analysis/documents/doc-rosemount-00809-0100-3581.pdf",sourceKind:"exact-family-manual"}
+    ],
+    switches:[
+      {label:"Siemens official process instrumentation catalogue — Pointek level detection families",url:"https://cache.industry.siemens.com/dl/files/811/109765811/att_1116928/v1/One-Stop-Shop-en.pdf",sourceKind:"manufacturer-overview"}
+    ],
+    valves:[
+      {label:"Emerson Fisher 657 diaphragm actuator instruction manual, sizes 30/30i–70/70i and 87, June 2018",url:"https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/d100306x012-instruction-manual-657-diaphragm-actuator-sizes-30-30i-through-70-70i-and-87-fisher.pdf",sourceKind:"exact-family-manual"},
+      {label:"Siemens SIPART PS2 compact operating instructions A5E03436620-AH, February 2024",url:"https://cache.industry.siemens.com/dl/files/665/109972665/att_1291485/v1/A5E03436620en_PS2_COI_en-US.pdf",sourceKind:"exact-family-manual"},
+      {label:"Emerson Fisher FIELDVUE DVC2000 instruction manual D103176X012, August 2025",url:"https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/d103176x012.pdf",sourceKind:"exact-family-manual"}
+    ],
+    automation:[
+      {label:"Siemens official process instrumentation catalogue — automation interfaces and SITRANS families",url:"https://cache.industry.siemens.com/dl/files/811/109765811/att_1116928/v1/One-Stop-Shop-en.pdf",sourceKind:"manufacturer-overview"}
+    ],
+    calibration:[
+      {label:"Beamex MC6 official technical specifications",url:"https://www.beamex.com/calibrators/beamex-mc6/technical-specifications/",sourceKind:"manufacturer-specification"},
+      {label:"Fluke 744 Documenting Process Calibrator user manual, PN 691287",url:"https://media.fluke.com/3ceea925-485a-4734-aeb5-b10800c27196_original%20file.pdf",sourceKind:"manufacturer-manual"}
+    ]
+  };
+  const exactModelSourceRegister = {
+    "pressure-pt":[
+      {label:"Emerson Rosemount 2051 pressure transmitter reference manual 00809-0100-4107 Rev CD, November 2024",url:"https://www.emerson.com/is/content/emerson/en/measurement-instrumentation/technical/products/pressure/documents/dl-rmt-00809-0100-4107.pdf",sourceKind:"exact-family-manual"},
+      {label:"Emerson Rosemount 2051 product data sheet 00813-0100-4101 Rev RG, March 2026",url:"https://www.emerson.com/is/content/emerson/en/measurement-instrumentation/technical/products/pressure/documents/doc-rosemount-00813-0100-4101.pdf",sourceKind:"exact-family-datasheet"}
+    ],
+    "pressure-pdt":[
+      {label:"Emerson Rosemount 3051S reference manual 00809-0100-4801 Rev HD, December 2025",url:"https://www.emerson.com/is/content/emerson/en/measurement-instrumentation/technical/products/pressure/documents/doc-rosemount-3051s-00809-0100-4801.pdf",sourceKind:"exact-family-manual"}
+    ],
+    "valves-pos":[
+      {label:"ABB TZIDC digital positioner operating instruction OI/TZIDC-EN Rev E, 2023",url:"https://library.e.abb.com/public/ae27b95255b945f89de0b303d56d91f7/OI_TZIDC_EN_E.pdf",sourceKind:"exact-family-manual"}
+    ],
+    "valves-act-657-667":[
+      {label:"Emerson Fisher 657 / 667 actuator product page and manufacturer resources",url:"https://www.emerson.com/en/final-control/products/fisher-657",sourceKind:"manufacturer-product-page"}
+    ]
+  };
+  for (const record of entries) {
+    const combined=[...(categorySourceRegister[record.category]||[]),...(exactModelSourceRegister[record.id]||[])];
+    const seen=new Set(record.references.map(ref=>ref.url));
+    for(const ref of combined)if(!seen.has(ref.url)){record.references.push(ref);seen.add(ref.url);}
+  }
   window.InstrumentationProfessionalCatalogue = entries;
 })();
