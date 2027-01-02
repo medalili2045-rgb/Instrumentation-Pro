@@ -78,14 +78,35 @@ async function selectCategory(page, categoryId) {
     const x = rect.left + rect.width / 2;
     const y = rect.top + rect.height / 2;
     const hit = document.elementFromPoint(x, y);
+    const chain = [];
+    for (let item = hit; item && chain.length < 5; item = item.parentElement) {
+      const style = getComputedStyle(item);
+      chain.push({
+        tag: item.tagName,
+        id: item.id || null,
+        className: typeof item.className === "string" ? item.className : null,
+        pointerEvents: style.pointerEvents,
+        position: style.position,
+        zIndex: style.zIndex
+      });
+    }
     return {
       x,
       y,
+      rect: { top: rect.top, right: rect.right, bottom: rect.bottom, left: rect.left },
       centerInViewport: x >= 0 && x < window.innerWidth && y >= 0 && y < window.innerHeight,
       targetReceivesTap: hit === node || node.contains(hit),
-      interceptedBy: hit?.closest(".ip-bottom-nav")?.getAttribute("data-ip-bottom") || null
+      interceptedBy: hit?.closest(".ip-bottom-nav")?.getAttribute("data-ip-bottom") || null,
+      hitChain: chain
     };
   });
+  if (!hitTest.centerInViewport || !hitTest.targetReceivesTap) {
+    fs.mkdirSync(path.join(root, "test-results"), { recursive: true });
+    await page.screenshot({
+      path: path.join(root, "test-results", "tap-obscured-" + page.viewportSize().width + "px.png"),
+      fullPage: true
+    });
+  }
   assert.ok(
     hitTest.centerInViewport && hitTest.targetReceivesTap,
     "Category " + categoryId + " is obscured at the tap point: " + JSON.stringify(hitTest)
