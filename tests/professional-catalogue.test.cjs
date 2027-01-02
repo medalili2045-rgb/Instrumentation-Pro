@@ -303,7 +303,7 @@ test("newly expanded diagnostic equipment retains detailed parts, photos and man
   for(const [id,host,hasPhoto] of expected){
     const record=byId(id);assert.ok(record,id+" record missing");
     assert.ok(record.detailedParts.length>=3,id+" needs named component detail");
-    if(hasPhoto)assert.ok(record.photos.length>0,id+" needs sourced visual reference");
+    if(hasPhoto!==false)assert.ok(record.photos.length>0,id+" needs sourced visual reference");
     else assert.ok(record.references.some(ref=>ref.url.includes(host)),id+" must retain its official reference while product image is pending");
     assert.ok(record.references.some(ref=>ref.url.includes(host)),id+" missing manufacturer manual");
   }
