@@ -301,5 +301,28 @@
     ]
   };
   for (const record of entries) record.references.push(...(analyzerManuals[record.id] || []));
+  const processEquipmentManuals = {
+    "pressure-psh-psl":[
+      {label:"Danfoss KP pressure switch — official installation and setting instructions",url:"https://assets.danfoss.com/documents/latest/207508/AI213186439478en-001203.pdf"},
+      {label:"Danfoss KP pressure switch — official product family",url:"https://designcenter.danfoss.com/products/climate-solutions-for-cooling/switches/pressure-switches/kp?tab=products"}
+    ],
+    "level-ls-con":[
+      {label:"Endress+Hauser Liquipoint FTW33 — official operating instructions and troubleshooting",url:"https://bdih-download.endress.com/file/330c12a5957306430c3381e5cb384fe6/BA00418FA2_0315.pdf"},
+      {label:"Endress+Hauser Liquipoint FTW31 — official product support",url:"https://www.endress.com/en/support-overview/contact-support/support-liquipoint-t-ftw31"}
+    ],
+    "level-lt-mag":[
+      {label:"Temposonics Level Plus M-Series Model MG — official operation and installation manual",url:"https://www.temposonics.com/portals/mts_sensors/documents/lp-series/legacy/mg_digital_transmitter_operation_manual_en.pdf"},
+      {label:"Temposonics — official FAQ and service guidance",url:"https://temposonics.com/en/Frequently-asked-Questions-FAQ"}
+    ],
+    "flow-ft-rotameter":[
+      {label:"KROHNE DK32/DK34/DK37 — official handbook R10",url:"https://cdn.krohne.com/pick2/tagged_docs/MA_DK32_34_37_en_220803_4000287108_R10.pdf"},
+      {label:"KROHNE DK32/DK34 — official product family",url:"https://www.krohne.com/en-us/products/flow-measurement/flowmeters/variable-area-flowmeters/dk32-34"}
+    ],
+    "valves-cv-psv":[
+      {label:"Emerson Crosby Series BP OMNI-TRIM — official installation, maintenance and adjustment instructions",url:"https://www.emerson.com/is/content/emerson/en/final-control/pressure-management/bu-content/general/crosby/documents/PRM-IOM-Series-BP-OMNI-TRIM%C2%AE-pressure-relief-valves-CROMC-6202-EN.pdf"},
+      {label:"Emerson Crosby OMNI-900 Series — official pressure relief valve product family",url:"https://www.emerson.com/en/final-control/products/crosby-omni-900-series"}
+    ]
+  };
+  for (const record of entries) record.references.push(...(processEquipmentManuals[record.id] || []));
   window.InstrumentationProfessionalCatalogue = entries;
 })();
