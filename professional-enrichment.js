@@ -1121,6 +1121,9 @@
     "analysis-ait-cond":[
       {url:"https://www.fr.endress.com/__image/a/1453982/k/c0aa3bd546db59d30689ca36911af93637c42a13/ar/16-9/w/771/t/jpg/b/ffffff/n/true/fn/CM44P_DIN_rail_version.jpg",alt:"Endress+Hauser Liquiline CM44P DIN-rail multi-parameter transmitter",caption:"Official CM44P transmitter photograph; conductivity sensor itself is not shown and must be identified separately by its order code.",source:"Endress+Hauser",sourceUrl:"https://www.fr.endress.com/en/endress-hauser-group/press-center/news-and-press-releases/surveillance-process-simplicite",license:"Manufacturer-hosted image; reuse subject to Endress+Hauser website terms",kind:"product-family"}
     ],
+    "analysis-fd":[
+      {url:"https://assetlibrary.msasafety.com/transform/3b22d1b1-8dc1-42ee-afb7-3212786f3fcd/FL5000-900x900",alt:"MSA General Monitors FL5000 multi-spectrum infrared flame detector",caption:"Official MSA FL5000 product photograph, red detector on mounting bracket; exact order code and hazardous-area approvals must be confirmed from the nameplate.",source:"MSA Safety",sourceUrl:"https://us.msasafety.com/Fixed-Gas-%26-Flame-Detection/Flame-Detectors/FL5000-MSIR-Flame-Detector/pn/10225125",license:"Manufacturer-hosted image; reuse subject to MSA website terms",kind:"specific-model"}
+    ],
     "mechanical-pump-cent":[
       {url:"https://commons.wikimedia.org/wiki/Special:FilePath/NWO-Pumpe2.JPG",alt:"Centrifugal pump and electric motor at pipeline station",caption:"Centrifugal pump driven by an electric motor in a pipeline installation.",source:"Wilfra / Nord-West-Oelleitung permission",sourceUrl:"https://commons.wikimedia.org/wiki/File:NWO-Pumpe2.JPG",license:"Public domain worldwide",kind:"application"}
     ]
