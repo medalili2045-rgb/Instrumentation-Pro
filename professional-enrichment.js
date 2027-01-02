@@ -1450,7 +1450,7 @@
     if(detailed[record.id]) return detailed[record.id].map((p,i)=>({...p,number:i+1,verifiedArabic:true}));
     return String(record.components||"").split(";").map(x=>x.trim()).filter(Boolean).slice(0,12).map((en,i)=>{
       const m=partNames[clean(en)]||partNames[clean(en.replace(/\.$/,""))];
-      return {number:i+1,en,ar:m?.[0]||fallbackArabicPart(en,r.category),functionEn:m?.[1]||"",functionAr:"",verifiedArabic:!!m,arabicLabelSource:m?"curated":"family-term-map"};
+      return {number:i+1,en,ar:m?.[0]||fallbackArabicPart(en,record.category),functionEn:m?.[1]||"",functionAr:"",verifiedArabic:!!m,arabicLabelSource:m?"curated":"family-term-map"};
     });
   }
   function kindOf(r){
