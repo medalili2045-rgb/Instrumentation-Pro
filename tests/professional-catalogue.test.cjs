@@ -151,6 +151,19 @@ test("DO ORP OXYMAT and ULTRAMAT diagnostics are reverse searchable",()=>{
   assert.ok(search.scoreRecord(byId("analysis-ait-gas"),"gaz")>0);
 });
 
+test("pressure switch conductive level magnetostrictive rotameter and PSV faults are searchable",()=>{
+  const byId=id=>records.find(record=>record.id===id);
+  for(const [id,q] of [
+    ["pressure-psh-psl","HP cut-out differential"],["level-ls-con","F270"],
+    ["level-lt-mag","missing magnet"],["flow-ft-rotameter","DK32 float impact"],
+    ["valves-cv-psv","set pressure"]
+  ])assert.ok(search.scoreRecord(byId(id),q)>0,id+" did not match "+q);
+  assert.ok(search.scoreRecord(byId("pressure-psh-psl"),"pressostat")>0);
+  assert.ok(search.scoreRecord(byId("flow-ft-rotameter"),"rotametre")>0);
+  assert.ok(search.scoreRecord(byId("valves-cv-psv"),"soupape")>0);
+  assert.ok(search.scoreRecord(byId("level-ls-con"),"موصلية")>0);
+});
+
 test("specialist dossier symptoms and checks are searchable from non-transmitter equipment profiles", () => {
   const byId = id => records.find(record => record.id === id);
   assert.ok(search.scoreRecord(byId("temperature-te-tc"), "CJC") > 0, "thermocouple CJC diagnostics must find the thermocouple profile");
@@ -324,6 +337,9 @@ test("newly expanded diagnostic equipment retains detailed parts, photos and man
     ["analysis-ait-cond","endress.com",true],["analysis-fd","msasafety.com",true],
     ["switches-pickup","barksdale.com",true],["analysis-ait-do","endress.com",true],
     ["analysis-ait-orp","endress.com",true],["analysis-ait-o2","siemens.com",true],
+    ["pressure-psh-psl","danfoss.com",true],["level-ls-con","endress.com",true],
+    ["level-lt-mag","temposonics.com",false],["flow-ft-rotameter","krohne.com",false],
+    ["valves-cv-psv","emerson.com",true],
     ["analysis-ait-gas","siemens.com",false]
   ];
   for(const [id,host,hasPhoto] of expected){
