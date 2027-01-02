@@ -60,7 +60,7 @@ test("web, PWA, Android and CI wiring include the new centre and preferences", (
   assert.match(h,/data-tab="settings"/);
   assert.match(h,/src="transmitter-center.js"/);
   assert.match(h,/href="transmitter-center.css"/);
-  assert.match(sw,/instr-pro-v3.39.0/);
+  assert.match(sw,/instr-pro-v3.40.0/);
   assert.match(sw,/"\.\/transmitter-center\.js"/);
   assert.match(sw,/"\.\/transmitter-center\.css"/);
   assert.match(a,/"transmitter-center\.js"/);
