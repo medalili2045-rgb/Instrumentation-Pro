@@ -158,6 +158,8 @@
     return priority==="names"?(nameMatch?18:0):(tagMatch?18:0);
   }
   function searchRecords(query, category) {
+    const q=normalize(query);
+    if(!q) return category==="all"?[]:state.records.filter(record=>record.category===category);
     let priority="tags";
     try { priority=JSON.parse(window.localStorage?.getItem("ip.home-settings.v1")||"{}").searchPriority==="names"?"names":"tags"; } catch (_) {}
     return state.records.map(record=>({record,score:scoreRecord(record,query)+searchPriorityBonus(record,query,priority)}))
