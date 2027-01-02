@@ -247,7 +247,7 @@ test("Dynalco M155 has a sourced reseller photo and model-linked bilingual compo
   assert.ok(record.models.some(model=>model.includes("M155")));
   assert.match(record.principle,/High Sensitivity/);
   assert.match(record.principle,/2000–2300 Ω/);
-  assert.match(record.references.join(" "),/345dff7d8f903503/);
+  assert.ok(record.references.some(ref=>ref.url.includes("345dff7d8f903503")));
   assert.ok(record.detailedParts.length>=5);
   const photo=record.photos.find(item=>item.sourceUrl.includes("radwell.com"));
   assert.ok(photo && photo.kind==="specific-model");
