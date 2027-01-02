@@ -162,6 +162,9 @@ function updateCheckProgress(){const n=JSON.parse(localStorage.getItem("ip_check
 $("resetChecks").addEventListener("click",()=>{localStorage.removeItem("ip_checks");renderChecklist()});
 function renderReferences(){$("referenceList").innerHTML=refs.map(r=>'<article class="reference"><small>'+r[0]+'</small><h3>'+r[1]+'</h3><p>'+r[3][lang]+'</p><a href="'+r[2]+'" target="_blank" rel="noopener noreferrer">'+tx("refOpen")+' ↗</a></article>').join("")}
 setLanguage(lang);
-$("recordDialogClose")?.addEventListener("click",()=> $("recordDialog")?.close());
-$("recordDialog")?.addEventListener("click",e=>{if(e.target===$("recordDialog"))$("recordDialog").close()});
+document.addEventListener("DOMContentLoaded",()=>{
+  const recordDialog=$("recordDialog");
+  $("recordDialogClose")?.addEventListener("click",()=>recordDialog?.close());
+  recordDialog?.addEventListener("click",e=>{if(e.target===recordDialog)recordDialog.close()});
+});
 if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});

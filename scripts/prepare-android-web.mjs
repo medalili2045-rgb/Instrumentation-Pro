@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const out = resolve(root, "www");
+// Keep the latest mobile home spacing and refreshed PWA cache in the APK bundle.
 const files = [
   "index.html", "styles.css", "app.js", "manifest.webmanifest", "icon.svg",
   "icon-192.png", "icon-512.png", "sw.js", "field-lab-core.js", "field-lab.js",

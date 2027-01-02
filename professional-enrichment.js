@@ -1045,6 +1045,7 @@
     "valves-cv-globe":["valves-fcv","valves-cv-ball","valves-cv-gate"],
     "valves-pos":["valves-fcv","valves-aov","valves-ip","valves-afr","valves-vb"],
     "valves-aov":["valves-mov","valves-pos","valves-ip"],
+    "hydraulic-valve-actuator":["valves-fcv","valves-pos","valves-aov","valves-mov","hydraulic-hpu-valves-accumulators"],
     "piping-flg-wn":["piping-flg-so","piping-flg-bl","piping-flg-lj","piping-flange-joint"],
     "piping-flg-so":["piping-flg-wn","piping-flg-sw","piping-flg-thd"],
     "piping-gsk-sw":["piping-gsk-rtj","piping-flange-joint"],
