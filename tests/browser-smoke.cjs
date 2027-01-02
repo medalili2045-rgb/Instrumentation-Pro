@@ -145,6 +145,29 @@ async function selectCategory(page, categoryId) {
             await page.locator("#recordDialogContent .tech-dossier").waitFor({ state: "visible" });
             const dossierTitle = await page.locator("#recordDialogTitle").innerText();
             assert.ok(dossierTitle.trim().length > 0, "Device dossier must have a title");
+            const dossierTabIds = await page.locator(".ip-dossier-tab").evaluateAll(nodes =>
+              nodes.map(node => node.dataset.ipDossierTab)
+            );
+            assert.deepEqual(dossierTabIds, [
+              "overview", "parts", "specs", "install", "wiring", "config",
+              "calibration", "faults", "maintenance", "safety", "related", "manuals"
+            ], "Device dossier must expose the 12 agreed sections");
+            await page.locator('[data-ip-dossier-tab="calibration"]').click();
+            const calibrationPane = page.locator('[data-ip-dossier-panel="calibration"]');
+            await calibrationPane.waitFor({ state: "visible" });
+            assert.match(await calibrationPane.innerText(), /لا توجد هنا خطوات معايرة|No model-specific calibration steps/);
+            await page.locator('[data-ip-dossier-tab="wiring"]').click();
+            const wiringPane = page.locator('[data-ip-dossier-panel="wiring"]');
+            await wiringPane.waitFor({ state: "visible" });
+            assert.match(await wiringPane.innerText(), /الرسم التوضيحي|illustration in this dossier/);
+            await page.locator('[data-ip-dossier-tab="faults"]').click();
+            await page.locator('[data-ip-dossier-panel="faults"]').waitFor({ state: "visible" });
+            await page.locator('[data-ip-dossier-tab="overview"]').click();
+            assert.equal(
+              await page.locator('[data-ip-dossier-tab="overview"]').getAttribute("aria-selected"),
+              "true",
+              "Overview tab must update its accessible selected state"
+            );
             fs.mkdirSync(path.join(root, "test-results"), { recursive: true });
             await page.screenshot({ path: path.join(root, "test-results", "home-" + width + "px.png"), fullPage: true });
             await page.screenshot({ path: path.join(root, "test-results", "dossier-" + width + "px.png") });
