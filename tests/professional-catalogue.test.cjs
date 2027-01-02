@@ -580,6 +580,7 @@ test("tags-first and names-first preferences adjust search ranking predictably",
 });
 
 test("category browsing returns the selected category when the search field is blank",()=>{
+  search.buildIndex();
   assert.ok(search.searchRecords("","piping").length>0);
   assert.ok(search.searchRecords("","bolting").length>0);
   assert.ok(search.searchRecords("","mechanical").length>0);
