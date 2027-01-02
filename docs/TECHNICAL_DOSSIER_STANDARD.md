@@ -31,3 +31,10 @@ Prioritise pressure/DP, temperature, level, flow, control valves/positioners, sw
 - Reuse one shared renderer for the equipment detail view so transmitter and non-transmitter records do not display duplicated or conflicting fault panels.
 - Preserve evidence scope: a family-level case is not an exact-model procedure. Exact terminal checks, configuration changes, trims, pressure-boundary work and hazardous-area actions require the matching manual and approved site documents.
 - Each corrective action must follow from the diagnostic result and include post-repair verification; avoid presenting an unverified first response as a confirmed repair.
+
+
+## Structured fault coverage expansion — 2027-01-02
+- Add bilingual, equipment-owned diagnostic cases for RTD, thermocouple, electromagnetic flow, DP flow, control valves, digital positioners, fixed gas detection, pH analyzers and inductive proximity sensors.
+- Each case contains symptom, likely causes, verification, corrective action, safety boundary and evidence scope; all fields are rendered in the same equipment dossier and indexed for reverse search.
+- Attach manufacturer documentation at record level. Examples: Rosemount 644 sensor alarms; Promag 10 EPD; SITRANS P DS III DP commissioning; Fisher DVC6200 travel deviation and I/P/relay troubleshooting; MSA ULTIMA X5000 fault messages; Liquiline CM44P electrode diagnostics; Pepperl+Fuchs NJ10 model datasheet.
+- Never generalize model-specific voltage, fault codes, sensor wiring, valve travel, calibration menus or Ex behavior to adjacent variants. Confirm exact order code, electronics, protocol and revision.
