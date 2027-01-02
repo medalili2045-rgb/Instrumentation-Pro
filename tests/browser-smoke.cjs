@@ -140,6 +140,7 @@ async function selectCategory(page, categoryId) {
         await assertNoHorizontalOverflow(page, width);
       }
       const categoryCount = await page.locator(".ip-category-card").count();
+      assert.equal(await page.locator(".ip-quick-actions button").count(), 6, "Home must expose six agreed quick actions");
       assert.equal(categoryCount, 12, "Expected 12 home categories at " + width + "px");
       await assertBottomNavigation(page, width);
       await assertNoHorizontalOverflow(page, width);
@@ -197,6 +198,9 @@ async function selectCategory(page, categoryId) {
 
         await page.locator("#ipSettingsButton").click();
         await page.locator("#ipSettingTheme").waitFor({ state: "visible" });
+        for (const selector of ['[data-tx-setting="sound"]','[data-tx-setting="narration"]','[data-tx-setting="autoRotate"]','[data-tx-setting="motion"]','[data-tx-setting="fontScale"]','[data-tx-setting="units"]','#txVoice']) {
+          await page.locator("#txSettingsRoot " + selector).waitFor({ state: "visible" });
+        }
         await page.locator("#ipSettingTheme").selectOption("light");
         await page.reload({ waitUntil: "networkidle" });
         const theme = await page.locator("html").getAttribute("data-ip-theme");
@@ -214,7 +218,7 @@ async function selectCategory(page, categoryId) {
       viewports: [320, 360, 390, 430],
       categoryCards: 12,
       categoryInteractionsAt360: results,
-      checks: ["responsive width", "no horizontal document overflow", "true home screenshot", "RTL/LTR switching", "all 12 category filters", "actuator/valve dossier opening", "detailed drawing visible in Parts tab", "settings persistence", "uncaught page errors"]
+      checks: ["responsive width", "no horizontal document overflow", "true home screenshot", "six home quick actions", "RTL/LTR switching", "all 12 category filters", "integrated sound, narration, motion, font-scale and unit settings", "actuator/valve dossier opening", "detailed drawing visible in Parts tab", "settings persistence", "uncaught page errors"]
     }, null, 2));
   } finally {
     await browser.close();
