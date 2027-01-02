@@ -402,7 +402,7 @@
       ,related:["automation-mcc-switchgear","automation-transformer","automation-generator","automation-motor-induction"],layer:"electrical-equipment"
     },
     {
-      id:"utilities-instrument-air-system",category:"mechanical",tag:"IA",en:"Instrument air system",ar:"نظام هواء الأجهزة",
+      id:"utilities-instrument-air-system",category:"utilities",tag:"IA",en:"Instrument air system",ar:"نظام هواء الأجهزة",
       aliases:["instrument air","compressed air treatment","air receiver","instrument air dryer","هواء الأجهزة","شبكة الهواء المضغوط"],
       manufacturers:["Atlas Copco","Parker","SMC","Kaeser"],
       models:["Oil-free compressor / dryer / receiver / filtration package families"],
@@ -423,7 +423,7 @@
       ,related:["mechanical-compressor-screw","mechanical-compressor-reciprocating","mechanical-air-dryer","pneumatic-air-preparation-cylinders","valves-pos","valves-ip"],layer:"utilities"
     },
     {
-      id:"utilities-steam-condensate-system",category:"mechanical",tag:"STM",en:"Steam and condensate system",ar:"نظام البخار والمكثفات",
+      id:"utilities-steam-condensate-system",category:"utilities",tag:"STM",en:"Steam and condensate system",ar:"نظام البخار والمكثفات",
       aliases:["steam distribution","condensate return","steam trap station","steam header","شبكة البخار","خط المكثفات"],
       manufacturers:["Spirax Sarco","TLV","Armstrong International","Watson McDaniel"],
       models:["Thermodynamic / float-thermostatic / inverted-bucket steam trap families"],
@@ -444,7 +444,7 @@
       ,related:["mechanical-boiler-steam-generator","mechanical-turbine-steam","mechanical-heat-exchanger-shell-tube","mechanical-heat-exchanger-plate","piping-trap"],layer:"utilities"
     },
     {
-      id:"safety-fire-gas-system",category:"automation",tag:"FGS",en:"Fire and gas detection system",ar:"نظام كشف الحريق والغاز",
+      id:"safety-fire-gas-system",category:"safety",tag:"FGS",en:"Fire and gas detection system",ar:"نظام كشف الحريق والغاز",
       aliases:["fire and gas","F&G","gas detection system","flame detection system","كواشف الغاز","نظام الحريق والغاز"],
       manufacturers:["Honeywell","Dräger","MSA","Det-Tronics","Emerson"],
       models:["Fixed gas detector / flame detector / fire panel families"],
@@ -465,7 +465,7 @@
       ,related:["analysis-gd","analysis-fd","automation-mcc-switchgear","automation-ups-battery","mechanical-pressure-vessel"],layer:"safety-systems"
     },
     {
-      id:"safety-firefighting-system",category:"mechanical",tag:"FIRE",en:"Industrial fire protection system",ar:"نظام مكافحة الحريق الصناعي",
+      id:"safety-firefighting-system",category:"safety",tag:"FIRE",en:"Industrial fire protection system",ar:"نظام مكافحة الحريق الصناعي",
       aliases:["firewater system","fire pump","fire hydrant","sprinkler system","deluge system","شبكة مكافحة الحريق","مضخة الحريق"],
       manufacturers:["NAFFCO","Johnson Controls","Victaulic","Grundfos"],
       models:["Firewater pump / hydrant / deluge / sprinkler system families"],
@@ -486,7 +486,7 @@
       ,related:["mechanical-pump-cent","mechanical-storage-tank","automation-mcc-switchgear","safety-fire-gas-system"],layer:"safety-systems"
     },
     {
-      id:"mechanical-lifting-hoist-crane",category:"mechanical",tag:"LIFT",en:"Industrial lifting equipment / hoist",ar:"معدات الرفع الصناعية / الرافعة",
+      id:"mechanical-lifting-hoist-crane",category:"workshop",tag:"LIFT",en:"Industrial lifting equipment / hoist",ar:"معدات الرفع الصناعية / الرافعة",
       aliases:["overhead crane","chain hoist","wire rope hoist","lifting equipment","رافعة علوية","ونش","رافعة سلسلة"],
       manufacturers:["Konecranes","Demag","ABUS","STAHL CraneSystems"],
       models:["Electric chain hoist / wire-rope hoist / overhead crane families"],
