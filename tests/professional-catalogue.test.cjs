@@ -383,9 +383,9 @@ test("valve, piping, mechanical and bolting Arabic references are complete", () 
 });
 
 
-test("all 161 catalogue records have full Arabic technical base fields", () => {
+test("all 162 catalogue records have full Arabic technical base fields", () => {
   const layer=sandbox.window.InstrumentationArabicTechnicalContent;
-  assert.equal(records.length,161);
+  assert.equal(records.length,162);
   assert.equal(layer.translatedRecordCount,records.length);
   assert.equal(new Set(layer.recordIds).size,records.length);
   for(const record of records) {
@@ -546,7 +546,7 @@ test("catalogue detail modal uses one technical dossier renderer",()=>{
 
 test("all catalogue records receive a visible specialist or family-level dossier, not an empty fallback",()=>{
   const dossiers=sandbox.window.InstrumentationTechnicalDossiers;
-  assert.equal(records.length,161);
+  assert.equal(records.length,162);
   const without=[];
   for(const record of records){
     const html=dossiers.render(record,"en");
@@ -554,6 +554,17 @@ test("all catalogue records receive a visible specialist or family-level dossier
     assert.match(dossiers.renderCoverage(record,"en"),/tech-coverage/);
   }
   assert.deepEqual(without,[]);
+});
+
+test("hydraulic valve actuator is indexed as a valve-family record and has no invented model codes",()=>{
+  const record=records.find(item=>item.id==="hydraulic-valve-actuator");
+  assert.ok(record,"hydraulic valve actuator must be searchable in the catalogue");
+  assert.equal(record.category,"valves");
+  assert.equal(record.evidenceScope,"family-reference");
+  assert.equal(record.models.length,0);
+  assert.ok(record.aliases.includes("hydraulic rotary actuator"));
+  assert.ok(record.relatedIds.includes("valves-pos"));
+  assert.ok(record.relatedIds.includes("hydraulic-hpu-valves-accumulators"));
 });
 
 test("piping, bolting and mechanical records link to primary standards-publisher sources",()=>{
