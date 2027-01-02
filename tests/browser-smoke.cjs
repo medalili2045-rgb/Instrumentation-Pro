@@ -141,6 +141,12 @@ async function selectCategory(page, categoryId) {
       }
       const categoryCount = await page.locator(".ip-category-card").count();
       assert.equal(await page.locator(".ip-quick-actions button").count(), 6, "Home must expose six agreed quick actions");
+      const photoAction = page.locator('[data-ip-action="photo"]');
+      assert.equal(await photoAction.getAttribute("data-ip-ar"), "قراءة لوحة البيانات بالصورة", "Photo action must describe its real nameplate lookup scope");
+      assert.equal(await photoAction.getAttribute("data-ip-en"), "Photo-assisted nameplate lookup");
+      assert.equal(await page.locator("header .brand .logo").innerText(), "AIX");
+      assert.equal(await page.locator("header .brand b").count(), 0, "Avoid a duplicate AIX wordmark beside the compact logo");
+      assert.equal(await page.locator("footer").innerText().includes("v1.8.0"), false, "Do not show the stale pre-AIX version");
       assert.equal(categoryCount, 12, "Expected 12 home categories at " + width + "px");
       await assertBottomNavigation(page, width);
       await assertNoHorizontalOverflow(page, width);
