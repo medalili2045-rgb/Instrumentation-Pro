@@ -347,5 +347,23 @@
     ]
   };
   for (const record of entries) record.references.push(...(supportDeviceManuals[record.id] || []));
+  const flowElementManuals = {
+    "flow-ft-turb":[
+      {label:"Hoffer turbine flowmeters — official operating/performance/installation guidance",url:"https://hofferflow.com/turbine-flow-meters/"},
+      {label:"Hoffer technical manuals — turbine and positive-displacement flowmeters",url:"https://hofferflow.com/technical-manuals/"}
+    ],
+    "flow-fe-orifice":[
+      {label:"Daniel Primary Flow Elements — official operation, installation and maintenance manual for orifice meters",url:"https://daniel.com/wp-content/uploads/2025/08/Daniel-OM-Manual-For-Primary-Flow-Elements_082025.pdf"}
+    ],
+    "flow-fe-venturi":[
+      {label:"Daniel Primary Flow Elements — official Venturi installation and maintenance manual",url:"https://daniel.com/wp-content/uploads/2025/08/Daniel-OM-Manual-For-Primary-Flow-Elements_082025.pdf"},
+      {label:"KROHNE Venturi tube — official engineered primary element specifications",url:"https://www.krohne.com/en-uk/products/pressure-measurement/primary-flow-elements/engineered-primary-flow-elements/venturi-tube"}
+    ],
+    "flow-fe-pitot":[
+      {label:"Emerson Rosemount 485 Annubar — official product family and installation guide",url:"https://www.emerson.com/en/measurement-instrumentation/products/rosemount-485-annubar-primary-element"},
+      {label:"Emerson Rosemount 485 Annubar Flo-Tap — official quick start guide",url:"https://www.emerson.com/is/content/emerson/en/measurement-instrumentation/technical/products/dp-flow/documents/doc-rosemount-485-00825-0500-4809.pdf"}
+    ]
+  };
+  for (const record of entries) record.references.push(...(flowElementManuals[record.id] || []));
   window.InstrumentationProfessionalCatalogue = entries;
 })();
