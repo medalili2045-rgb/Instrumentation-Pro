@@ -8,6 +8,7 @@
     temperature:{ar:"الحرارة",en:"Temperature"},
     level:{ar:"المستوى",en:"Level"},
     flow:{ar:"التدفق",en:"Flow"},
+    speed:{ar:"السرعة والحساسات المغناطيسية",en:"Speed & magnetic pickups"},
     analysis:{ar:"التحليل وكشف الغاز",en:"Analysis & gas detection"},
     switches:{ar:"المفاتيح والحساسات",en:"Switches & sensors"},
     valves:{ar:"الصمامات والمشغلات",en:"Valves & actuators"},
@@ -206,6 +207,7 @@
     let html='<div class="pro-detail-heading"><div><small>'+esc(category)+' · '+esc(tr("tag"))+': '+esc(r.tag||"—")+'</small><h3>'+esc(displayName(r))+'</h3></div><button type="button" class="ghost" id="proBack">'+esc(tr("back"))+'</button></div>';
     html+='<div class="pro-detail-models"><b>'+esc(tr("models"))+'</b><p>'+esc(models.join(" · ")||"—")+'</p></div>';
     html+=window.InstrumentationTechnicalDossiers?.renderCoverage(r,lang())||"";
+    html+=window.InstrumentationTechnicalDossiers?.render(r,lang())||"";
     if(hasArabicGaps)html+='<p class="pro-language-note">بعض الحقول التفصيلية لهذا الجهاز ما زالت معروضة بالنص الإنجليزي الأصلي، ويُشار إليها بوضوح في عنوان الحقل.</p>';
     html+='<div class="pro-detail-grid">';
     if(r.principle)html+='<article><h4>'+esc(technicalHeading("principle"))+'</h4><p>'+esc(technicalValue("principle"))+'</p></article>';
