@@ -148,10 +148,19 @@
     return score;
   }
 
-  window.InstrumentationCatalogueSearch = {normalize, scoreRecord, buildIndex};
+  window.InstrumentationCatalogueSearch = {normalize, scoreRecord, buildIndex, searchRecords};
   const state={query:"",category:"all",selected:null,records:[]};
   function searchRecords(query, category) {
-    return state.records.map(record=>({record,score:scoreRecord(record,query)}))
+    let priority="tags";
+    try { priority=JSON.parse(window.localStorage?.getItem("ip.home-settings.v1")||"{}").searchPriority==="names"?"names":"tags"; } catch (_) {}
+    const q=normalize(query);
+    return state.records.map(record=>{
+      const base=scoreRecord(record,query);
+      const tagMatch=normalize(record.tag).includes(q);
+      const nameMatch=normalize([record.name?.ar,record.name?.en].join(" ")).includes(q);
+      const bonus=priority==="names"?(nameMatch?18:0):(tagMatch?18:0);
+      return {record,score:base+bonus};
+    })
       .filter(x=>x.score>0 && (category==="all" || x.record.category===category))
       .sort((a,b)=>b.score-a.score || String(a.record.name?.en).localeCompare(String(b.record.name?.en)))
       .map(x=>x.record);
