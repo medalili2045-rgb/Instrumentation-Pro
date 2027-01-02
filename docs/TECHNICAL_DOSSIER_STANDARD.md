@@ -50,3 +50,9 @@ Prioritise pressure/DP, temperature, level, flow, control valves/positioners, sw
 - Preserve technology boundaries: optical vs amperometric DO; Pt/Au ORP elements and reference junction; paramagnetic OXYMAT sample/reference gas paths; ULTRAMAT 23 channel fault log and sample conditioning.
 - Attach official manufacturer operating instructions/product-support references. Do not generalize warm-up, gas pressure, fault messages, sensor calibration or hazardous-area details across analyzer families.
 - Add Arabic/French synonyms and reverse-search tests for analyzer fault terms.
+
+## Pressure, conductive level, rotameter and PSV expansion — 2027-01-02
+- Add bilingual dossiers and structured cases for Danfoss KP high/low pressure switches, Endress+Hauser Liquipoint FTW31/FTW33 conductive level switches, Temposonics Level Plus Model MG magnetostrictive transmitters, KROHNE DK32/34/37 variable-area flowmeters and Emerson Crosby BP pressure relief valves.
+- Preserve exact variant boundaries: HP/LP reset and cut-in/out; FTW33 F270/LED/load diagnostics; MG Missing Magnet/VCF/protocol; DK32/34/37 installation orientation; Crosby PSV set-pressure and certification.
+- Attach official manufacturer references and photos where verified; no unsupported generic image or field set-pressure adjustment is used.
+- Add Arabic/French search aliases and regression tests.
