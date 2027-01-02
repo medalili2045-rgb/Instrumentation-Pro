@@ -1052,6 +1052,32 @@
       T("Temperature element","عنصر قياس الحرارة","Provides temperature input for configured compensation.","يوفر مدخل الحرارة للتعويض المضبوط."),
       T("Sensor body / insulation","جسم الحساس / العزل","Holds electrodes and provides chemical/mechanical protection.","يثبت الأقطاب ويوفر الحماية الكيميائية والميكانيكية."),
       T("Memosens connector / cable","موصل Memosens / الكابل","Carries digital sensor data and measurement signal to the transmitter.","ينقل بيانات الحساس الرقمية وإشارة القياس إلى المرسل.")
+    ],
+    "analysis-ait-do":[
+      T("Optical fluorescence cap","غطاء الفلورة البصري","Contains the oxygen-sensitive fluorescent layer used by the optical sensor.","يحتوي طبقة الفلورة الحساسة للأكسجين في الحساس البصري."),
+      T("Sensor optics","بصريات الحساس","Excites and reads fluorescence response to determine dissolved oxygen.","تثير الفلورة وتقيس استجابتها لتحديد الأكسجين المذاب."),
+      T("Temperature element","عنصر قياس الحرارة","Provides temperature input for measurement compensation.","يوفر مدخل الحرارة لتعويض القياس."),
+      T("Memosens head and cable","رأس وكابل Memosens","Transfers digital measurement and sensor data to the transmitter.","ينقل القياس الرقمي وبيانات الحساس إلى المرسل.")
+    ],
+    "analysis-ait-orp":[
+      T("Platinum or gold sensing element","عنصر قياس بلاتين أو ذهب","Develops the ORP potential with respect to the reference system.","يولد جهد ORP بالنسبة إلى النظام المرجعي."),
+      T("Reference electrode","القطب المرجعي","Provides the reference potential for ORP measurement.","يوفر الجهد المرجعي لقياس ORP."),
+      T("PTFE junction / diaphragm","وصلة PTFE / الحجاب","Maintains ionic contact while limiting contamination.","تحافظ على الاتصال الأيوني مع الحد من التلوث."),
+      T("Glass shaft and Memosens head","الساق الزجاجية ورأس Memosens","Provides chemical protection and digital sensor connection.","يوفر الحماية الكيميائية والاتصال الرقمي للحساس.")
+    ],
+    "analysis-ait-o2":[
+      T("Sample gas path","مسار غاز العينة","Carries conditioned sample gas through the measuring module.","ينقل غاز العينة المهيأ عبر وحدة القياس."),
+      T("Reference gas path","مسار الغاز المرجعي","Supplies the reference gas specified for the selected measuring range.","يوفر الغاز المرجعي المحدد لمجال القياس المختار."),
+      T("Paramagnetic measuring chamber","حجرة القياس البارامغناطيسية","Creates the measurement response to oxygen concentration in OXYMAT 7.","تنشئ استجابة القياس لتركيز الأكسجين في OXYMAT 7."),
+      T("Microflow sensor and pressure sensor","حساس التدفق الدقيق وحساس الضغط","Detects the measuring signal and compensates for sample pressure changes.","يكشف إشارة القياس ويعوض تغيرات ضغط العينة."),
+      T("Heater and temperature control","السخان والتحكم الحراري","Maintains the required measuring-chamber temperature.","يحافظ على درجة حرارة حجرة القياس المطلوبة.")
+    ],
+    "analysis-ait-gas":[
+      T("IR source","مصدر الأشعة تحت الحمراء","Emits radiation through the gas measurement path.","يبعث الأشعة عبر مسار قياس الغاز."),
+      T("Sample cell / optical path","خلية العينة / المسار البصري","Contains the sample gas and optical measurement path.","تحتوي غاز العينة ومسار القياس البصري."),
+      T("IR detector and filter","كاشف IR والمرشح","Measures wavelength-dependent absorption for the configured gas component.","يقيس الامتصاص المعتمد على الطول الموجي لمكون الغاز المضبوط."),
+      T("Sample conditioning and flow indication","تهيئة العينة ومؤشر التدفق","Conditions sample gas and indicates the flow state where fitted.","يهيئ غاز العينة ويبين حالة التدفق عند توفره."),
+      T("O2 sensor where fitted","حساس O2 عند تركيبه","Provides the oxygen channel on applicable ULTRAMAT 23 configurations.","يوفر قناة الأكسجين في تكوينات ULTRAMAT 23 المناسبة.")
     ]
   };
 
@@ -1117,6 +1143,9 @@
     ],
     "switches-pickup":[
       {url:"https://www.barksdale.com/sites/default/files/products/Mag%20PIckup.png",alt:"Dynalco magnetic pickup speed sensor",caption:"Official Dynalco magnetic pickup family photograph; not an exact M155 dimensioned view.",source:"Barksdale / Dynalco",sourceUrl:"https://www.barksdale.com/products/dynalco-magnetic-pickups",license:"Manufacturer-hosted image; reuse subject to Barksdale website terms",kind:"product-family"}
+    ],
+    "analysis-ait-do":[
+      {url:"https://www.de.endress.com/__image/a/42254/ar/1-1/w/512/t/jpg/b/ffffff/n/true/fn/COS61D_front.jpg",alt:"Endress+Hauser Oxymax COS61D optical dissolved oxygen sensor",caption:"Official Oxymax COS61D sensor photograph; confirm exact cable/head and order-code variant.",source:"Endress+Hauser",sourceUrl:"https://www.endress.com/en/field-instruments-overview/liquid-analysis-product-overview/oxygen-optical-sensor-cos61d",license:"Manufacturer-hosted image; reuse subject to Endress+Hauser website terms",kind:"specific-model"}
     ],
     "analysis-ait-cond":[
       {url:"https://www.fr.endress.com/__image/a/1453982/k/c0aa3bd546db59d30689ca36911af93637c42a13/ar/16-9/w/771/t/jpg/b/ffffff/n/true/fn/CM44P_DIN_rail_version.jpg",alt:"Endress+Hauser Liquiline CM44P DIN-rail multi-parameter transmitter",caption:"Official CM44P transmitter photograph; conductivity sensor itself is not shown and must be identified separately by its order code.",source:"Endress+Hauser",sourceUrl:"https://www.fr.endress.com/en/endress-hauser-group/press-center/news-and-press-releases/surveillance-process-simplicite",license:"Manufacturer-hosted image; reuse subject to Endress+Hauser website terms",kind:"product-family"}
