@@ -207,3 +207,19 @@ test("family-level fallback dossier renders bilingual technical and safety secti
     assert.match(api.renderCoverage(record,language),/Recorded content coverage|تغطية المعلومات/);
   }
 });
+
+test("previously uncovered core families now have bilingual diagnostics with manufacturer source links",()=>{
+ const ids=["pressure-pt","pressure-pdt","pressure-pg","temperature-te-rtd","temperature-tt","level-lt-radar","level-lt-gwr","level-lt-ult","level-lt-dp","flow-ft-coriolis","valves-cv-sol","calibration-f754"];
+ for(const id of ids){
+  const cases=api.getDiagnostics(id);assert.ok(cases.length>0,id+" diagnostic case missing");
+  for(const item of cases){
+   for(const field of ["symptom","causes","verification","correctiveAction","safety","evidenceScope"])assert.ok(item[field]?.ar&&item[field]?.en,id+" missing "+field);
+   assert.ok(item.sources?.length>0,id+" manufacturer references missing");
+   for(const ref of item.sources)assert.match(ref.url,/^https:\/\//);
+  }
+  const html=api.render({id},"en");assert.match(html,/Diagnostic cases/);assert.match(html,/Manufacturer references/);assert.match(api.searchText(id),/sources/);
+ }
+ assert.match(api.searchText("pressure-pt"),/Plugged Impulse Line/);
+ assert.match(api.searchText("level-lt-ult"),/Confidence Threshold/);
+ assert.match(api.searchText("calibration-f754"),/HART Mode/);
+});
