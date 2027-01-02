@@ -140,6 +140,17 @@ test("manifold conductivity flame and pickup diagnostics are reverse searchable"
   assert.ok(search.scoreRecord(byId("switches-pickup"),"سرعة")>0);
 });
 
+test("DO ORP OXYMAT and ULTRAMAT diagnostics are reverse searchable",()=>{
+  const byId=id=>records.find(record=>record.id===id);
+  for(const [id,q] of [
+    ["analysis-ait-do","fluorescence cap"],["analysis-ait-orp","PTFE junction"],
+    ["analysis-ait-o2","warm-up time exceeded"],["analysis-ait-gas","logbook faults"]
+  ])assert.ok(search.scoreRecord(byId(id),q)>0,id+" did not match "+q);
+  assert.ok(search.scoreRecord(byId("analysis-ait-do"),"اكسجين")>0);
+  assert.ok(search.scoreRecord(byId("analysis-ait-orp"),"redox")>0);
+  assert.ok(search.scoreRecord(byId("analysis-ait-gas"),"gaz")>0);
+});
+
 test("specialist dossier symptoms and checks are searchable from non-transmitter equipment profiles", () => {
   const byId = id => records.find(record => record.id === id);
   assert.ok(search.scoreRecord(byId("temperature-te-tc"), "CJC") > 0, "thermocouple CJC diagnostics must find the thermocouple profile");
