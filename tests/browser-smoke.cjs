@@ -66,45 +66,39 @@ async function assertNoHorizontalOverflow(page, width) {
 
 async function selectCategory(page, categoryId) {
   const category = page.locator('[data-ip-category="' + categoryId + '"]');
-  // A fixed bottom navigation bar is outside the document's scroll viewport.
-  // Center the target before tapping so the test does not click through the bar.
-  await category.evaluate(node => node.scrollIntoView({
-    block: "center",
-    inline: "nearest",
-    behavior: "instant"
-  }));
+  await category.evaluate(node => {
+    node.scrollIntoView({ block: "center", inline: "nearest", behavior: "instant" });
+    const nav = document.querySelector(".ip-bottom-nav");
+    if (!nav) return;
+    const navTop = nav.getBoundingClientRect().top;
+    const rect = node.getBoundingClientRect();
+    const overlap = rect.bottom - navTop;
+    if (overlap > 0) {
+      window.scrollBy({ top: overlap + 16, left: 0, behavior: "instant" });
+    }
+  });
   const hitTest = await category.evaluate(node => {
     const rect = node.getBoundingClientRect();
     const x = rect.left + rect.width / 2;
     const y = rect.top + rect.height / 2;
     const hit = document.elementFromPoint(x, y);
-    const chain = [];
-    for (let item = hit; item && chain.length < 5; item = item.parentElement) {
-      const style = getComputedStyle(item);
-      chain.push({
-        tag: item.tagName,
-        id: item.id || null,
-        className: typeof item.className === "string" ? item.className : null,
-        pointerEvents: style.pointerEvents,
-        position: style.position,
-        zIndex: style.zIndex
-      });
-    }
+    const nav = document.querySelector(".ip-bottom-nav");
+    const navRect = nav?.getBoundingClientRect();
     return {
       x,
       y,
       rect: { top: rect.top, right: rect.right, bottom: rect.bottom, left: rect.left },
+      navTop: navRect?.top ?? null,
       centerInViewport: x >= 0 && x < window.innerWidth && y >= 0 && y < window.innerHeight,
       targetReceivesTap: hit === node || node.contains(hit),
-      interceptedBy: hit?.closest(".ip-bottom-nav")?.getAttribute("data-ip-bottom") || null,
-      hitChain: chain
+      hitInBottomNavigation: Boolean(hit?.closest(".ip-bottom-nav"))
     };
   });
   if (!hitTest.centerInViewport || !hitTest.targetReceivesTap) {
     fs.mkdirSync(path.join(root, "test-results"), { recursive: true });
     await page.screenshot({
       path: path.join(root, "test-results", "tap-obscured-" + page.viewportSize().width + "px.png"),
-      fullPage: true
+      fullPage: false
     });
   }
   assert.ok(
