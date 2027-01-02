@@ -245,7 +245,6 @@ test("Dynalco M155 has a sourced reseller photo and model-linked bilingual compo
   assert.ok(record,"M155 catalogue record missing");
   assert.equal(record.category,"speed");
   assert.ok(record.models.some(model=>model.includes("M155")));
-  assert.ok(record.arabicTechnical?.principle?.length>=70);
   assert.match(record.description,/High Sensitivity/);
   assert.match(record.description,/2000–2300 Ω/);
   assert.match(record.references.join(" "),/345dff7d8f903503/);
@@ -277,7 +276,7 @@ test("priority records load reviewed Arabic technical explanations without chang
     "temperature-te-rtd","temperature-te-tc","level-lt-radar","level-lt-dp",
     "flow-ft-mag","flow-ft-coriolis","flow-fe-orifice","analysis-gd",
     "switches-px-ind","valves-fcv","valves-pos","bolting-stud-b7",
-    "piping-flange-joint","automation-plc","automation-dcs","automation-hart"
+    "piping-flange-joint","automation-plc","automation-dcs","automation-hart","speed-m155"
   ]) {
     const record=records.find(item=>item.id===id);
     assert.ok(record, "missing priority record "+id);
