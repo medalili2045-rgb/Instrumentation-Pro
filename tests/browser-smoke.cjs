@@ -142,7 +142,8 @@ async function selectCategory(page, categoryId) {
           if (id === "actuation-valves") {
             await page.locator("#professionalResults .pro-result-card").first().click();
             await page.locator("#recordDialog[open]").waitFor({ state: "visible" });
-            await page.locator("#recordDialogContent .tech-dossier").waitFor({ state: "visible" });
+            await page.locator("#recordDialogContent .ip-dossier-tabs").waitFor({ state: "visible" });
+            await page.locator('[data-ip-dossier-panel="overview"]').waitFor({ state: "visible" });
             const dossierTitle = await page.locator("#recordDialogTitle").innerText();
             assert.ok(dossierTitle.trim().length > 0, "Device dossier must have a title");
             const dossierTabIds = await page.locator(".ip-dossier-tab").evaluateAll(nodes =>
