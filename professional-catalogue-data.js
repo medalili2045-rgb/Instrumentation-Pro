@@ -241,5 +241,29 @@
     ]
   };
   for (const record of entries) record.references.push(...(extendedManuals[record.id] || []));
+  const diagnosticManuals = {
+    "temperature-te-rtd":[{label:"Emerson Rosemount 644 — official reference manual, sensor open/short diagnostics",url:"https://www.emerson.com/is/content/emerson/en/measurement-instrumentation/technical/products/temperature/documents/doc-rosemount-00809-0200-4728.pdf"}],
+    "temperature-te-tc":[{label:"Emerson Rosemount 644 — official reference manual, thermocouple input and sensor diagnostics",url:"https://www.emerson.com/is/content/emerson/en/measurement-instrumentation/technical/products/temperature/documents/doc-rosemount-00809-0200-4728.pdf"}],
+    "flow-ft-mag":[
+      {label:"Endress+Hauser Proline Promag 10 — official operating instructions, EPD and empty/full pipe adjustment",url:"https://bdih-download.endress.com/file/f53b008249828da709590ec96a7bf3e9/BA00082DEN_1917.pdf"},
+      {label:"Endress+Hauser Promag 10 HART — official device parameter description, EPD adjustment",url:"https://bdih-download.endress.com/files/DLA/005056A500261EEBB1F22D6DEDC80D90/GP01157DEN_0121.pdf"}
+    ],
+    "flow-ft-dp":[{label:"Siemens SITRANS P DS III HART — official operating instructions, DP flow commissioning and fault current",url:"https://cache.industry.siemens.com/dl/files/649/81254649/att_99492/v1/A5E00047092-09en_DS3_HART_Ex_OI_en-US.pdf"}],
+    "valves-fcv":[
+      {label:"Emerson Fisher FIELDVUE DVC6200 — official instruction manual D103605X012",url:"https://www.emerson.co.jp/is/content/emerson/en/final-control/flow-controls/documents/instruction-manual-fieldvue-dvc6200-hw2-digital-valve-controller-en.pdf"},
+      {label:"Emerson Fisher FIELDVUE DVC6200 — official valve diagnostics bulletin",url:"https://www.emerson.co.jp/is/content/emerson/en/final-control/flow-controls/documents/d103423x012.pdf"}
+    ],
+    "valves-pos":[{label:"Emerson Fisher FIELDVUE DVC6200 — official instruction manual, I/P and relay troubleshooting",url:"https://www.emerson.co.jp/is/content/emerson/en/final-control/flow-controls/documents/instruction-manual-fieldvue-dvc6200-hw2-digital-valve-controller-en.pdf"}],
+    "analysis-gd":[
+      {label:"MSA ULTIMA X5000 — official troubleshooting table",url:"https://docs.msasafety.com/x5000/en-us/ULTIMA%20X5000%20Gas%20monitor/Troubleshooting.htm"},
+      {label:"MSA ULTIMA X5000 — official safety manual",url:"https://site.msagasmonitors.com/MSA/pdf/ULTIMA%20X5000_10177362_rev01_US.pdf"}
+    ],
+    "analysis-ait-ph":[{label:"Endress+Hauser Liquiline CM44P — official operating instructions, pH glass/reference electrode diagnostics",url:"https://bdih-download.endress.com/files/DLA/005056A500261EEE9FAF77E47149C52F/BA01570CFR_0923-00.pdf"}],
+    "switches-px-ind":[
+      {label:"Pepperl+Fuchs NJ10-30GM50-E2-V1-3G-3D — official model datasheet",url:"https://www.pepperl-fuchs.com/en-au/products-gp25581/115420"},
+      {label:"Pepperl+Fuchs — inductive sensor operating principle and valve position feedback",url:"https://blog.pepperl-fuchs.com/en/2022/valve-position-feedback-with-dual-inductive-sensors/"}
+    ]
+  };
+  for (const record of entries) record.references.push(...(diagnosticManuals[record.id] || []));
   window.InstrumentationProfessionalCatalogue = entries;
 })();
