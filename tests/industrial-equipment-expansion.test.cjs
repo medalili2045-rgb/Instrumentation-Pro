@@ -80,3 +80,13 @@ test("equipment relationships connect process, utilities, electrical drives and 
   assert.ok(byId(b)?.relatedIds?.includes(a),b+" must link back to "+a);
  }
 });
+
+test("catalogue UI exposes manufacturers and product families as separate discovery levels",()=>{
+ const ui=fs.readFileSync(path.join(root,"professional-catalogue.js"),"utf8");
+ assert.match(ui,/brands:"Manufacturers \/ brands"/);
+ assert.match(ui,/brands:"الشركات المصنعة"/);
+ assert.match(ui,/r\.manufacturers/);
+ assert.match(ui,/tr\("brands"\)/);
+ assert.match(ui,/tr\("models"\)/);
+ assert.match(ui,/\[displayName\(r\),\.\.\.brands,\.\.\.models\]/);
+});
