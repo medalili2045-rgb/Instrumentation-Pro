@@ -2,7 +2,7 @@
 const test=require("node:test"),assert=require("node:assert/strict"),fs=require("node:fs"),vm=require("node:vm"),path=require("node:path");
 const sandbox={window:{}};vm.createContext(sandbox);vm.runInContext(fs.readFileSync(path.join(__dirname,"../technical-dossiers.js"),"utf8"),sandbox);
 const api=sandbox.window.InstrumentationTechnicalDossiers;
-test("specialist dossiers are unique and bilingual",()=>{assert.equal(api.version,"1.1.0");assert.ok(api.count>=25);assert.equal(new Set(api.profileIds).size,api.profileIds.length);for(const id of api.profileIds){const p=api.get(id);assert.ok(p[0]&&p[1]&&p[2]&&p[3]);assert.ok(p[4].length>=2);for(const s of p[4])assert.ok(s[0]&&s[1]&&s[2]&&s[3]);}});
+test("specialist dossiers are unique and bilingual",()=>{assert.equal(api.version,"1.2.0");assert.ok(api.count>=25);assert.equal(new Set(api.profileIds).size,api.profileIds.length);for(const id of api.profileIds){const p=api.get(id);assert.ok(p[0]&&p[1]&&p[2]&&p[3]);assert.ok(p[4].length>=2);for(const s of p[4])assert.ok(s[0]&&s[1]&&s[2]&&s[3]);}});
 test("expanded pressure-switch, vibrating-fork, vortex and ultrasonic dossiers remain bilingual and evidence-scoped",()=>{
   for(const id of ["pressure-ps","level-ls-vib","flow-ft-vortex","flow-ft-ult"]){
     const p=api.get(id);assert.ok(p,id+" dossier missing");assert.ok(p[0]&&p[1]&&p[2]&&p[3]);
@@ -35,6 +35,19 @@ test("new family fault cases use the unified symptom-cause-check-action-safety s
   }
   assert.match(api.render({id:"flow-ft-vortex"},"en"),/Diagnostic cases/);
   assert.match(api.render({id:"flow-ft-vortex"},"en"),/no actual flow/i);
+});
+
+test("RTD, thermocouple, magnetic flow, DP flow, valve, gas, pH and proximity faults are structured",()=>{
+  const ids=["temperature-te-rtd","temperature-te-tc","flow-ft-mag","flow-ft-dp","valves-fcv","valves-pos","analysis-gd","analysis-ait-ph","switches-px-ind"];
+  for(const id of ids){
+    const cases=api.getDiagnostics(id);assert.ok(cases.length>0,id+" structured diagnostic case missing");
+    for(const item of cases)for(const field of ["symptom","causes","verification","correctiveAction","safety","evidenceScope"])
+      assert.ok(item[field]?.ar&&item[field]?.en,id+" missing bilingual "+field);
+    const html=api.render({id},"en");assert.match(html,/Diagnostic cases/);assert.match(html,/Safety/);
+    assert.ok(api.searchText(id).length>100);
+  }
+  assert.match(api.searchText("analysis-gd"),/Zero Calibration Fault/);
+  assert.match(api.searchText("valves-fcv"),/Travel Deviation/);
 });
 
 test("specialist view distinguishes family explanation from exact-model instruction",()=>{const html=api.render({id:"pressure-pt"},"ar");assert.match(html,/مرسل الضغط/);assert.match(html,/عائلة المنتج/);assert.match(html,/لكل موديل/);assert.match(html,/(رمز|رقم) الطلب/);assert.match(html,/LOTO/);});
