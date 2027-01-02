@@ -13,7 +13,7 @@ header .head-actions{gap:8px}
 .ip-home-section-heading p{margin:3px 0 0;color:var(--muted);font-size:12px;line-height:1.7}
 .ip-home-count{font-size:10px;color:var(--muted);border:1px solid var(--line);padding:5px 8px;border-radius:30px;white-space:nowrap}
 .ip-category-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.ip-category-card{scroll-margin-block:14px 124px}min-width:0;min-height:92px;display:flex;align-items:center;gap:10px;padding:13px;text-align:start;border:1px solid var(--line);border-radius:13px;background:linear-gradient(145deg,#142b3b,#0a1722);color:var(--text);cursor:pointer;transition:border-color .16s ease,transform .16s ease}
+.ip-category-card{scroll-margin-block:14px 124px;min-width:0;min-height:92px;display:flex;align-items:center;gap:10px;padding:13px;text-align:start;border:1px solid var(--line);border-radius:13px;background:linear-gradient(145deg,#142b3b,#0a1722);color:var(--text);cursor:pointer;transition:border-color .16s ease,transform .16s ease}
 .ip-category-card:hover,.ip-category-card:focus-visible{border-color:var(--cyan);transform:translateY(-1px);outline:none}
 .ip-category-icon{width:35px;height:35px;flex:0 0 35px;display:grid;place-items:center;border-radius:10px;background:#17394a;color:#9ceaf0;font-size:18px}
 .ip-category-copy{min-width:0;display:grid;gap:5px}
