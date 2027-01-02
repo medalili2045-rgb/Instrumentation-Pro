@@ -41,7 +41,7 @@ const search = sandbox.window.InstrumentationCatalogueSearch;
 
 test("expanded catalogue has broad industrial coverage", () => {
   assert.ok(records.length >= 80, "catalogue should contain at least 80 records");
-  for (const category of ["pressure","temperature","level","flow","analysis","switches","valves","piping","mechanical","bolting","automation"]) {
+  for (const category of ["pressure","temperature","level","flow","analysis","switches","valves","piping","mechanical","bolting","automation","speed"]) {
     assert.ok(records.some(record => record.category === category), "missing category: " + category);
   }
 });
@@ -240,6 +240,19 @@ test("selected catalogue photos include source, caption and attribution", () => 
   }
 });
 
+test("Dynalco M155 has a sourced reseller photo and model-linked bilingual component record",()=>{
+  const record=records.find(item=>item.id==="speed-m155");
+  assert.ok(record,"M155 catalogue record missing");
+  assert.equal(record.category,"speed");
+  assert.ok(record.models.some(model=>model.includes("M155")));
+  assert.ok(record.arabicTechnical?.principle?.length>=70);
+  assert.ok(record.detailedParts.length>=5);
+  const photo=record.photos.find(item=>item.sourceUrl.includes("radwell.com"));
+  assert.ok(photo && photo.kind==="specific-model");
+  assert.match(photo.caption,/Reseller|reseller|illustrative/i);
+  assert.ok(record.references.some(item=>item.url.includes("barksdale.com")));
+});
+
 test("catalogue keeps exact order-code selection explicit instead of inventing full order codes", () => {
   for (const record of records) {
     assert.deepEqual(Array.from(record.orderCodes), [], "unverified full order codes must stay empty: " + record.id);
@@ -315,9 +328,9 @@ test("valve, piping, mechanical and bolting Arabic references are complete", () 
 });
 
 
-test("all 127 catalogue records have full Arabic technical base fields", () => {
+test("all 128 catalogue records have full Arabic technical base fields", () => {
   const layer=sandbox.window.InstrumentationArabicTechnicalContent;
-  assert.equal(records.length,127);
+  assert.equal(records.length,128);
   assert.equal(layer.translatedRecordCount,records.length);
   assert.equal(new Set(layer.recordIds).size,records.length);
   for(const record of records) {
@@ -367,7 +380,8 @@ test("newly expanded diagnostic equipment retains detailed parts, photos and man
     ["flow-fe-pitot","emerson.com",false],["pressure-dpg","wika.com",false],
     ["flow-fs","endress.com",false],["analysis-ait-dp","processsensing.com",false],
     ["switches-ls-limit","honeywell.com",false],["automation-barrier","pepperl-fuchs.com",false],
-    ["analysis-ait-gas","siemens.com",false]
+    ["analysis-ait-gas","siemens.com",false],
+    ["speed-m155","barksdale.com",true]
   ];
   for(const [id,host,hasPhoto] of expected){
     const record=byId(id);assert.ok(record,id+" record missing");
