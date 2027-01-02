@@ -250,7 +250,7 @@
     html+=refs.length?refs.map(ref=>'<a href="'+esc(ref.url)+'" target="_blank" rel="noopener noreferrer">'+esc(ref.label||ref.url)+' ↗</a>').join(""):'<p>'+esc(tr("searchWeb"))+'</p>';
     html+=manufacturerPages.map(ref=>'<a href="'+esc(ref[1])+'" target="_blank" rel="noopener noreferrer">'+esc(ref[0])+' ↗</a>').join("");
     html+='<a href="'+webUrl+'" target="_blank" rel="noopener noreferrer">'+esc(tr("searchWeb"))+' ↗</a></div>';
-    html+=window.InstrumentationTechnicalDossiers?.render(r,lang())||"";
+
     html+='<p class="pro-disclaimer">'+esc(tr("disclaimer"))+'</p>';
     panel.innerHTML=html;
     panel.dataset.contentType="catalogue";delete panel.dataset.tag;
