@@ -252,3 +252,21 @@ test("pneumatic electric and hydraulic actuator dossiers include labeled concept
   assert.match(diagram[4],/Conceptual only/);
  }
 });
+
+
+test("six selected device dossiers embed accessible detailed bilingual technical drawings",()=>{
+  const ids=["pressure-pt","pressure-pdt","temperature-te-rtd","flow-ft-coriolis","valves-fcv","mechanical-pump-cent"];
+  assert.equal(api.version,"1.10.0");
+  for(const id of ids){
+    const p=api.get(id);assert.ok(p,id+" dossier missing");
+    const drawing=p[4].find(section=>section[4]&&section[4].includes("<svg"));
+    assert.ok(drawing,id+" inline drawing missing");
+    assert.ok(drawing[0]&&drawing[1]&&drawing[2]&&drawing[3],id+" drawing notes must be bilingual");
+    assert.match(drawing[4],/<title>/);assert.match(drawing[4],/<desc>/);assert.match(drawing[4],/role="img"/);
+    const html=api.render({id}, "en");
+    assert.match(html,/tech-dossier-model-diagram/);
+    assert.ok(html.includes(drawing[4]),id+" diagram must render inside its own dossier");
+  }
+  assert.match(api.render({id:"mechanical-pump-cent"},"en"),/FAMILY \/ FIELD GUIDE/);
+  assert.match(api.renderCoverage({id:"mechanical-pump-cent"},"en"),/Family-level guide/);
+});
