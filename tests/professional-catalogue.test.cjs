@@ -274,6 +274,7 @@ test("valve actuator, process GC and SIS controller records have scoped manufact
     assert.ok(r.references.some(ref=>ref.url.includes(host)),id+" missing manufacturer source");
     assert.ok(r.detailedParts.length>=6,id+" missing named components");
     assert.ok(r.manufacturerPages.length>=3,id+" missing manufacturer documents");
+    if(["valves-act-657-667","analysis-gc-maxum-ii","automation-sis-1756-l84es"].includes(id))assert.ok(r.photos.some(photo=>photo.kind==="specific-model"||photo.kind==="family"),id+" missing sourced image");
   }
   const safety=records.find(x=>x.id==="automation-sis-1756-l84es");
   assert.ok(safety.models.some(x=>x.includes("1756-L84ES")));
