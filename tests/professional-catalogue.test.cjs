@@ -517,3 +517,15 @@ test("catalogue detail modal uses one technical dossier renderer",()=>{
   assert.equal((body.match(/InstrumentationTechnicalDossiers\?\.render\(r,lang\(\)\)/g)||[]).length,1,
     "the technical dossier must be rendered exactly once in the device detail window");
 });
+
+test("all catalogue records receive a visible specialist or family-level dossier, not an empty fallback",()=>{
+  const dossiers=sandbox.window.InstrumentationTechnicalDossiers;
+  assert.equal(records.length,134);
+  const without=[];
+  for(const record of records){
+    const html=dossiers.render(record,"en");
+    if(!html.includes("tech-dossier"))without.push(record.id);
+    assert.match(dossiers.renderCoverage(record,"en"),/tech-coverage/);
+  }
+  assert.deepEqual(without,[]);
+});
