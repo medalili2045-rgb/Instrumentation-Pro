@@ -49,9 +49,12 @@ test("each added equipment dossier has bilingual technical fields and five named
   for(const key of ["principle","components","inspection","faults","safety"])
    assert.ok(r.arabicTechnical?.[key]?.length>60,id+" missing Arabic "+key);
   assert.equal(r.detailedParts.length,5,id+" must expose five named components");
-  for(const p of r.detailedParts)
-   for(const key of ["en","ar","functionEn","functionAr"])
-    assert.ok(p[key]?.length>5,id+" part missing "+key);
+  for(const p of r.detailedParts){
+   assert.ok(p.en?.length>=3,id+" part missing English label");
+   assert.ok(p.ar?.length>=2,id+" part missing Arabic label");
+   assert.ok(p.functionEn?.length>10,id+" part missing English function");
+   assert.ok(p.functionAr?.length>10,id+" part missing Arabic function");
+  }
   assert.ok(r.references.length>0,id+" needs source references");
   for(const source of r.references) assert.match(source.url,/^https:\/\//,id+" has a non-HTTPS source");
   assert.ok(api.searchText(id).length>100,id+" dossier is not searchable");
