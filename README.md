@@ -6,7 +6,7 @@
 
 - Current development branch contains 134 catalogue records and 53 unique specialist dossier profiles. Counts describe indexed records/profiles, not complete coverage of every manufacturer model or every site-specific drawing.
 - Added bilingual dossiers and three structured diagnostic cases per dossier for Fluke 754, Beamex MC6, Druck DPI 611, Fisher 657/667 diaphragm actuators, Siemens MAXUM edition II process GC, and Rockwell GuardLogix 5580 1756-L84ES (with 1756-L8SP safety-partner scope).
-- Fluke 754 pressure modules corrected to the documented Fluke 700Pxx family. Do not use the earlier 750P wording.
+- Fluke 754 module compatibility is documented carefully: the 753/754 user manual lists 700Pxx modules, while Fluke's current 754 product page also references the 750P Series. Verify the exact module part number and compatibility; neither family should be assumed interchangeable.
 - Fisher 657/667 references now include size-specific manuals D100306X012, D100310X012, D100307X012 and D100311X012, plus safety manual D104327X012. Direct/reverse action is separated from the complete valve assembly's fail position.
 - MAXUM II documentation includes the Siemens 2000596-001 manual and current Valmet lifecycle support; Valmet acquired Siemens' process gas chromatography business in April 2024.
 - GuardLogix 5580 documentation includes official product pages, 1756-UM543 and 1756-TD001. SIL statements are scoped to the complete verified safety function and required controller/partner configuration, not the controller alone.
