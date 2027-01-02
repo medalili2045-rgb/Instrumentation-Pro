@@ -9,7 +9,7 @@
   const make = (x) => ({
     id:x.id, category:x.category, tag:x.tag, name:{en:x.en,ar:x.ar}, aliases:x.aliases,
     manufacturers:x.manufacturers, models:x.models, modelCodes:[], partNumbers:[], orderCodes:[],
-    principle:x.principle, components:x.parts.map(p=>p.en).join("; "),
+    principle:x.principle, components:x.parts.map(p=>p.en+" — "+p.functionEn).join("; "),
     inspection:x.inspection, faults:x.faults, safety:x.safety || commonSafety,
     references:x.refs, manufacturerPages:x.refs.map(r=>[r.label,r.url]),
     detailedParts:x.parts, relatedIds:x.related, photos:[],
