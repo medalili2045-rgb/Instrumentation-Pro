@@ -1,25 +1,16 @@
 # Instrumentation Pro
 
-## Latest development update — equipment diagnostics and actuators (2027-01-02)
+## Latest development update — comprehensive industrial equipment families (2027-01-02)
 
-This work extends the existing app in place; it does not replace its structure or conflate it with ALILI VAYRON.
+This development branch extends the existing application in place; it does not replace the catalogue or change the separate ALILI VAYRON project.
 
-- Added bilingual device-owned diagnostic cases for pressure, DP, Bourdon pressure gauge, RTD, temperature transmitter, radar level, guided-wave radar, ultrasonic level, DP level, Coriolis flow, solenoid valve and Fluke 754.
-- Each new case carries symptom, causes, verification, corrective action, safety boundary, evidence scope and manufacturer references where available.
-- Added French field synonyms to improve search across Arabic, English and French terminology.
-- Added dedicated pneumatic, electric and hydraulic valve-actuator dossiers, including component/function descriptions, inspection, fault diagnosis, fail-action boundaries and safety notes for stored pneumatic/hydraulic/spring energy.
-- Added conceptual SVG functional schematics and sourced product photographs for Fisher 657, Rotork IQ3 and Bettis G-Series hydraulic actuator. Schematics are explicitly not manufacturer CAD or model-specific wiring drawings.
-- Device detail pages retain the equipment-centred structure: references and diagnostics appear inside the selected device record.
-- Updated the PWA offline cache to `instr-pro-v3.41.0`.
-
-### Latest verification
-- 143/143 Node tests pass; JavaScript syntax and PWA/offline asset checks pass.
-- Mobile browser smoke checks pass on the current branch head.
-- Android debug APK build is in progress on the latest branch head; no physical-device test or signed release APK is claimed.
-- PR [#25](https://github.com/medalili2045-rgb/Instrumentation-Pro/pull/25) is open, unmerged and undeployed.
-
-This is a verified expansion, not a claim that every one of the catalogue's model families now has a complete manufacturer-specific manual, terminal schedule, exploded drawing or field procedure. Exact model/order code, wiring, ratings, calibration and work instructions must still be matched to current manufacturer documentation and approved site drawings.
-
+- Added 23 bilingual family-level dossiers covering screw and reciprocating compressors, shell-and-tube and plate heat exchangers, boilers/steam generators, steam turbines, cooling towers, separators, pressure vessels, reactors, mixers, filters, industrial motors, generators, transformers, VFDs, MCC/switchgear, UPS/batteries, instrument-air systems, steam/condensate systems, fire-and-gas, firefighting and lifting equipment.
+- Each new record includes English and Arabic operating principles, component/function labels, inspection points, fault patterns, safety boundaries, manufacturer/family discovery examples and official or authoritative reference links.
+- Added bidirectional related-equipment navigation so process machines connect to drives, utilities, instrumentation and safety systems.
+- The new content is loaded by the web app, added to the PWA offline cache and included in the Android web bundle. Automated tests check record uniqueness, bilingual dossier fields, component coverage, source URLs, search indexing and cross-links.
+- These records are explicitly family-level references. Manufacturer names and product-family examples do not prove the installed model. Exact ratings, materials, limits, wiring, procedures, inspection intervals and spare parts still require the equipment nameplate, exact OEM documentation, approved drawings and site procedures.
+- This branch does not claim all industrial equipment families are covered, does not claim physical Android acceptance or a signed release APK, and does not claim that the AIX welcome video has been exported.
+- CI and mobile browser verification are pending for this branch until the new workflow runs are observed.
 
 **Current release: v1.8.0 — 2027-01-01**
 
