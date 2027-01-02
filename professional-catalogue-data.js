@@ -438,6 +438,20 @@
     calibration:[
       {label:"Beamex MC6 official technical specifications",url:"https://www.beamex.com/calibrators/beamex-mc6/technical-specifications/",sourceKind:"manufacturer-specification"},
       {label:"Fluke 744 Documenting Process Calibrator user manual, PN 691287",url:"https://media.fluke.com/3ceea925-485a-4734-aeb5-b10800c27196_original%20file.pdf",sourceKind:"manufacturer-manual"}
+    ],
+    mechanical:[
+      {label:"API Standard 610, 13th edition — official API scope and publication record (full standard is publisher-controlled)",url:"https://www.apiwebstore.org/standards/610",sourceKind:"standards-publisher-catalogue"},
+      {label:"API 2025 official publications catalogue — pump, shaft-seal and tank standards overview",url:"https://www.api.org/-/media/files/publications/2025-catalog/2025_pubs%20catalog.pdf",sourceKind:"standards-publisher-catalogue"}
+    ],
+    piping:[
+      {label:"ASME B16.5-2025 — official pipe flanges and flanged fittings standard page",url:"https://www.asme.org/codes-standards/find-codes-standards/b16-5-pipe-flanges-flanged-fittings-nps-1-2-nps-24-metric-inch-standard",sourceKind:"standards-publisher-catalogue"},
+      {label:"ASME B16.20-2023 — official metallic gaskets for pipe flanges standard page",url:"https://www.asme.org/codes-standards/find-codes-standards/b16-20-metallic-gaskets-pipe-flanges",sourceKind:"standards-publisher-catalogue"}
+    ],
+    bolting:[
+      {label:"ASTM A193/A193M-26 — official alloy/stainless bolting specification page; verify grade and order requirements against purchased controlled edition",url:"https://store.astm.org/a0193_a0193m-26.html",sourceKind:"standards-publisher-catalogue"},
+      {label:"ASTM A194/A194M-26 — official high-pressure/high-temperature nut specification page",url:"https://store.astm.org/a0194_a0194m-26.html",sourceKind:"standards-publisher-catalogue"},
+      {label:"ASTM A320/A320M-26 — official low-temperature bolting specification page",url:"https://store.astm.org/a0320_a0320m-26.html",sourceKind:"standards-publisher-catalogue"},
+      {label:"ASTM F3125/F3125M-26 — official high-strength structural bolt specification page",url:"https://store.astm.org/f3125_f3125m-25.html",sourceKind:"standards-publisher-catalogue"}
     ]
   };
   const exactModelSourceRegister = {
