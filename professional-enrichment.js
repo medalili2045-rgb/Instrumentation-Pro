@@ -1510,7 +1510,7 @@
   function enrich(r){
     const sourceParts=detailed[r.id]||String(r.components||"").split(";").map(x=>x.trim()).filter(Boolean).slice(0,12).map((en,i)=>{
       const m=partNames[clean(en)]||partNames[clean(en.replace(/\.$/,""))];
-      return {number:i+1,en,ar:m?.[0]||"",functionEn:m?.[1]||"",functionAr:"",verifiedArabic:!!m};
+      return {number:i+1,en,ar:m?.[0]||fallbackArabicPart(en,r.category),functionEn:m?.[1]||"",functionAr:"",verifiedArabic:!!m,arabicLabelSource:m?"curated":"family-term-map"};
     });
     // Manufacturer image records embedded in the source list are images, not physical components.
     const inlinePhotos=sourceParts.filter(part=>part&&typeof part==="object"&&typeof part.url==="string");
