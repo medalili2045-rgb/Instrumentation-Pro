@@ -54,6 +54,8 @@
     "conductivite":["conductivity","conductance"], "flamme":["flame","fire"],
     "oxygene":["oxygen","dissolved oxygen"], "redox":["orp","oxidation reduction potential"],
     "analyseur":["analyzer"], "gaz":["gas","gas analyzer"],
+    "pressostat":["pressure switch"], "rotametre":["rotameter","variable area flowmeter"],
+    "soupape":["relief valve","safety valve"],
     "thermocouple":["temperature sensor"],
     "ضغط":["pressure"], "مستوى":["level"], "تدفق":["flow"], "حرارة":["temperature"],
     "حساس":["sensor"], "مسبار":["probe","sensor"], "كاشف":["detector","gas"],
@@ -61,6 +63,7 @@
     "توصيلية":["conductivity"], "لهب":["flame"], "مانيفولد":["manifold"], "سرعة":["speed"],
     "اكسجين":["oxygen"], "مذاب":["dissolved"], "اكسدة":["oxidation"], "اختزال":["reduction"],
     "محلل":["analyzer"], "غاز":["gas"],
+    "موصلية":["conductivity"], "عوامة":["float"], "أمان":["safety"], "تنفيس":["relief"],
     "صمام":["valve"], "معايرة":["calibration"], "عطل":["fault","failure"],
     "تشخيص":["diagnostics"], "مرسل":["transmitter"]
   };
