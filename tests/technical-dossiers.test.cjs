@@ -2,7 +2,7 @@
 const test=require("node:test"),assert=require("node:assert/strict"),fs=require("node:fs"),vm=require("node:vm"),path=require("node:path");
 const sandbox={window:{}};vm.createContext(sandbox);vm.runInContext(fs.readFileSync(path.join(__dirname,"../technical-dossiers.js"),"utf8"),sandbox);
 const api=sandbox.window.InstrumentationTechnicalDossiers;
-test("specialist dossiers are unique and bilingual",()=>{assert.equal(api.version,"1.9.0");assert.ok(api.count>=52);assert.equal(new Set(api.profileIds).size,api.profileIds.length);for(const id of api.profileIds){const p=api.get(id);assert.ok(p[0]&&p[1]&&p[2]&&p[3]);assert.ok(p[4].length>=2);for(const s of p[4])assert.ok(s[0]&&s[1]&&s[2]&&s[3]);}});
+test("specialist dossiers are unique and bilingual",()=>{assert.equal(api.version,"1.10.0");assert.ok(api.count>=52);assert.equal(new Set(api.profileIds).size,api.profileIds.length);for(const id of api.profileIds){const p=api.get(id);assert.ok(p[0]&&p[1]&&p[2]&&p[3]);assert.ok(p[4].length>=2);for(const s of p[4])assert.ok(s[0]&&s[1]&&s[2]&&s[3]);}});
 test("expanded pressure-switch, vibrating-fork, vortex and ultrasonic dossiers remain bilingual and evidence-scoped",()=>{
   for(const id of ["pressure-ps","level-ls-vib","flow-ft-vortex","flow-ft-ult"]){
     const p=api.get(id);assert.ok(p,id+" dossier missing");assert.ok(p[0]&&p[1]&&p[2]&&p[3]);
