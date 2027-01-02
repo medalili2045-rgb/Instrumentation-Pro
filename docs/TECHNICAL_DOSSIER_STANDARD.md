@@ -44,3 +44,9 @@ Prioritise pressure/DP, temperature, level, flow, control valves/positioners, sw
 - For manifolds, require exact valve count, Coplanar/Inline type and approved port drawing; never infer a universal valve operating sequence.
 - For conductivity, preserve cell-constant, sensor-type and temperature-compensation scope. For FL5000 flame detectors, preserve model-specific current/LED indications and external-alarm inhibit precautions. For passive magnetic pickups, distinguish them from powered sensors and retain exact model/speed sensitivity scope (including Dynalco M155).
 - Attach manufacturer references and source-labelled visual records where a suitable image is available; leave the image visibly pending rather than substituting a generic or unlicensed product photo.
+
+## Liquid and gas analysis expansion — 2027-01-02
+- Add equipment-owned bilingual diagnostics for dissolved oxygen (Oxymax COS61D), ORP (Memosens CPS12E), paramagnetic gas oxygen (SIPROCESS GA700 OXYMAT 7) and IR gas analysis (ULTRAMAT 23).
+- Preserve technology boundaries: optical vs amperometric DO; Pt/Au ORP elements and reference junction; paramagnetic OXYMAT sample/reference gas paths; ULTRAMAT 23 channel fault log and sample conditioning.
+- Attach official manufacturer operating instructions/product-support references. Do not generalize warm-up, gas pressure, fault messages, sensor calibration or hazardous-area details across analyzer families.
+- Add Arabic/French synonyms and reverse-search tests for analyzer fault terms.
