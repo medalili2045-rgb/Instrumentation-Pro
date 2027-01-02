@@ -188,6 +188,10 @@ async function selectCategory(page, categoryId) {
             await partsPane.waitFor({ state: "visible" });
             assert.ok(await partsPane.locator(".tech-dossier-model-diagram svg").count() > 0,
               "Selected control-valve dossier must show its detailed drawing in Parts");
+            const valveSvg = partsPane.locator(".tech-dossier-model-diagram svg");
+            assert.equal(await valveSvg.evaluate(node => getComputedStyle(node).direction), "ltr",
+              "English technical callouts must remain LTR within the Arabic dossier");
+            assert.match(await valveSvg.innerText(), /Actuator|Diaphragm|Stem/);
             await page.screenshot({ path: path.join(root, "test-results", "dossier-" + width + "px.png") });
             await page.locator('[data-ip-dossier-tab="overview"]').click();
             assert.equal(
