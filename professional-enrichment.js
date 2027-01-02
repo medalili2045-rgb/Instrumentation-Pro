@@ -1109,6 +1109,36 @@
       T("Spring and adjustment assembly","الزنبرك ومجموعة الضبط","Establishes set pressure and is protected by seals/caps.","تحدد ضغط الضبط وتحميها أختام/أغطية."),
       T("Bonnet / outlet body","الغطاء / جسم المخرج","Contains spring components and directs discharge per design.","يحتوي مكونات الزنبرك ويوجه التصريف حسب التصميم."),
       T("Nameplate and certification","لوحة البيانات والشهادة","Records set pressure, capacity, materials and code approvals.","تسجل ضغط الضبط والسعة والمواد واعتمادات الكود.")
+    ],
+    "pressure-dpg":[
+      T("Bourdon / diaphragm sensing element","عنصر قياس بوردون / غشاء","Converts differential pressure into mechanical displacement.","يحول فرق الضغط إلى إزاحة ميكانيكية."),
+      T("HP and LP pressure ports","منافذ ضغط HP وLP","Apply high and low side pressures to the differential element.","تطبق ضغط الجانب العالي والمنخفض على عنصر القياس التفاضلي."),
+      T("Movement and pointer","آلية الحركة والمؤشر","Converts element displacement into dial indication.","تحول إزاحة العنصر إلى قراءة على القرص."),
+      T("Case and vent","الهيكل وفتحة التنفيس","Protects the movement and provides pressure relief as designed.","يحمي آلية الحركة ويوفر تنفيساً حسب التصميم.")
+    ],
+    "flow-fs":[
+      T("Thermal sensor tip","رأس الحساس الحراري","Senses heat transfer to infer relative liquid flow.","يستشعر انتقال الحرارة لاستنتاج التدفق النسبي للسائل."),
+      T("Temperature reference element","عنصر مرجعي للحرارة","Compensates for process temperature changes.","يعوض تغيرات حرارة العملية."),
+      T("Electronics and display","الإلكترونيات والشاشة","Calculates flow state and provides local indication.","تحسب حالة التدفق وتوفر عرضاً محلياً."),
+      T("Switch / analog output","خرج التبديل / التماثلي","Interfaces flow threshold or measured value with control system.","يربط حد التدفق أو القيمة المقاسة بنظام التحكم.")
+    ],
+    "analysis-ait-dp":[
+      T("Moisture sensor element","عنصر حساس الرطوبة","Measures water-vapour content for dew-point calculation.","يقيس محتوى بخار الماء لحساب نقطة الندى."),
+      T("Sensor housing and filter","جسم الحساس والمرشح","Protects the sensor while allowing representative gas contact.","يحمي الحساس مع السماح بملامسة عينة غاز ممثلة."),
+      T("Sample connection and cable","وصلة العينة والكابل","Carries sample gas and electrical signal to the monitor.","ينقل عينة الغاز والإشارة الكهربائية إلى وحدة العرض."),
+      T("Monitor / display unit","وحدة العرض والمراقبة","Displays dew point and alarm/fault messages.","تعرض نقطة الندى ورسائل الإنذار/العطل.")
+    ],
+    "switches-ls-limit":[
+      T("Actuator head / roller lever","رأس التشغيل / ذراع الرولر","Transfers mechanical target movement to the switch mechanism.","ينقل حركة الهدف الميكانيكية إلى آلية المفتاح."),
+      T("Spring and plunger","الزنبرك والدافع","Provides snap action and return force.","يوفر حركة التبديل السريع وقوة الرجوع."),
+      T("Contact block","كتلة التلامسات","Provides NO/NC/COM electrical switching contacts.","توفر تلامسات التبديل NO/NC/COM."),
+      T("Enclosure and conduit entry","الهيكل ومدخل القناة","Protects contacts and seals cable/conduit entry.","يحمي التلامسات ويؤمن إحكام مدخل الكابل/القناة.")
+    ],
+    "automation-barrier":[
+      T("Intrinsically safe input","مدخل آمن جوهرياً","Limits energy into the hazardous-area loop within certified entity parameters.","يحد الطاقة الداخلة إلى حلقة المنطقة الخطرة ضمن معاملات الكيان المعتمدة."),
+      T("Galvanic isolation","العزل الكهربائي","Separates hazardous-area circuit from safe-area output and supply.","يفصل دائرة المنطقة الخطرة عن خرج وتغذية المنطقة الآمنة."),
+      T("Line fault detection","كشف أعطال الخط","Detects open/short circuit when enabled and supported by the model.","يكشف قطع/قصر الخط عند تفعيله ودعمه في الموديل."),
+      T("Relay output and status LEDs","خرج الريليه ومؤشرات الحالة","Transfers the input state and indicates fault/power status.","ينقل حالة المدخل ويعرض حالة العطل/التغذية.")
     ]
   };
 
