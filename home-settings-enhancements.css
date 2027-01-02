@@ -20,7 +20,7 @@ header .head-actions{gap:8px}
 .ip-category-copy strong{font-size:12px;line-height:1.5}
 .ip-category-copy small{font-size:10px;line-height:1.55;color:var(--muted)}
 .ip-category-arrow{margin-inline-start:auto;color:var(--cyan);font-size:18px}
-.ip-quick-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:18px 0}
+.ip-quick-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:18px 0}
 .ip-quick-actions button{min-width:0;min-height:78px;display:grid;justify-items:center;align-content:center;gap:7px;padding:9px 5px;border:1px solid var(--line);border-radius:11px;background:#0c1c28;color:var(--text);font:inherit;cursor:pointer}
 .ip-quick-actions b{font-size:19px;color:var(--cyan)}
 .ip-quick-actions span{font-size:10px;text-align:center;line-height:1.4}

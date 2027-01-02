@@ -2,7 +2,7 @@
 try { globalThis.localStorage?.removeItem("instrumentationpro.vayron-observer.v1"); } catch (_) {}
 const T=(ar,en)=>({ar,en});
 const tr={
-subtitle:T("المرجع العملي للقياس والتحكم الصناعي","Practical industrial measurement & control reference"),
+subtitle:T("ذكاء AIX للمعدات والقياس والتحكم الصناعي","AIX Industrial Intelligence · Instrumentation Pro"),
 offlineReady:T("مرجع ميداني","FIELD REFERENCE"),heroTitle:T("افهم الجهاز. افحص الإشارة. شخّص السبب.","Understand the instrument. Verify the signal. Find the cause."),
 heroText:T("مرجع عملي ثنائي اللغة لأجهزة القياس والتحكم والصيانة الصناعية.","A bilingual field reference for industrial instrumentation, control and maintenance."),
 searchPlaceholder:T("ابحث باسم الجهاز أو الاختصار أو العطل...","Search instrument, tag, term or fault..."),

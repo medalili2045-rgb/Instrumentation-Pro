@@ -2,7 +2,7 @@
 const test=require("node:test"),assert=require("node:assert/strict"),fs=require("node:fs"),vm=require("node:vm"),path=require("node:path");
 const sandbox={window:{}};vm.createContext(sandbox);vm.runInContext(fs.readFileSync(path.join(__dirname,"../technical-dossiers.js"),"utf8"),sandbox);
 const api=sandbox.window.InstrumentationTechnicalDossiers;
-test("specialist dossiers are unique and bilingual",()=>{assert.equal(api.version,"1.9.0");assert.ok(api.count>=52);assert.equal(new Set(api.profileIds).size,api.profileIds.length);for(const id of api.profileIds){const p=api.get(id);assert.ok(p[0]&&p[1]&&p[2]&&p[3]);assert.ok(p[4].length>=2);for(const s of p[4])assert.ok(s[0]&&s[1]&&s[2]&&s[3]);}});
+test("specialist dossiers are unique and bilingual",()=>{assert.equal(api.version,"1.10.0");assert.ok(api.count>=52);assert.equal(new Set(api.profileIds).size,api.profileIds.length);for(const id of api.profileIds){const p=api.get(id);assert.ok(p[0]&&p[1]&&p[2]&&p[3]);assert.ok(p[4].length>=2);for(const s of p[4])assert.ok(s[0]&&s[1]&&s[2]&&s[3]);}});
 test("expanded pressure-switch, vibrating-fork, vortex and ultrasonic dossiers remain bilingual and evidence-scoped",()=>{
   for(const id of ["pressure-ps","level-ls-vib","flow-ft-vortex","flow-ft-ult"]){
     const p=api.get(id);assert.ok(p,id+" dossier missing");assert.ok(p[0]&&p[1]&&p[2]&&p[3]);
@@ -251,4 +251,22 @@ test("pneumatic electric and hydraulic actuator dossiers include labeled concept
   assert.match(api.render({id},"en"),/tech-dossier-model-diagram/);
   assert.match(diagram[4],/Conceptual only/);
  }
+});
+
+
+test("six selected device dossiers embed accessible detailed bilingual technical drawings",()=>{
+  const ids=["pressure-pt","pressure-pdt","temperature-te-rtd","flow-ft-coriolis","valves-fcv","mechanical-pump-cent"];
+  assert.equal(api.version,"1.10.0");
+  for(const id of ids){
+    const p=api.get(id);assert.ok(p,id+" dossier missing");
+    const drawing=p[4].find(section=>section[4]&&section[4].includes("<svg"));
+    assert.ok(drawing,id+" inline drawing missing");
+    assert.ok(drawing[0]&&drawing[1]&&drawing[2]&&drawing[3],id+" drawing notes must be bilingual");
+    assert.match(drawing[4],/<title(?:\s|>)/);assert.match(drawing[4],/<desc(?:\s|>)/);assert.match(drawing[4],/role="img"/);
+    const html=api.render({id}, "en");
+    assert.match(html,/tech-dossier-model-diagram/);
+    assert.ok(html.includes(drawing[4]),id+" diagram must render inside its own dossier");
+  }
+  assert.match(api.render({id:"mechanical-pump-cent"},"en"),/FAMILY \/ FIELD GUIDE/);
+  assert.match(api.renderCoverage({id:"mechanical-pump-cent"},"en"),/Family-level guide/);
 });
