@@ -505,3 +505,17 @@ test("Fluke 754 pressure-module compatibility is bilingual and linked to the off
   assert.match(pressureSection[2],/750P\/750R/);
   assert.match(pressureSection[3],/750P\/750R/);
 });
+
+
+test("catalogue detail modal opens and renders the technical dossier exactly once",()=>{
+  const panel={innerHTML:"",dataset:{},querySelectorAll:()=>[]};
+  const title={textContent:""};
+  const dialog={open:false,showModal(){this.open=true;}};
+  const nodes={recordDialogContent:panel,recordDialogTitle:title,recordDialog:dialog};
+  sandbox.document.documentElement={lang:"en"};
+  sandbox.document.getElementById=id=>nodes[id]||null;
+  sandbox.window.InstrumentationProfessionalCatalogueUI.openRecord("calibration-f754");
+  assert.equal(dialog.open,true,"device details should open in the dedicated modal");
+  assert.equal((panel.innerHTML.match(/<section class="tech-dossier">/g)||[]).length,1,
+    "the technical dossier must not be duplicated in the device detail window");
+});
