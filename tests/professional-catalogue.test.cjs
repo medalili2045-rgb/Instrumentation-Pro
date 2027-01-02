@@ -259,7 +259,7 @@ test("calibration tool catalogue contains three source-linked model records",()=
   for(const [id,host] of [["calibration-f754","fluke.com"],["calibration-mc6","beamex.com"],["calibration-dpi611","druck.com"]]){
     const r=records.find(x=>x.id===id);assert.ok(r,id+" missing");
     if(id==="calibration-f754")assert.match(r.principle,/700Pxx/);
-    if(id==="calibration-f754")assert.ok(r.detailedParts.some(part=>part.en.includes("700Pxx")&&part.en.includes("750P Series")));if(id==="calibration-f754")assert.match(r.principle,/750P Series/);
+    if(id==="calibration-f754")assert.ok(r.detailedParts.some(part=>part.functionEn.includes("700Pxx")&&part.functionEn.includes("750P Series")));if(id==="calibration-f754")assert.match(r.principle,/750P Series/);
     if(id==="valves-act-657-667")assert.ok(r.references.some(ref=>ref.url.includes("d100310x012"))&&r.references.some(ref=>ref.url.includes("d100311x012")));
     assert.equal(r.category,"calibration");
     assert.ok(r.models.length>0);
