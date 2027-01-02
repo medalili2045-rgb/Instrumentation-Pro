@@ -15,7 +15,7 @@
   const navButton=tab=>document.querySelector('#nav [data-tab="'+tab+'"]');
   function navigate(tab){navButton(tab)?.click();}
   function persist(){try{localStorage.setItem(PREF_KEY,JSON.stringify(prefs));}catch(_){}}
-  function applyTheme(){document.documentElement.setAttribute("data-ip-theme",prefs.theme);document.documentElement.style.setProperty("--tx-font-scale",String(prefs.fontScale));}
+  function applyTheme(){document.documentElement.setAttribute("data-ip-theme",prefs.theme);}
   function applyLabels(root=document){root.querySelectorAll("[data-ip-ar][data-ip-en]").forEach(el=>{el.textContent=el.getAttribute("data-ip-"+lang());});root.querySelectorAll("[data-ip-placeholder-ar][data-ip-placeholder-en]").forEach(el=>{el.placeholder=el.getAttribute("data-ip-placeholder-"+lang());});}
   function categoryMarkup(){return config.categories.map(c=>'<button type="button" class="ip-category-card" data-ip-category="'+c.id+'"><span class="ip-category-icon" aria-hidden="true">'+c.icon+'</span><span class="ip-category-copy"><strong data-ip-ar="'+esc(c.ar)+'" data-ip-en="'+esc(c.en)+'">'+esc(c.ar)+'</strong><small data-ip-ar="'+esc(c.descAr)+'" data-ip-en="'+esc(c.descEn)+'">'+esc(c.descAr)+'</small></span><span class="ip-category-arrow" aria-hidden="true">›</span></button>').join("");}
   function ensureHome(){
@@ -81,6 +81,7 @@
     if(haptics)haptics.checked=prefs.haptics;
     if(remember)remember.checked=prefs.rememberSearches;
   }
+  function refreshSettingsExtra(){const host=$("txSettingsRoot");host?.querySelector(".ip-settings-extra")?.remove();renderSettingsExtra();}
   async function checkStorage(){
     const out=$("ipStorageInfo");if(!out)return;
     try{
@@ -110,14 +111,14 @@
     document.addEventListener("click",event=>{const result=event.target.closest(".pro-result-card");if(result)recordRecent(result);});
     document.addEventListener("keydown",event=>{if(event.key==="Enter"&&event.target.matches("#search,#professionalSearch"))rememberSearch(event.target.value);});
     document.addEventListener("change",event=>{
-      if(event.target.id==="ipSettingLanguage"){if(event.target.value!==lang())$("langToggle")?.click();return;}
+      if(event.target.id==="ipSettingLanguage"){prefs.language=event.target.value;persist();if(event.target.value!==lang())$("langToggle")?.click();return;}
       if(event.target.id==="ipSettingTheme"){prefs.theme=event.target.value;persist();applyTheme();return;}
       if(event.target.id==="ipSettingHaptics"){prefs.haptics=event.target.checked;persist();if(prefs.haptics)navigator.vibrate?.(12);return;}
       if(event.target.id==="ipSettingRememberSearches"){prefs.rememberSearches=event.target.checked;if(!prefs.rememberSearches){try{localStorage.removeItem(SEARCH_KEY);}catch(_){}}persist();renderRecent();return;}
     });
     document.addEventListener("click",event=>{if(prefs.haptics&&event.target.closest("button"))navigator.vibrate?.(8);});
-    document.addEventListener("click",event=>{if(event.target.closest("#ipCheckStorage"))checkStorage();if(event.target.closest("#ipResetSettings")){if(window.confirm(pick("إعادة إعدادات الصفحة إلى الوضع الافتراضي؟","Reset this page's preferences to defaults?"))){prefs=config.normalizePreferences(config.defaults);persist();applyTheme();renderSettingsExtra();}}});
-    $("langToggle")?.addEventListener("click",()=>{setTimeout(()=>{applyLabels();renderRecent();renderSettingsExtra();},0);});
+    document.addEventListener("click",event=>{if(event.target.closest("#ipCheckStorage"))checkStorage();if(event.target.closest("#ipResetSettings")){if(window.confirm(pick("إعادة إعدادات الصفحة إلى الوضع الافتراضي؟","Reset this page's preferences to defaults?"))){prefs=config.normalizePreferences(config.defaults);persist();applyTheme();refreshSettingsExtra();}}});
+    $("langToggle")?.addEventListener("click",()=>{setTimeout(()=>{prefs.language=lang();persist();applyLabels();renderRecent();refreshSettingsExtra();},0);});
     const viewObserver=new MutationObserver(updateActiveView);document.querySelectorAll(".view").forEach(v=>viewObserver.observe(v,{attributes:true,attributeFilter:["class"]}));
     const settingsHost=$("txSettingsRoot");if(settingsHost){const settingsObserver=new MutationObserver(()=>{if(!settingsHost.querySelector(".ip-settings-extra"))renderSettingsExtra();});settingsObserver.observe(settingsHost,{childList:true});}
     window.addEventListener("online",()=>{const out=$("ipOfflineStatus");if(out)out.textContent=pick("متصل بالإنترنت","Online");});
