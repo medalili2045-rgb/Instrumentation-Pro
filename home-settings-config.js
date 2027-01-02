@@ -23,7 +23,8 @@
       language:["ar","en"].includes(p.language)?p.language:"ar",
       units:["metric","imperial"].includes(p.units)?p.units:"metric",
       haptics:p.haptics===true,
-      rememberSearches:p.rememberSearches===true,\n      searchPriority:["tags","names"].includes(p.searchPriority)?p.searchPriority:"tags",
+      rememberSearches:p.rememberSearches===true,
+      searchPriority:["tags","names"].includes(p.searchPriority)?p.searchPriority:"tags",
       fontScale:bounded(p.fontScale,.88,1.25,1),
       voiceRate:bounded(p.voiceRate,.7,1.3,1)
     };
