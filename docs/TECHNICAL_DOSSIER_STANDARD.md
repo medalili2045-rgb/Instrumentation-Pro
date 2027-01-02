@@ -56,3 +56,9 @@ Prioritise pressure/DP, temperature, level, flow, control valves/positioners, sw
 - Preserve exact variant boundaries: HP/LP reset and cut-in/out; FTW33 F270/LED/load diagnostics; MG Missing Magnet/VCF/protocol; DK32/34/37 installation orientation; Crosby PSV set-pressure and certification.
 - Attach official manufacturer references and photos where verified; no unsupported generic image or field set-pressure adjustment is used.
 - Add Arabic/French search aliases and regression tests.
+
+## Instrument support devices — 2027-01-02
+- Add model-scoped cases for WIKA Bourdon differential pressure gauges, Endress+Hauser Flowphant T DTT31/DTT35 flow switches, Michell Easidew Online dew-point transmitters, Honeywell MICRO SWITCH HDLS limit switches and Pepperl+Fuchs KFD2-SR2-Ex isolated barriers.
+- Preserve gauge range/static-pressure limits, flow switch insertion/threshold variants, Easidew fault codes, limit-switch actuator/contact variants, and intrinsic-safety entity parameters / line-fault configuration.
+- Attach official manufacturer documents and detailed component breakdowns; no unverified images are inserted where a stable manufacturer asset was not found.
+- Add Arabic/French aliases and reverse-search regression tests.
