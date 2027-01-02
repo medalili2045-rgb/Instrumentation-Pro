@@ -529,3 +529,18 @@ test("all catalogue records receive a visible specialist or family-level dossier
   }
   assert.deepEqual(without,[]);
 });
+
+test("piping, bolting and mechanical records link to primary standards-publisher sources",()=>{
+  for(const id of ["bolting-stud-b7","bolting-stud-b7m","bolting-nut-2h","piping-flg-wn","piping-gsk-sw","mechanical-pump-cent","mechanical-tank"]){
+    const record=records.find(x=>x.id===id);assert.ok(record,id+" missing");
+    assert.ok(record.references.length>0,id+" missing source register");
+    assert.ok(record.references.some(x=>/astm\.org|asme\.org|apiwebstore\.org|api\.org/.test(x.url)),id+" missing primary publisher link");
+  }
+});
+test("family-level dossiers are searchable through the technical dossier index",()=>{
+  const dossiers=sandbox.window.InstrumentationTechnicalDossiers;
+  for(const id of ["bolting-stud-b7","piping-flg-wn","mechanical-pump-cent","automation-plc"]){
+    const record=records.find(x=>x.id===id);assert.ok(record);
+    assert.ok(dossiers.searchText(id).length>100,id+" should be indexed");
+  }
+});
