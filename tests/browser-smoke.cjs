@@ -8,7 +8,7 @@ const { chromium } = require("playwright");
 
 const root = path.resolve(__dirname, "..");
 const indexMarkup = fs.readFileSync(path.join(root, "index.html"), "utf8");
-assert.doesNotMatch(indexMarkup, /v1\\.8\\.0/, "Do not ship the stale pre-AIX footer version");
+assert.equal(indexMarkup.includes("v1.8.0"), false, "Do not ship the stale pre-AIX footer version");
 const mime = {
   ".html": "text/html; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
