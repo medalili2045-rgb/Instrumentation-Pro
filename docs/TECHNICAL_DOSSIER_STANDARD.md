@@ -38,3 +38,9 @@ Prioritise pressure/DP, temperature, level, flow, control valves/positioners, sw
 - Each case contains symptom, likely causes, verification, corrective action, safety boundary and evidence scope; all fields are rendered in the same equipment dossier and indexed for reverse search.
 - Attach manufacturer documentation at record level. Examples: Rosemount 644 sensor alarms; Promag 10 EPD; SITRANS P DS III DP commissioning; Fisher DVC6200 travel deviation and I/P/relay troubleshooting; MSA ULTIMA X5000 fault messages; Liquiline CM44P electrode diagnostics; Pepperl+Fuchs NJ10 model datasheet.
 - Never generalize model-specific voltage, fault codes, sensor wiring, valve travel, calibration menus or Ex behavior to adjacent variants. Confirm exact order code, electronics, protocol and revision.
+
+## Additional equipment families — 2027-01-02
+- Add structured bilingual cases for pressure manifolds, conductivity analyzers, multi-spectrum flame detectors and magnetic speed pickups.
+- For manifolds, require exact valve count, Coplanar/Inline type and approved port drawing; never infer a universal valve operating sequence.
+- For conductivity, preserve cell-constant, sensor-type and temperature-compensation scope. For FL5000 flame detectors, preserve model-specific current/LED indications and external-alarm inhibit precautions. For passive magnetic pickups, distinguish them from powered sensors and retain exact model/speed sensitivity scope (including Dynalco M155).
+- Attach manufacturer references and source-labelled visual records where a suitable image is available; leave the image visibly pending rather than substituting a generic or unlicensed product photo.
