@@ -1382,19 +1382,6 @@
       ["Druck DPI 611 official product page and resources","https://druck.com/product/dpi-611-handheld-pressure-calibrator/"],
       ["Druck DPI 611 User Manual K0571","https://crane.bynder.com/asset/459b854a-2ed3-4a8a-a633-b92e43969a81/K0571-DPI611-User-Manual.pdf"],
       ["Druck DPI 611 manufacturer support page","https://www.bakerhughes.com/druck/test-and-calibration-instrumentation/dpi-611"],
-    "analysis-gc-maxum-ii":[
-      ["Valmet MAXUM II and process gas chromatography lifecycle support","https://www.valmet.com/automation/analyzers-measurements/gas-chromatographs/"],
-      ["Siemens MAXUM edition II Operating/Maintenance Manual 2000596-001","https://support.industry.siemens.com/cs/attachments/42017550/MAXUM_Edition_II_Manual_2000596.pdf"],
-      ["Siemens MAXUM edition II General Maintenance Manual A5E42019842001","https://cache.industry.siemens.com/dl/files/983/109759983/att_972239/v1/a5e42019842001-Maxum-ii-general-maintenance.pdf"],
-      ["Siemens MAXUM edition II Application Catalog AP 01","https://cache.industry.siemens.com/dl/files/414/109765414/att_978610/v1/maxumII_ap01_en.pdf"]
-    ],
-    "automation-sis-1756-l84es":[
-      ["Rockwell GuardLogix 5580 1756-L84ES product page and image","https://www.rockwellautomation.com/en-us/products/details.1756-l84es.html"],
-      ["Rockwell GuardLogix 5580 Safety Partner 1756-L8SP product page","https://www.rockwellautomation.com/en-us/products/details.1756-l8sp.html"],
-      ["GuardLogix 5580 Safety Application Instructions","https://www.rockwellautomation.com/en-gb/docs/technical/logix5000/_online/1756-rm012/guardlogix-5580-and-compact-guardlogix-5580-safety/safety-application-instructions.html"],
-      ["GuardLogix 5580 User Manual 1756-UM543","https://literature.rockwellautomation.com/idc/groups/literature/documents/um/1756-um543_-en-p.pdf"],
-      ["GuardLogix 5580 Technical Data 1756-TD001","https://literature.rockwellautomation.com/idc/groups/literature/documents/td/1756-td001_-en-p.pdf"]
-    ]
     ],
     "valves-act-657-667":[
       ["Emerson Fisher 657 official product page","https://www.emerson.com/en/final-control/products/fisher-657"],
