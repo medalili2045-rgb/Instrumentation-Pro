@@ -2,6 +2,28 @@
 
 **Current release: v1.8.0 — 2027-01-01**
 
+## Development update — multi-family encyclopedia expansion (2027-01-02)
+
+- Current development branch contains 134 catalogue records and 53 unique specialist dossier profiles. Counts describe indexed records/profiles, not complete coverage of every manufacturer model or every site-specific drawing.
+- Added bilingual dossiers and three structured diagnostic cases per dossier for Fluke 754, Beamex MC6, Druck DPI 611, Fisher 657/667 diaphragm actuators, Siemens MAXUM edition II process GC, and Rockwell GuardLogix 5580 1756-L84ES (with 1756-L8SP safety-partner scope).
+- Fluke 754 pressure-module compatibility is tied to two official documents: the 753/754 user manual lists 700Pxx modules, and Fluke's 750P/750R instruction sheet lists 753 and 754 among compatible calibrators. Do not assume module series are interchangeable; verify exact part number, connector, range, media limits and calibration certificate. [Fluke 750P/750R instruction sheet](https://assets.fluke.com/manuals/750P____iseng0000.pdf).
+- Fisher 657/667 references now include size-specific manuals D100306X012, D100310X012, D100307X012 and D100311X012, plus safety manual D104327X012. Direct/reverse action is separated from the complete valve assembly's fail position.
+- MAXUM II documentation includes the Siemens 2000596-001 manual and current Valmet lifecycle support; Valmet acquired Siemens' process gas chromatography business in April 2024.
+- GuardLogix 5580 documentation includes official product pages, 1756-UM543 and 1756-TD001. SIL statements are scoped to the complete verified safety function and required controller/partner configuration, not the controller alone.
+- Added manufacturer-linked product/family images for the six new profiles. Fluke 754 and Druck DPI 611 photos are reseller-hosted with reuse rights not independently verified; Beamex, Emerson, Valmet and Rockwell images are manufacturer-hosted.
+- GitHub Actions validation run [53227726354](https://github.com/medalili2045-rgb/Instrumentation-Pro/actions/runs/53227726354) passed: 117 tests, 0 failures, JavaScript syntax checks and PWA/offline asset checks all succeeded.
+- Android APK build run [53227726344](https://github.com/medalili2045-rgb/Instrumentation-Pro/actions/runs/53227726344) is queued; no APK success or physical-device test is claimed yet. PR [#22](https://github.com/medalili2045-rgb/Instrumentation-Pro/pull/22) remains open and unmerged.
+- Remaining work includes additional model families, verified wiring/loop/installation drawings, deeper model-specific commissioning and maintenance procedures, and real Android device testing.
+
+## Development update — Dynalco M155 model record
+
+- Added a bilingual catalogue record for the Dynalco M155 passive variable-reluctance magnetic pickup, including its use as a low-drag flowmeter pickup, two-pin variant identification, component descriptions, signal behaviour, safe checks and linked fault cases.
+- Added a reseller-hosted product photograph with an explicit third-party source/rights caveat; it is illustrative and must be checked against the installed nameplate.
+- Added the official Barksdale Dynalco magnetic-pickup selection guide and the M155 product listing as references. The official guide classifies M155 as a high-sensitivity pickup in the >300 RPM minimum-speed category; this is not a universal guaranteed operating threshold.
+- Integrated the specialist dossier renderer into catalogue detail pages so model-linked technical sections are actually displayed, not only counted in the coverage indicator.
+- Service Worker cache advanced to `instr-pro-v3.22.0` so returning PWA users can receive the updated scripts.
+- Validation remains pending until the branch's GitHub Actions run is observed; no successful run is claimed here.
+
 ## Release v1.8.0 — visual technical records and comparison layer
 
 - Added an enrichment layer to the 127-record catalogue: generated identification diagrams, simplified instrument/function marks, named component cards, component functions, related-device navigation, and focused comparison notes for key instrument families.
@@ -211,3 +233,44 @@ These are general educational playbooks, not model-specific work instructions. N
 - Added AMS Trex guidance: verify exact HART/FOUNDATION Fieldbus variant and supported DD/device revision. Trex does not replace calibrated pressure, temperature or loop reference equipment.
 - Added settings for device voice narration, subtle UI tones, 3D motion, text scale, available voice and units. Speech uses browser/device speech synthesis; no paid API or external AI model is used.
 - 3D scenes are original educational illustrations, not model-specific CAD, certified wiring diagrams or externally AI-generated video. Exact procedures remain tied to the matching model manual, approved drawings and site permits.
+
+## Latest verified review — 2027-01-02
+
+- Reviewed branch: `field-diagnostic-expansion-20270102`; PR [#22](https://github.com/medalili2045-rgb/Instrumentation-Pro/pull/22) remains open and unmerged.
+- Catalogue coverage remains 134 equipment records and 53 unique bilingual specialist dossiers. These are content counts, not a claim that every model, drawing, terminal schedule or procedure is complete.
+- Corrected Fluke 754 pressure-module evidence in the catalogue, component list, Arabic enrichment and technical dossier: the 753/754 manual lists 700Pxx modules; Fluke's official 750P/750R instruction sheet also lists the 753 and 754 as compatible calibrators. Verify exact module part number, connector, range, media limits and calibration certificate; do not assume interchangeability.
+- Removed a duplicate technical-dossier render from the catalogue detail modal and added a regression test for single rendering.
+- GitHub Actions validation run [53229034176](https://github.com/medalili2045-rgb/Instrumentation-Pro/actions/runs/53229034176): 119 tests passed, 0 failed; JavaScript syntax and PWA/offline asset checks passed.
+- Android debug APK run [53229034284](https://github.com/medalili2045-rgb/Instrumentation-Pro/actions/runs/53229034284): Gradle build succeeded and the debug APK artifact uploaded. Artifact [Instrumentation-Pro-debug-APK](https://github.com/medalili2045-rgb/Instrumentation-Pro/actions/runs/53229034284/artifacts/18437970850), 4,867,650 bytes (ZIP), SHA-256 `2f0a31a217633ddbabaaed1c95583bbbd57f539890f36fd313fce3cacbd111b0`.
+- This is a debug build; no physical Android handset test, release signing, PR merge or GitHub Pages deployment is claimed. External reseller image reuse rights also remain to be verified.
+
+
+## Model-scoped wiring reference — Rosemount 3051P (2027-01-02)
+
+- Added a clearly bounded Rosemount 3051P In-Line model-specific supplement to the pressure-transmitter dossier, using Emerson Reference Manual 00809-0700-4001 (Rev AD, April 2024).
+- Added a labelled functional terminal-identification SVG for `PWR/COMM+`, `PWR/COMM−` and `TEST`; it explicitly is not the physical terminal-position drawing.
+- Added exact HART Option A terminal-voltage limits (10.5–42.4 Vdc; 16.6 V minimum with 250 Ω), total loop-load considerations, shield/drain grounding and moisture-protection notes, and separate sensor-trim versus analogue-output-trim decision logic.
+- The wiring note records the exact terminal labels, the `RL ≥ 250 Ω` HART-only condition, TEST-terminal damage warning, unused conduit sealing, and live-cover explosive-atmosphere warning.
+- Source: Emerson Reference Manual 00809-0700-4001, April 2024, Figure 4-6 and electrical-installation instructions: https://www.emerson.com/is/content/emerson/en/measurement-instrumentation/technical/products/pressure/documents/doc-rosemount-3051-00809-0700-4001.pdf
+- This is not generalized to other Rosemount 3051/3051S variants, output options or protocols. Exact order code and manual revision must be matched. An exact-model product photo and additional terminal variants remain pending.
+
+
+## Multi-category technical dossier and primary-source expansion — 2027-01-02
+
+- Audited the catalogue and dossier coverage: 134 unique catalogue records across 13 categories; 55 have specialist dossiers and 79 previously had no specialist profile.
+- Added a bilingual family-level field-guide fallback for every catalogue record without a specialist dossier. Each guide surfaces the existing record's operating principle, components, installation/inspection, fault patterns and safety boundary. These are explicitly labelled `FAMILY / FIELD GUIDE`, not exact-model instructions.
+- Family-level guides inherit only the existing catalogue record content; they do not invent model terminal layouts, calibration values, Ex/IP ratings, torque tables or manufacturer procedures.
+- Added a searchable dossier-index fallback for those family records so their technical descriptions can be found in the app's technical search.
+- Added a cross-category primary-source register with 31 manufacturer and standards-publisher references covering pressure, temperature, level, flow, analysis, switches, valves/positioners, automation, calibration, mechanical equipment, piping and bolting.
+- Newly indexed sources include Emerson Rosemount 2051/3051S/5408 and 5081 documents; Endress+Hauser product overview; Siemens process instrumentation and SIPART PS2 documents; Fisher 657 actuator and FIELDVUE DVC2000 manuals; ABB TZIDC; Fluke 744; Beamex MC6; API 610 and API publications; ASME B16.5/B16.20; ASTM A193/A194/A320/F3125 publisher pages.
+- Standards-publisher catalogue pages are source metadata, not free copies of controlled standards. No paid standard or service was purchased.
+- Firecrawl credit balance was checked; no credit-consuming Firecrawl search/scrape or Exa Agent run was started. Exa web search was used for source discovery. Notion records the current scope and checkpoint.
+- Updated PWA cache version to `instr-pro-v3.30.0`.
+
+### Verification checkpoint
+
+- Latest development head: `0e74f4f24abe6d5cb47af144a875d9042d52a759`.
+- Latest pull-request validation run [53235069816](https://github.com/medalili2045-rgb/Instrumentation-Pro/actions/runs/53235069816): 125 tests passed, 0 failed; JavaScript syntax, PWA manifest, offline assets and Android web-bundle inputs passed.
+- Android Debug APK run [53235069841](https://github.com/medalili2045-rgb/Instrumentation-Pro/actions/runs/53235069841) is still in progress at this checkpoint.
+- PR [#22](https://github.com/medalili2045-rgb/Instrumentation-Pro/pull/22) remains open and unmerged into `main`.
+- Physical handset testing, release signing and production deployment remain outstanding.

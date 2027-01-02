@@ -24,9 +24,9 @@ const records = sandbox.window.InstrumentationProfessionalCatalogue;
 const enrichment = sandbox.window.InstrumentationProfessionalEnrichment;
 const byId = id => records.find(record => record.id === id);
 
-test("visual enrichment loads after the 127-record catalogue", () => {
-  assert.equal(records.length, 127);
-  assert.equal(enrichment.recordCount, 127);
+test("visual enrichment loads after the 128-record catalogue", () => {
+  assert.equal(records.length, 134);
+  assert.equal(enrichment.recordCount, 134);
   assert.equal(enrichment.version, "1.1.0");
   assert.equal(new Set(records.map(record => record.id)).size, records.length);
 });
@@ -41,8 +41,8 @@ test("every catalogue record receives a labelled SVG identification drawing", ()
 });
 
 
-test("all 127 catalogue records have Arabic-English component labels", () => {
-  assert.equal(records.length,127);
+test("all 134 catalogue records have Arabic-English component labels", () => {
+  assert.equal(records.length,134);
   const missing=[];
   for(const record of records){
     assert.ok(record.detailedParts.length>0,"empty component list: "+record.id);

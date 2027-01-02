@@ -3,7 +3,7 @@
   const C = "https://commons.wikimedia.org/wiki/Special:MyLanguage/";
   const rows = [
     // Pressure and differential-pressure measurement
-    ["pressure","PT","Pressure transmitter","مرسل ضغط","pressure tx; pressure sensor transmitter; مرسل الضغط; حساس ضغط ذكي","Emerson Rosemount 3051; Rosemount 3051S; Siemens SITRANS P320/P420; Yokogawa EJA/EJX; Endress+Hauser Cerabar PMP71","Converts gauge, absolute or differential pressure into a standard signal. Confirm the pressure reference and sensing-cell type before comparing readings.","Sensing diaphragm or cell; isolating diaphragms; fill fluid where applicable; electronics; terminal compartment; display; process connection.","Verify tag, service, range, units, LRV/URV, damping, supply, loop load, HP/LP where relevant, impulse lines, manifold and local-vs-DCS reading.","No signal; saturated output; drift; plugged impulse line; wrong range; reversed HP/LP; moisture or wiring fault.","Do not loosen a process connection or manifold under pressure. Use the exact model manual and approved isolation/LOTO procedure.","https://www.emerson.com/en/measurement-instrumentation/products/rosemount-3051-pressure-transmitter-family|https://www.siemens.com/en-us/products/sitrans/p320-p420/|https://www.yokogawa.com/mea/solutions/products-and-services/measurement/field-instruments-products/pressure-transmitters/|https://www.endress.com/en/field-instruments-overview/pressure/Absolute-Gauge-Cerabar-PMP71"],
+    ["pressure","PT","Pressure transmitter","مرسل ضغط","pressure tx; pressure sensor transmitter; مرسل الضغط; حساس ضغط ذكي","Emerson Rosemount 3051; Rosemount 3051S; Siemens SITRANS P320/P420; Yokogawa EJA/EJX; Endress+Hauser Cerabar PMP71","Converts gauge, absolute or differential pressure into a standard signal. Confirm the pressure reference and sensing-cell type before comparing readings.","Sensing diaphragm or cell; isolating diaphragms; fill fluid where applicable; electronics; terminal compartment; display; process connection.","Verify tag, service, range, units, LRV/URV, damping, supply, loop load, HP/LP where relevant, impulse lines, manifold and local-vs-DCS reading.","No signal; saturated output; drift; plugged impulse line; wrong range; reversed HP/LP; moisture or wiring fault.","Do not loosen a process connection or manifold under pressure. Use the exact model manual and approved isolation/LOTO procedure.","https://www.emerson.com/en/measurement-instrumentation/products/rosemount-3051-pressure-transmitter-family|https://www.siemens.com/en-us/products/sitrans/p320-p420/|https://www.yokogawa.com/mea/solutions/products-and-services/measurement/field-instruments-products/pressure-transmitters/|https://www.endress.com/en/field-instruments-overview/pressure/Absolute-Gauge-Cerabar-PMP71|https://www.emerson.com/is/content/emerson/en/measurement-instrumentation/technical/products/pressure/documents/doc-rosemount-3051-00809-0700-4001.pdf"],
     ["pressure","PDT","Differential pressure transmitter","مرسل فرق الضغط","DP transmitter; differential pressure cell; مرسل DP; pressure differential","Rosemount 3051/3051S DP; Siemens SITRANS P320/P420 DP; Yokogawa EJX differential; E+H Deltabar","Measures the pressure difference between high and low ports; applications include flow, filter monitoring and closed-vessel level.","Dual pressure ports; sensor diaphragm; manifold; impulse tubing; electronics; terminals.","Check HP/LP orientation, equalization arrangement, line routing, condensate or gas pockets, static pressure and configured square-root location.","Plugged impulse line; unequal head; leaking manifold; reversed ports; zero shift; wrong square-root extraction.","Manifold operation is installation-specific. Never apply a generic valve sequence to a live process.","https://www.emerson.com/en/measurement-instrumentation/products/rosemount-3051-pressure-transmitter-family|https://www.siemens.com/en-us/products/sitrans/p320-p420/"],
     ["pressure","PG","Pressure gauge","مقياس ضغط ميكانيكي","bourdon gauge; dial gauge; manometer; gauge; مانومتر; عداد ضغط","WIKA 232.50/233.50; Ashcroft 1009; Bourdon tube gauges","A mechanical element moves a pointer in response to pressure; common sensing elements include Bourdon tube, diaphragm and capsule.","Case; dial; pointer; movement; Bourdon tube or diaphragm; socket; window; optional fill fluid.","Check dial range, unit, connection, pulsation, vibration, zero return, case condition and pressure compatibility.","Pointer sticking; pulsation damage; corrosion; blocked socket; leakage; zero shift.","Verify pressure rating and material compatibility. Never remove a gauge from a pressurized line.","https://www.wika.com/en-en/pressure_gauges.WIKA"],
     ["pressure","PS","Pressure switch","مفتاح ضغط","pressure switch; pressostat; pressure alarm switch; بريسوستات","Danfoss KP; Honeywell pressure switches; SOR pressure switches","Changes one or more electrical contacts when pressure crosses an adjustable setpoint and reset differential.","Pressure element; spring; setpoint adjustment; microswitch; contacts; enclosure; process port.","Confirm NO/NC logic, setpoint, deadband, contact rating, cable gland, process connection and alarm/trip drawing.","Chatter; welded contacts; wrong setpoint; blocked port; contact oxidation; mechanical drift.","Do not bridge or defeat a protection switch. Verify the approved Cause & Effect and isolation boundary.","https://www.danfoss.com/en/products/dcs/sensors-and-transmitters/pressure-switches/"],
@@ -139,8 +139,39 @@
     ["automation","HART","HART communicator / modem","مهيئ اتصال HART","HART modem; field communicator; handheld communicator","Emerson AMS Trex; Emerson 475; FieldComm HART modems","Communicates digital configuration and diagnostic data superimposed on a 4–20 mA loop where supported.","HART modem; communicator; loop resistor/load; device DD/DTM or EDD.","Check device revision, DD/EDD, loop resistance, wiring, device address and command support.","No device found; insufficient loop impedance; wrong DD; noise; multiplexer issue.","Read/write operations may change device configuration; record baseline and follow MOC/site rules."],
     ["automation","CABLE","Instrumentation cable / shield","كابل أجهزة وتحكم","instrument cable; twisted pair; shielded cable; armoured cable","Belden; Prysmian; Nexans; Draka","Carries analogue, discrete or digital signals; conductor, pair, shield and armor design must match electrical and hazardous-area requirements.","Conductor; insulation; pair twist; screen/drain wire; bedding; armor; sheath.","Check cable type, cores, pair IDs, shield termination drawing, gland, bend radius and continuity.","Open/short; water ingress; induced noise; shield ground loop; wrong pair.","Megger testing must be planned around connected electronics and barriers; follow drawings."],
     ["automation","I/P-REG","Instrument air distribution set","مجموعة توزيع هواء الأجهزة","instrument air header; air regulator; filter; air set","SMC; Festo; Norgren; Parker","Prepares and distributes compressed air to positioners, actuators and pneumatic instruments at specified quality/pressure.","Header; receiver; dryer; coalescing filter; regulator; gauge; drain; tubing.","Check ISO 8573 class specified by project, pressure, dew point, oil/particles, leak, drain and regulator.","Wet air; oil contamination; pressure drop; filter blockage; leak.","Use project air-quality specification; no universal pressure or dew-point setting."],
+    ["speed","M155","Dynalco M155 magnetic pickup / speed sensor","حساس التقاط مغناطيسي للسرعة Dynalco M155","Dynalco M155; magnetic pickup; variable reluctance pickup; speed sensor; flowmeter pickup; حساس سرعة مغناطيسي; بيك أب مغناطيسي","Dynalco M155; Barksdale Dynalco M155","Passive variable-reluctance pickup; no external supply. Barksdale guide D0601-A (08/24) lists M155 in the High Sensitivity category (min. speed >300 RPM) and identifies it as a low-drag flowmeter pickup. Dynalco drawing 800-0155 Rev A specifies 5/8-18 UNF-2A, two contacts A/B, 2000–2300 Ω at 75°F and 260–340 Vpp only under its stated laboratory test conditions.","5/8-18 UNF-2A threaded body; magnetic pole piece; internal coil; locknut; contacts A/B; mating connector MS3106A-10SL-4S per Dynalco drawing 800-0155 Rev A. Verify installed part marking before mating.","Confirm passive pickup type; inspect connector, cable, target condition and alignment. Check isolated coil continuity/resistance against the exact model specification, then observe AC pulse/frequency with suitable test equipment while the target is safely rotated. Never assume a universal air gap or output voltage.","No pulse; weak pulse at low speed; intermittent pulse from excessive gap/runout or cable fault; incorrect RPM from wrong tooth count or conditioner scaling.","Do not apply a battery as a supply. Isolate the pickup from its conditioner/controller before resistance checks; use LOTO and guarding before any rotating-equipment inspection.","https://www.barksdale.com/dynalco-speed-sensors-measurement|https://manuals.plus/m/fb4bec9e697c2644e68d1d7bdfad2cee6e02868a20c5154b8b4934e44f83b1d6.pdf|https://manuals.plus/m/345dff7d8f9035037b84fc98bc6b8c0d06fb0ab26a1049e0c9ecdee2c9e6cb6a.pdf|https://measurement-solutions.com/product/m155-magnetic-pickup-speed-sensor/"],
+    ["calibration","F754","Fluke 754 Documenting Process Calibrator-HART","معاير عمليات موثق Fluke 754 مع اتصال HART","Fluke 754; documenting process calibrator; HART calibrator; multifunction calibrator; معاير فلوك 754; معاير هارت","Fluke 754; Fluke 750 Series","A handheld documenting process calibrator that measures and sources electrical and temperature signals, uses compatible Fluke pressure modules; the 753/754 user manual lists 700Pxx models, and Fluke's official 750P/750R instruction sheet also lists the 753 and 754 as compatible calibrators. Do not assume the module series are interchangeable; verify exact part number, connector, range, media limits and calibration certificate, and provides basic HART communicator functions. HART command availability depends on device support and revision.","Display; keypad; measure/source terminals; thermocouple connector; pressure-module connector; HART interface; USB port; battery pack; protective case.","Verify model and firmware, calibration status, selected function, correct jacks, source/measure mode, pressure-module range, loop supply and HART connection. Record as-found/as-left data using an approved procedure.","Wrong terminal selection; source/measure mode mismatch; incompatible pressure module; HART device not detected; stale calibration status; low battery or damaged lead.","Do not exceed input limits or connect source outputs to energized circuits. Confirm loop isolation and approved test boundary before changing a live transmitter; HART writes can change device configuration.","https://www.fluke.com/en-us/product/calibration-tools/multifunction-calibrators/fluke-754|https://assets.fluke.com/manuals/75x_____umeng0100.pdf|https://assets.fluke.com/manuals/754hart_ugeng0000.pdf|https://assets.fluke.com/manuals/750P____iseng0000.pdf"],
+    ["calibration","MC6","Beamex MC6 Advanced Field Calibrator and Communicator","معاير ومهيئ ميداني متقدم Beamex MC6","Beamex MC6; field calibrator; documenting calibrator; HART communicator; FOUNDATION Fieldbus; PROFIBUS PA; معاير بيماكس","Beamex MC6; MC6 Advanced Field Calibrator and Communicator","A multifunction field calibrator with Meter, Calibrator, Documenting Calibrator, Data Logger and Communicator modes. Available signal functions and HART/FOUNDATION Fieldbus/PROFIBUS PA communication options depend on the instrument configuration and installed options.","Touch display; input/output terminals; universal thermocouple connectors; RTD/resistance terminals; pressure module interfaces; battery; USB/Bluetooth interface; optional communicator functions.","Confirm exact MC6 configuration and enabled options, warm-up, calibration certificate, selected quantity, port/function, range, wiring diagram, external pressure module and device revision. Save work in Documenting Calibrator mode when records are required.","Wrong port/function; unsupported or uninstalled communicator option; incorrect pressure module selection; sensor wiring mismatch; unstable pressure source; incomplete calibration record transfer.","Observe terminal voltage/current limits, pressure module ratings and electrical isolation. Never assume every MC6 has every protocol option enabled; verify the actual unit and its manual.","https://www.beamex.com/us/calibrators/beamex-mc6/|https://www.beamex.com/calibrators/beamex-mc6/technical-specifications/|https://www.beamex.com/app/uploads/2026/06/mc6-user-manualeng.pdf"],
+    ["analysis","GC-MAXUM-II","Siemens MAXUM edition II process gas chromatograph","كروماتوغراف العمليات الغازية Siemens MAXUM edition II","MAXUM edition II; Siemens process gas chromatograph; process GC; gas chromatograph; كروماتوغراف غازي","Siemens MAXUM edition II; MAXUM II process GC","A modular process gas chromatograph that samples process streams, injects a controlled sample onto chromatographic columns and separates components for detector measurement. Application-specific drawings, stream composition, detector and sample-system configuration are unique to each analyzer.","Sample probe and conditioning system; sample valves/injectors; chromatographic columns; heated oven; detector module; electronic enclosure; pneumatic/regulator panel; maintenance panel; GC Portal workstation.","Use the analyzer-specific drawing package, stream database and approved sampling-system documentation. Verify carrier/calibration gas, sample flow, oven state, valve timing, detector health, chromatogram and stream selection before changing configuration.","No peaks; retention-time drift; baseline noise; unstable results; low sample flow; valve switching fault; oven temperature alarm; detector fault; contaminated sample system.","Treat sample lines as potentially toxic, flammable or pressurized. Confirm purge/pressurization status, area certification, vent destination and isolation procedure before opening or servicing the analyzer.","https://www.valmet.com/automation/analyzers-measurements/gas-chromatographs/|https://support.industry.siemens.com/cs/attachments/42017550/MAXUM_Edition_II_Manual_2000596.pdf|https://cache.industry.siemens.com/dl/files/983/109759983/att_972239/v1/a5e42019842001-Maxum-ii-general-maintenance.pdf|https://cache.industry.siemens.com/dl/files/414/109765414/att_978610/v1/maxumII_ap01_en.pdf"],
+    ["automation","SIS-1756-L84ES","Rockwell Automation GuardLogix 5580 safety controller 1756-L84ES","متحكم السلامة Rockwell GuardLogix 5580 طراز 1756-L84ES","GuardLogix 5580; 1756-L84ES; 1756-L8SP safety partner; safety PLC; safety controller; متحكم SIS","Allen-Bradley GuardLogix 5580 1756-L84ES; 1756-L8SP safety partner","A programmable safety controller family integrating standard and safety control. Rockwell documentation distinguishes SIL 2 operation with a single controller from SIL 3 configurations requiring a primary controller and the specified safety partner; the achieved SIL belongs to the complete verified safety function and application.","Primary controller; compatible safety partner where required; ControlLogix chassis and power supply; safety I/O; standard I/O; EtherNet/IP network; safety task; safety signature; engineering workstation and approved project.","Verify exact catalog number, series, firmware, safety partner, I/O compatibility, network topology, safety signature, safety-task status and approved safety application instructions. Confirm the selected controller/partner combination against current compatibility documentation.","Safety task fault; signature mismatch; I/O connection loss; partner mismatch; controller in fault state; invalid safety configuration; network or firmware incompatibility.","Never bypass safety interlocks or force safety I/O in a live plant. Do not claim SIL from the controller alone; follow IEC 61511 lifecycle, proof-test and site MOC, and use only certified safety instructions in the safety task.","https://www.rockwellautomation.com/en-us/products/details.1756-l84es.html|https://www.rockwellautomation.com/en-us/products/details.1756-l8sp.html|https://www.rockwellautomation.com/en-gb/docs/technical/logix5000/_online/1756-rm012/guardlogix-5580-and-compact-guardlogix-5580-safety/safety-application-instructions.html|https://literature.rockwellautomation.com/idc/groups/literature/documents/sg/1756-sg002_-en-p.pdf|https://literature.rockwellautomation.com/idc/groups/literature/documents/um/1756-um543_-en-p.pdf|https://literature.rockwellautomation.com/idc/groups/literature/documents/td/1756-td001_-en-p.pdf"]
   ];
   const sourceLabels = {
+    "https://www.valmet.com/automation/analyzers-measurements/gas-chromatographs/":"Valmet MAXUM II product and lifecycle support",
+    "https://literature.rockwellautomation.com/idc/groups/literature/documents/um/1756-um543_-en-p.pdf":"GuardLogix 5580 User Manual 1756-UM543",
+    "https://literature.rockwellautomation.com/idc/groups/literature/documents/td/1756-td001_-en-p.pdf":"GuardLogix 5580 Technical Data 1756-TD001",
+    "https://www.emerson.com/en/final-control/products/fisher-657":"Emerson Fisher 657 official product page",
+    "https://www.emerson.com/en/final-control/products/fisher-667":"Emerson Fisher 667 official product page",
+    "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/d100306x012-instruction-manual-657-diaphragm-actuator-sizes-30-30i-through-70-70i-and-87-fisher.pdf":"Fisher 657 Instruction Manual D100306X012",
+    "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/d100310x012-667-diaphragm-actuator-sizes-30-30i-76-76i-and-87-fisher.pdf":"Fisher 667 Instruction Manual D100310X012",
+    "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/d100307x012-instruction-manual-657-diaphragm-actuators-size-80-and-100-fisher.pdf":"Fisher 657 Sizes 80/100 Instruction Manual D100307X012",
+    "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/d100311x012-instruction-manual-667-diaphragm-actuators-size-80-and-100-fisher.pdf":"Fisher 667 Sizes 80/100 Instruction Manual D100311X012",
+    "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/actuators/documents/FCV-OSI-Instruction-Manual-Supplement_-Safety-Manual-for-Fisher-657-667-Actuators-D104327X012-EN.pdf":"Fisher 657/667 SIS Safety Manual D104327X012",
+    "https://support.industry.siemens.com/cs/attachments/42017550/MAXUM_Edition_II_Manual_2000596.pdf":"Siemens MAXUM II Operating Manual 2000596-001",
+    "https://cache.industry.siemens.com/dl/files/983/109759983/att_972239/v1/a5e42019842001-Maxum-ii-general-maintenance.pdf":"Siemens MAXUM II General Maintenance Manual",
+    "https://cache.industry.siemens.com/dl/files/414/109765414/att_978610/v1/maxumII_ap01_en.pdf":"Siemens MAXUM II Application Manual",
+    "https://www.rockwellautomation.com/en-us/products/details.1756-l84es.html":"Rockwell GuardLogix 5580 1756-L84ES product page",
+    "https://www.rockwellautomation.com/en-us/products/details.1756-l8sp.html":"Rockwell GuardLogix 5580 Safety Partner 1756-L8SP",
+    "https://www.rockwellautomation.com/en-gb/docs/technical/logix5000/_online/1756-rm012/guardlogix-5580-and-compact-guardlogix-5580-safety/safety-application-instructions.html":"GuardLogix 5580 Safety Application Instructions",
+    "https://literature.rockwellautomation.com/idc/groups/literature/documents/sg/1756-sg002_-en-p.pdf":"GuardLogix 5580 Selection Guide",
+    "https://www.fluke.com/en-us/product/calibration-tools/multifunction-calibrators/fluke-754":"Fluke 754 official product page",
+    "https://assets.fluke.com/manuals/75x_____umeng0100.pdf":"Fluke 753/754 User Manual",
+    "https://assets.fluke.com/manuals/754hart_ugeng0000.pdf":"Fluke 754 HART Mode User Guide",
+    "https://www.beamex.com/us/calibrators/beamex-mc6/":"Beamex MC6 official product page",
+    "https://www.beamex.com/calibrators/beamex-mc6/technical-specifications/":"Beamex MC6 technical specifications",
+    "https://www.beamex.com/app/uploads/2025/10/mc6-user-manualeng.pdf":"Beamex MC6 User Manual",
+    "https://druck.com/product/dpi-611-handheld-pressure-calibrator/":"Druck DPI 611 official product page",
+    "https://crane.bynder.com/asset/459b854a-2ed3-4a8a-a633-b92e43969a81/K0571-DPI611-User-Manual.pdf":"Druck DPI 611 User Manual K0571",
+    "https://www.bakerhughes.com/druck/test-and-calibration-instrumentation/dpi-611":"Druck DPI 611 manufacturer support page",
     "https://www.emerson.com/en/measurement-instrumentation/products/rosemount-3051-pressure-transmitter-family":"Emerson Rosemount 3051",
     "https://www.siemens.com/en-us/products/sitrans/p320-p420/":"Siemens SITRANS P320/P420",
     "https://www.yokogawa.com/mea/solutions/products-and-services/measurement/field-instruments-products/pressure-transmitters/":"Yokogawa EJA/EJX",
@@ -154,7 +185,11 @@
     "https://store.astm.org/a0307-21.html":"ASTM A307-21",
     "https://store.astm.org/f3125_f3125m-25a.html":"ASTM F3125/F3125M-25a"
   };
-  const entries = rows.map((r) => ({
+  rows.push(
+    ["calibration","DPI611","Druck DPI 611 Handheld Pressure Calibrator","معاير ضغط محمول Druck DPI 611","Druck DPI 611; DPI611; handheld pressure calibrator; pressure source; pressure switch test; معاير ضغط درك","Druck DPI 611; DPI611PC variants; Druck DPI 600 family","A portable pressure calibrator with an internal pressure-generation system, electrical measurement/output functions and documenting tasks. The pressure range and sensor configuration vary by variant; confirm the installed model suffix and datasheet before using any range or accuracy value.","Touchscreen; pressure test port; pneumatic selector; hand pump; volume adjuster; pressure release valve; electrical input/output terminals; battery compartment; pressure adapters.","Identify the exact pressure range and gauge/absolute/compound configuration, inspect hose and adapters, check the reference calibration status, select the correct pressure task, connect the electrical circuit to the labelled terminals and perform leak/stability checks before calibration.","Pressure will not build or stabilize; leak-test failure; incorrect electrical reading; wrong pressure range selected; blocked or damaged adapter; battery or software issue.","Never exceed the lowest-rated pressure component. Vent pressure through the specified release path before disconnecting. Do not assume the DPI 611 has HART communicator capability; its documented functions include pressure and electrical calibration tasks.","https://druck.com/product/dpi-611-handheld-pressure-calibrator/|https://crane.bynder.com/asset/459b854a-2ed3-4a8a-a633-b92e43969a81/K0571-DPI611-User-Manual.pdf|https://www.bakerhughes.com/druck/test-and-calibration-instrumentation/dpi-611"],
+    ["valves","ACT-657/667","Fisher 657 and 667 pneumatic spring-and-diaphragm actuators","مشغلا Fisher 657 و667 الهوائيان بنابض وغشاء","Fisher 657; Fisher 667; pneumatic diaphragm actuator; spring return actuator; sliding stem actuator; مشغل غشائي; مشغل نابضي","Fisher 657 sizes 30/30i–70/70i and 87; Fisher 667 sizes 30/30i–76/76i and 87; other sizes have separate manuals","Pneumatic spring-opposed diaphragm actuators that position sliding-stem control valves. Fisher 657 is direct-acting and Fisher 667 is reverse-acting; fail-open/fail-closed depends on the valve action and assembly, not the actuator label alone.","Diaphragm casing; molded diaphragm; diaphragm plate; actuator spring; spring seat; actuator stem; yoke; stem connector; travel indicator; optional travel stops/handwheel; positioner or solenoid interface.","Identify actuator model, size, travel, spring range, valve action, stem direction, positioner and nameplate. Compare loading pressure/travel with the correct size-specific manual; verify fail action at the complete valve assembly.","Air leakage; diaphragm rupture; spring damage; stem friction; incorrect spring range; loose stem connector; travel mismatch; incorrect positioner calibration.","Isolate instrument air and process energy before disassembly. Never infer fail position from 657/667 alone; confirm valve plug action and approved Cause & Effect. For SIF service, follow the actuator safety manual and verify the complete SIF.","https://www.emerson.com/en/final-control/products/fisher-657|https://www.emerson.com/en/final-control/products/fisher-667|https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/d100306x012-instruction-manual-657-diaphragm-actuator-sizes-30-30i-through-70-70i-and-87-fisher.pdf|https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/d100310x012-667-diaphragm-actuator-sizes-30-30i-76-76i-and-87-fisher.pdf|https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/d100307x012-instruction-manual-657-diaphragm-actuators-size-80-and-100-fisher.pdf|https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/d100311x012-instruction-manual-667-diaphragm-actuators-size-80-and-100-fisher.pdf|https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/actuators/documents/FCV-OSI-Instruction-Manual-Supplement_-Safety-Manual-for-Fisher-657-667-Actuators-D104327X012-EN.pdf"]
+  );
+  const entries = rows.filter(Boolean).map((r) => ({
     id:r[0]+"-"+r[1].toLowerCase().replace(/[^a-z0-9]+/g,"-"),
     category:r[0], tag:r[1], name:{en:r[2],ar:r[3]},
     aliases:r[4].split(";").map(x=>x.trim()),
@@ -241,5 +276,203 @@
     ]
   };
   for (const record of entries) record.references.push(...(extendedManuals[record.id] || []));
+  const diagnosticManuals = {
+    "temperature-te-rtd":[{label:"Emerson Rosemount 644 — official reference manual, sensor open/short diagnostics",url:"https://www.emerson.com/is/content/emerson/en/measurement-instrumentation/technical/products/temperature/documents/doc-rosemount-00809-0200-4728.pdf"}],
+    "temperature-te-tc":[{label:"Emerson Rosemount 644 — official reference manual, thermocouple input and sensor diagnostics",url:"https://www.emerson.com/is/content/emerson/en/measurement-instrumentation/technical/products/temperature/documents/doc-rosemount-00809-0200-4728.pdf"}],
+    "flow-ft-mag":[
+      {label:"Endress+Hauser Proline Promag 10 — official operating instructions, EPD and empty/full pipe adjustment",url:"https://bdih-download.endress.com/file/f53b008249828da709590ec96a7bf3e9/BA00082DEN_1917.pdf"},
+      {label:"Endress+Hauser Promag 10 HART — official device parameter description, EPD adjustment",url:"https://bdih-download.endress.com/files/DLA/005056A500261EEBB1F22D6DEDC80D90/GP01157DEN_0121.pdf"}
+    ],
+    "flow-ft-dp":[{label:"Siemens SITRANS P DS III HART — official operating instructions, DP flow commissioning and fault current",url:"https://cache.industry.siemens.com/dl/files/649/81254649/att_99492/v1/A5E00047092-09en_DS3_HART_Ex_OI_en-US.pdf"}],
+    "valves-fcv":[
+      {label:"Emerson Fisher FIELDVUE DVC6200 — official instruction manual D103605X012",url:"https://www.emerson.co.jp/is/content/emerson/en/final-control/flow-controls/documents/instruction-manual-fieldvue-dvc6200-hw2-digital-valve-controller-en.pdf"},
+      {label:"Emerson Fisher FIELDVUE DVC6200 — official valve diagnostics bulletin",url:"https://www.emerson.co.jp/is/content/emerson/en/final-control/flow-controls/documents/d103423x012.pdf"}
+    ],
+    "valves-pos":[{label:"Emerson Fisher FIELDVUE DVC6200 — official instruction manual, I/P and relay troubleshooting",url:"https://www.emerson.co.jp/is/content/emerson/en/final-control/flow-controls/documents/instruction-manual-fieldvue-dvc6200-hw2-digital-valve-controller-en.pdf"}],
+    "analysis-gd":[
+      {label:"MSA ULTIMA X5000 — official troubleshooting table",url:"https://docs.msasafety.com/x5000/en-us/ULTIMA%20X5000%20Gas%20monitor/Troubleshooting.htm"},
+      {label:"MSA ULTIMA X5000 — official safety manual",url:"https://site.msagasmonitors.com/MSA/pdf/ULTIMA%20X5000_10177362_rev01_US.pdf"}
+    ],
+    "analysis-ait-ph":[{label:"Endress+Hauser Liquiline CM44P — official operating instructions, pH glass/reference electrode diagnostics",url:"https://bdih-download.endress.com/files/DLA/005056A500261EEE9FAF77E47149C52F/BA01570CFR_0923-00.pdf"}],
+    "switches-px-ind":[
+      {label:"Pepperl+Fuchs NJ10-30GM50-E2-V1-3G-3D — official model datasheet",url:"https://www.pepperl-fuchs.com/en-au/products-gp25581/115420"},
+      {label:"Pepperl+Fuchs — inductive sensor operating principle and valve position feedback",url:"https://blog.pepperl-fuchs.com/en/2022/valve-position-feedback-with-dual-inductive-sensors/"}
+    ]
+  };
+  for (const record of entries) record.references.push(...(diagnosticManuals[record.id] || []));
+  const extendedDiagnosticManuals = {
+    "pressure-msv":[
+      {label:"Emerson Rosemount 305 Integral Manifold — official product family and 2/3/5-valve configurations",url:"https://www.emerson.com/en/measurement-instrumentation/products/rosemount-305-instrument-manifold-family"},
+      {label:"Emerson Rosemount Instrument Manifolds — official selection and function guide",url:"https://www.emerson.com/en/measurement-instrumentation/catalog/pressure-measurement/instrument-manifolds/"}
+    ],
+    "analysis-ait-cond":[
+      {label:"Endress+Hauser Liquiline CM44P — official operating instructions, conductivity sensor diagnostics",url:"https://bdih-download.endress.com/files/DLA/005056A500261EEE9FAF77E47149C52F/BA01570CFR_0923-00.pdf"}
+    ],
+    "analysis-fd":[
+      {label:"MSA FL5000 — official troubleshooting guide",url:"https://docs.msasafety.com/fl5000/en-us/FL5000%2010238682/Troubleshooting.htm"},
+      {label:"MSA FL5000 — official instruction manual",url:"https://docs.msasafety.com/fl5000/en-us/FL5000%2010238682/PDF/OPM_FL5000_10238682_US.pdf"}
+    ],
+    "switches-pickup":[
+      {label:"Barksdale/Dynalco magnetic pickup speed sensors — official selection guide (includes M155)",url:"https://www.barksdale.com/sites/default/files/literature/documents/Dynalco-Magnetic-Pickup-Speed-Sensors-D0601-A-08-24.pdf"},
+      {label:"Barksdale/Dynalco — official magnetic pickup operating principle",url:"https://www.barksdale.com/products/dynalco-magnetic-pickups"}
+    ]
+  };
+  for (const record of entries) record.references.push(...(extendedDiagnosticManuals[record.id] || []));
+  const analyzerManuals = {
+    "analysis-ait-do":[
+      {label:"Endress+Hauser Oxymax COS61D — official operating instructions, troubleshooting and maintenance",url:"https://bdih-download.endress.com/file/005056A5E3831EEC978414A3E5ADDDCA/BA00460CEN_1721-00.pdf"},
+      {label:"Endress+Hauser Oxymax COS61D — official product support and downloads",url:"https://www.endress.com/en/support-overview/contact-support/support-oxymax-cos61d"}
+    ],
+    "analysis-ait-orp":[
+      {label:"Endress+Hauser Memosens CPS12E — official ORP sensor product specifications",url:"https://www.endress.com/en/field-instruments-overview/liquid-analysis-product-overview/ORP-digital-sensor-CPS12E"},
+      {label:"Endress+Hauser CPS12E — official product support and order-code downloads",url:"https://www.endress.com/en/support-overview/contact-support/support-memosens-cps12e"}
+    ],
+    "analysis-ait-o2":[
+      {label:"Siemens SIPROCESS GA700 OXYMAT 7 — official operating instructions, faults and reference gas",url:"https://cache.industry.siemens.com/dl/files/654/109811654/att_1106842/v1/A5E35640463-07_GA700_FG_EN_en-US.pdf"},
+      {label:"Siemens SIPROCESS GA700 OXYMAT 7 — official PDM message list",url:"https://cache.industry.siemens.com/dl/files/843/69268843/att_76158/v1/A5E31930531-01_SIPROCESS_GA700_PDM_BHB_en.pdf"}
+    ],
+    "analysis-ait-gas":[
+      {label:"Siemens ULTRAMAT 23 — official operating instructions, fault log and troubleshooting",url:"https://cache.industry.siemens.com/dl/files/244/109814244/att_1118227/v1/A5E37100388_012_U23_OI_EN_en-US.pdf"}
+    ]
+  };
+  for (const record of entries) record.references.push(...(analyzerManuals[record.id] || []));
+  const processEquipmentManuals = {
+    "pressure-psh-psl":[
+      {label:"Danfoss KP pressure switch — official installation and setting instructions",url:"https://assets.danfoss.com/documents/latest/207508/AI213186439478en-001203.pdf"},
+      {label:"Danfoss KP pressure switch — official product family",url:"https://designcenter.danfoss.com/products/climate-solutions-for-cooling/switches/pressure-switches/kp?tab=products"}
+    ],
+    "level-ls-con":[
+      {label:"Endress+Hauser Liquipoint FTW33 — official operating instructions and troubleshooting",url:"https://bdih-download.endress.com/file/330c12a5957306430c3381e5cb384fe6/BA00418FA2_0315.pdf"},
+      {label:"Endress+Hauser Liquipoint FTW31 — official product support",url:"https://www.endress.com/en/support-overview/contact-support/support-liquipoint-t-ftw31"}
+    ],
+    "level-lt-mag":[
+      {label:"Temposonics Level Plus M-Series Model MG — official operation and installation manual",url:"https://www.temposonics.com/portals/mts_sensors/documents/lp-series/legacy/mg_digital_transmitter_operation_manual_en.pdf"},
+      {label:"Temposonics — official FAQ and service guidance",url:"https://temposonics.com/en/Frequently-asked-Questions-FAQ"}
+    ],
+    "flow-ft-rotameter":[
+      {label:"KROHNE DK32/DK34/DK37 — official handbook R10",url:"https://cdn.krohne.com/pick2/tagged_docs/MA_DK32_34_37_en_220803_4000287108_R10.pdf"},
+      {label:"KROHNE DK32/DK34 — official product family",url:"https://www.krohne.com/en-us/products/flow-measurement/flowmeters/variable-area-flowmeters/dk32-34"}
+    ],
+    "valves-cv-psv":[
+      {label:"Emerson Crosby Series BP OMNI-TRIM — official installation, maintenance and adjustment instructions",url:"https://www.emerson.com/is/content/emerson/en/final-control/pressure-management/bu-content/general/crosby/documents/PRM-IOM-Series-BP-OMNI-TRIM%C2%AE-pressure-relief-valves-CROMC-6202-EN.pdf"},
+      {label:"Emerson Crosby OMNI-900 Series — official pressure relief valve product family",url:"https://www.emerson.com/en/final-control/products/crosby-omni-900-series"}
+    ]
+  };
+  for (const record of entries) record.references.push(...(processEquipmentManuals[record.id] || []));
+  const supportDeviceManuals = {
+    "pressure-dpg":[
+      {label:"WIKA 232.50 / 233.50 — official Bourdon pressure gauge product page and operating instructions",url:"https://www.wika.com/en-us/232_50_233_50.WIKA"},
+      {label:"WIKA 232.50 / 233.50 — official data sheet PM 02.02",url:"https://shop.wika.com/media/Data-sheets/Pressure/Pressure-gauges/ds_pm0202_en_co.pdf"}
+    ],
+    "flow-fs":[
+      {label:"Endress+Hauser Flowphant T DTT31/DTT35 — official product support and current documentation",url:"https://www.endress.com/en/support-overview/contact-support/support-flowphant-t-dtt31"},
+      {label:"Endress+Hauser Flowphant T DTT31/DTT35 — official technical information",url:"https://bdih-download.endress.com/files/DLA/005056A500261ED8B8EC1F097D52D76C/TI00125REN_0318.pdf"}
+    ],
+    "analysis-ait-dp":[
+      {label:"Michell Easidew Online — official user manual, ErrL/Sbr/ErrH/outR diagnostics",url:"https://www.processsensing.com/docs/manual/Michell_Instruments_Easidew_Online_Manual.pdf"},
+      {label:"Michell Easidew Online — official product page",url:"https://www.processsensing.com/en-us/products/easidew-online-dew-point-hygrometer.htm"}
+    ],
+    "switches-ls-limit":[
+      {label:"Honeywell MICRO SWITCH HDLS — official product page and installation instructions PK 81116",url:"https://automation.honeywell.com/us/en/products/sensing-solutions/switches-and-controls/limit-switches/micro-switch-heavy-duty-limit-switch"},
+      {label:"Honeywell HDLS Series — official installation instructions",url:"https://automation.honeywell.com/us/en/products/sensing-solutions/switches-and-controls/limit-switches/micro-switch-heavy-duty-limit-switch"}
+    ],
+    "automation-barrier":[
+      {label:"Pepperl+Fuchs KFD2-SR2-Ex*.W — official functional safety manual",url:"https://files.pepperl-fuchs.com/webcat/navi/productInfo/doct/tdoct6656b_eng.pdf?v=20240228150023"},
+      {label:"Pepperl+Fuchs — official isolated barriers product family",url:"https://www.pepperl-fuchs.com/global/en/classid_144.htm"}
+    ]
+  };
+  for (const record of entries) record.references.push(...(supportDeviceManuals[record.id] || []));
+  const flowElementManuals = {
+    "flow-ft-turb":[
+      {label:"Hoffer turbine flowmeters — official operating/performance/installation guidance",url:"https://hofferflow.com/turbine-flow-meters/"},
+      {label:"Hoffer technical manuals — turbine and positive-displacement flowmeters",url:"https://hofferflow.com/technical-manuals/"}
+    ],
+    "flow-fe-orifice":[
+      {label:"Daniel Primary Flow Elements — official operation, installation and maintenance manual for orifice meters",url:"https://daniel.com/wp-content/uploads/2025/08/Daniel-OM-Manual-For-Primary-Flow-Elements_082025.pdf"}
+    ],
+    "flow-fe-venturi":[
+      {label:"Daniel Primary Flow Elements — official Venturi installation and maintenance manual",url:"https://daniel.com/wp-content/uploads/2025/08/Daniel-OM-Manual-For-Primary-Flow-Elements_082025.pdf"},
+      {label:"KROHNE Venturi tube — official engineered primary element specifications",url:"https://www.krohne.com/en-uk/products/pressure-measurement/primary-flow-elements/engineered-primary-flow-elements/venturi-tube"}
+    ],
+    "flow-fe-pitot":[
+      {label:"Emerson Rosemount 485 Annubar — official product family and installation guide",url:"https://www.emerson.com/en/measurement-instrumentation/products/rosemount-485-annubar-primary-element"},
+      {label:"Emerson Rosemount 485 Annubar Flo-Tap — official quick start guide",url:"https://www.emerson.com/is/content/emerson/en/measurement-instrumentation/technical/products/dp-flow/documents/doc-rosemount-485-00825-0500-4809.pdf"}
+    ]
+  };
+  for (const record of entries) record.references.push(...(flowElementManuals[record.id] || []));
+
+  // Cross-category manufacturer source register. Category references are overviews unless an exact family is named.
+  const categorySourceRegister = {
+    pressure:[
+      {label:"Endress+Hauser official product overview — pressure measurement families (overview only)",url:"https://portal.endress.com/dla/5000611/3480/000/15/EHUS-ProductOverview-EC00009Z24EN232500.pdf",sourceKind:"manufacturer-overview"},
+      {label:"Siemens official process instrumentation catalogue — SITRANS P families (overview only)",url:"https://cache.industry.siemens.com/dl/files/811/109765811/att_1116928/v1/One-Stop-Shop-en.pdf",sourceKind:"manufacturer-overview"}
+    ],
+    temperature:[
+      {label:"Endress+Hauser official product overview — RTD, thermocouple and temperature transmitter families",url:"https://portal.endress.com/dla/5000611/3480/000/15/EHUS-ProductOverview-EC00009Z24EN232500.pdf",sourceKind:"manufacturer-overview"},
+      {label:"Siemens official process instrumentation catalogue — SITRANS T families",url:"https://cache.industry.siemens.com/dl/files/811/109765811/att_1116928/v1/One-Stop-Shop-en.pdf",sourceKind:"manufacturer-overview"}
+    ],
+    level:[
+      {label:"Endress+Hauser official product overview — radar, guided radar, hydrostatic and mechanical level",url:"https://portal.endress.com/dla/5000611/3480/000/15/EHUS-ProductOverview-EC00009Z24EN232500.pdf",sourceKind:"manufacturer-overview"},
+      {label:"Siemens official process instrumentation catalogue — SITRANS level and Pointek families",url:"https://cache.industry.siemens.com/dl/files/811/109765811/att_1116928/v1/One-Stop-Shop-en.pdf",sourceKind:"manufacturer-overview"},
+      {label:"Emerson Rosemount 5408 / 5408:SIS non-contact radar level transmitter reference manual 00809-0100-4408 Rev CH, January 2025",url:"https://www.emerson.com/is/content/emerson/en/measurement-instrumentation/technical/products/level/documents/doc-rmt-00809-0100-4408.pdf",sourceKind:"exact-family-manual"}
+    ],
+    flow:[
+      {label:"Endress+Hauser official product overview — electromagnetic, Coriolis, ultrasonic, vortex and thermal flow",url:"https://portal.endress.com/dla/5000611/3480/000/15/EHUS-ProductOverview-EC00009Z24EN232500.pdf",sourceKind:"manufacturer-overview"},
+      {label:"Siemens official process instrumentation catalogue — SITRANS F flowmeter technologies",url:"https://cache.industry.siemens.com/dl/files/811/109765811/att_1116928/v1/One-Stop-Shop-en.pdf",sourceKind:"manufacturer-overview"}
+    ],
+    analysis:[
+      {label:"Endress+Hauser official product overview — pH, ORP, conductivity and dissolved oxygen analysis",url:"https://portal.endress.com/dla/5000611/3480/000/15/EHUS-ProductOverview-EC00009Z24EN232500.pdf",sourceKind:"manufacturer-overview"},
+      {label:"Emerson Rosemount 5081 reference manual 00809-0100-3581 Rev AC, October 2019 — analytical sensor options",url:"https://www.emerson.com/is/content/emerson/en/measurement-instrumentation/technical/products/liquid-analysis/documents/doc-rosemount-00809-0100-3581.pdf",sourceKind:"exact-family-manual"}
+    ],
+    switches:[
+      {label:"Siemens official process instrumentation catalogue — Pointek level detection families",url:"https://cache.industry.siemens.com/dl/files/811/109765811/att_1116928/v1/One-Stop-Shop-en.pdf",sourceKind:"manufacturer-overview"}
+    ],
+    valves:[
+      {label:"Emerson Fisher 657 diaphragm actuator instruction manual, sizes 30/30i–70/70i and 87, June 2018",url:"https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/d100306x012-instruction-manual-657-diaphragm-actuator-sizes-30-30i-through-70-70i-and-87-fisher.pdf",sourceKind:"exact-family-manual"},
+      {label:"Siemens SIPART PS2 compact operating instructions A5E03436620-AH, February 2024",url:"https://cache.industry.siemens.com/dl/files/665/109972665/att_1291485/v1/A5E03436620en_PS2_COI_en-US.pdf",sourceKind:"exact-family-manual"},
+      {label:"Emerson Fisher FIELDVUE DVC2000 instruction manual D103176X012, August 2025",url:"https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/d103176x012.pdf",sourceKind:"exact-family-manual"}
+    ],
+    automation:[
+      {label:"Siemens official process instrumentation catalogue — automation interfaces and SITRANS families",url:"https://cache.industry.siemens.com/dl/files/811/109765811/att_1116928/v1/One-Stop-Shop-en.pdf",sourceKind:"manufacturer-overview"}
+    ],
+    calibration:[
+      {label:"Beamex MC6 official technical specifications",url:"https://www.beamex.com/calibrators/beamex-mc6/technical-specifications/",sourceKind:"manufacturer-specification"},
+      {label:"Fluke 744 Documenting Process Calibrator user manual, PN 691287",url:"https://media.fluke.com/3ceea925-485a-4734-aeb5-b10800c27196_original%20file.pdf",sourceKind:"manufacturer-manual"}
+    ],
+    mechanical:[
+      {label:"API Standard 610, 13th edition — official API scope and publication record (full standard is publisher-controlled)",url:"https://www.apiwebstore.org/standards/610",sourceKind:"standards-publisher-catalogue"},
+      {label:"API 2025 official publications catalogue — pump, shaft-seal and tank standards overview",url:"https://www.api.org/-/media/files/publications/2025-catalog/2025_pubs%20catalog.pdf",sourceKind:"standards-publisher-catalogue"}
+    ],
+    piping:[
+      {label:"ASME B16.5-2025 — official pipe flanges and flanged fittings standard page",url:"https://www.asme.org/codes-standards/find-codes-standards/b16-5-pipe-flanges-flanged-fittings-nps-1-2-nps-24-metric-inch-standard",sourceKind:"standards-publisher-catalogue"},
+      {label:"ASME B16.20-2023 — official metallic gaskets for pipe flanges standard page",url:"https://www.asme.org/codes-standards/find-codes-standards/b16-20-metallic-gaskets-pipe-flanges",sourceKind:"standards-publisher-catalogue"}
+    ],
+    bolting:[
+      {label:"ASTM A193/A193M-26 — official alloy/stainless bolting specification page; verify grade and order requirements against purchased controlled edition",url:"https://store.astm.org/a0193_a0193m-26.html",sourceKind:"standards-publisher-catalogue"},
+      {label:"ASTM A194/A194M-26 — official high-pressure/high-temperature nut specification page",url:"https://store.astm.org/a0194_a0194m-26.html",sourceKind:"standards-publisher-catalogue"},
+      {label:"ASTM A320/A320M-26 — official low-temperature bolting specification page",url:"https://store.astm.org/a0320_a0320m-26.html",sourceKind:"standards-publisher-catalogue"},
+      {label:"ASTM F3125/F3125M-25 — official historical edition page; check the active edition before procurement",url:"https://store.astm.org/f3125_f3125m-25.html",sourceKind:"standards-publisher-catalogue"}
+    ]
+  };
+  const exactModelSourceRegister = {
+    "pressure-pt":[
+      {label:"Emerson Rosemount 2051 pressure transmitter reference manual 00809-0100-4107 Rev CD, November 2024",url:"https://www.emerson.com/is/content/emerson/en/measurement-instrumentation/technical/products/pressure/documents/dl-rmt-00809-0100-4107.pdf",sourceKind:"exact-family-manual"},
+      {label:"Emerson Rosemount 2051 product data sheet 00813-0100-4101 Rev RG, March 2026",url:"https://www.emerson.com/is/content/emerson/en/measurement-instrumentation/technical/products/pressure/documents/doc-rosemount-00813-0100-4101.pdf",sourceKind:"exact-family-datasheet"}
+    ],
+    "pressure-pdt":[
+      {label:"Emerson Rosemount 3051S reference manual 00809-0100-4801 Rev HD, December 2025",url:"https://www.emerson.com/is/content/emerson/en/measurement-instrumentation/technical/products/pressure/documents/doc-rosemount-3051s-00809-0100-4801.pdf",sourceKind:"exact-family-manual"}
+    ],
+    "valves-pos":[
+      {label:"ABB TZIDC digital positioner operating instruction OI/TZIDC-EN Rev E, 2023",url:"https://library.e.abb.com/public/ae27b95255b945f89de0b303d56d91f7/OI_TZIDC_EN_E.pdf",sourceKind:"exact-family-manual"}
+    ],
+    "valves-act-657-667":[
+      {label:"Emerson Fisher 657 / 667 actuator product page and manufacturer resources",url:"https://www.emerson.com/en/final-control/products/fisher-657",sourceKind:"manufacturer-product-page"}
+    ]
+  };
+  for (const record of entries) {
+    const combined=[...(categorySourceRegister[record.category]||[]),...(exactModelSourceRegister[record.id]||[])];
+    const seen=new Set(record.references.map(ref=>ref.url));
+    for(const ref of combined)if(!seen.has(ref.url)){record.references.push(ref);seen.add(ref.url);}
+  }
   window.InstrumentationProfessionalCatalogue = entries;
 })();

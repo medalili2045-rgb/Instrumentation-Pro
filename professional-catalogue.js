@@ -8,6 +8,8 @@
     temperature:{ar:"الحرارة",en:"Temperature"},
     level:{ar:"المستوى",en:"Level"},
     flow:{ar:"التدفق",en:"Flow"},
+    speed:{ar:"السرعة والحساسات المغناطيسية",en:"Speed & magnetic pickups"},
+    calibration:{ar:"أجهزة المعايرة والاختبار",en:"Calibration & test equipment"},
     analysis:{ar:"التحليل وكشف الغاز",en:"Analysis & gas detection"},
     switches:{ar:"المفاتيح والحساسات",en:"Switches & sensors"},
     valves:{ar:"الصمامات والمشغلات",en:"Valves & actuators"},
@@ -48,7 +50,27 @@
     "transmetteur":["transmitter"], "capteur":["sensor"], "vanne":["valve"],
     "positionneur":["positioner"], "etalonnage":["calibration"], "defaut":["fault","failure"],
     "panne":["failure","fault"], "diagnostic":["diagnostics"], "courant":["current"],
+    "sonde":["probe","sensor","rtd","thermocouple"], "detecteur":["detector","gas"],
+    "electrode":["sensor","probe"], "proximite":["proximity","sensor"],
+    "vibration":["vibration","oscillation"], "deviation":["travel deviation","position deviation"],
+    "conductivite":["conductivity","conductance"], "flamme":["flame","fire"],
+    "oxygene":["oxygen","dissolved oxygen"], "redox":["orp","oxidation reduction potential"],
+    "analyseur":["analyzer"], "gaz":["gas","gas analyzer"],
+    "pressostat":["pressure switch"], "rotametre":["rotameter","variable area flowmeter"],
+    "soupape":["relief valve","safety valve"], "manometre":["pressure gauge"],
+    "rosee":["dew point"], "barriere":["barrier"],
+    "turbine":["turbine flowmeter"], "orifice":["orifice plate"],
+    "venturi":["venturi tube"], "pitot":["pitot tube","averaging pitot"],
+    "thermocouple":["temperature sensor"],
     "ضغط":["pressure"], "مستوى":["level"], "تدفق":["flow"], "حرارة":["temperature"],
+    "حساس":["sensor"], "مسبار":["probe","sensor"], "كاشف":["detector","gas"],
+    "قطب":["electrode"], "اهتزاز":["vibration"], "انحراف":["deviation"],
+    "توصيلية":["conductivity"], "لهب":["flame"], "مانيفولد":["manifold"], "سرعة":["speed"],
+    "اكسجين":["oxygen"], "مذاب":["dissolved"], "اكسدة":["oxidation"], "اختزال":["reduction"],
+    "محلل":["analyzer"], "غاز":["gas"],
+    "موصلية":["conductivity"], "عوامة":["float"], "أمان":["safety"], "تنفيس":["relief"],
+    "مقياس":["gauge"], "ندى":["dew point"], "نهاية":["limit"], "حاجز":["barrier"],
+    "توربيني":["turbine"], "صفيحة":["orifice plate"], "فنتوري":["venturi"], "بيتوت":["pitot"],
     "صمام":["valve"], "معايرة":["calibration"], "عطل":["fault","failure"],
     "تشخيص":["diagnostics"], "مرسل":["transmitter"]
   };
@@ -186,6 +208,7 @@
     let html='<div class="pro-detail-heading"><div><small>'+esc(category)+' · '+esc(tr("tag"))+': '+esc(r.tag||"—")+'</small><h3>'+esc(displayName(r))+'</h3></div><button type="button" class="ghost" id="proBack">'+esc(tr("back"))+'</button></div>';
     html+='<div class="pro-detail-models"><b>'+esc(tr("models"))+'</b><p>'+esc(models.join(" · ")||"—")+'</p></div>';
     html+=window.InstrumentationTechnicalDossiers?.renderCoverage(r,lang())||"";
+    html+=window.InstrumentationTechnicalDossiers?.render(r,lang())||"";
     if(hasArabicGaps)html+='<p class="pro-language-note">بعض الحقول التفصيلية لهذا الجهاز ما زالت معروضة بالنص الإنجليزي الأصلي، ويُشار إليها بوضوح في عنوان الحقل.</p>';
     html+='<div class="pro-detail-grid">';
     if(r.principle)html+='<article><h4>'+esc(technicalHeading("principle"))+'</h4><p>'+esc(technicalValue("principle"))+'</p></article>';
@@ -227,7 +250,7 @@
     html+=refs.length?refs.map(ref=>'<a href="'+esc(ref.url)+'" target="_blank" rel="noopener noreferrer">'+esc(ref.label||ref.url)+' ↗</a>').join(""):'<p>'+esc(tr("searchWeb"))+'</p>';
     html+=manufacturerPages.map(ref=>'<a href="'+esc(ref[1])+'" target="_blank" rel="noopener noreferrer">'+esc(ref[0])+' ↗</a>').join("");
     html+='<a href="'+webUrl+'" target="_blank" rel="noopener noreferrer">'+esc(tr("searchWeb"))+' ↗</a></div>';
-    html+=window.InstrumentationTechnicalDossiers?.render(r,lang())||"";
+
     html+='<p class="pro-disclaimer">'+esc(tr("disclaimer"))+'</p>';
     panel.innerHTML=html;
     panel.dataset.contentType="catalogue";delete panel.dataset.tag;

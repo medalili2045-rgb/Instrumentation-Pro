@@ -419,6 +419,62 @@
       T("Cable glands","جلاندات الكابلات","Provide cable retention and environmental sealing for the specified enclosure rating.","تثبت الكابل وتحقق الإحكام البيئي وفق تصنيف الصندوق."),
       T("Earth bar / terminals","شريط / أطراف التأريض","Provide protective or screen bonding as shown in approved drawings.","توفر تأريض الحماية أو ربط الشيلد وفق الرسومات المعتمدة."),
       T("Identification markers","علامات التعريف","Identify terminals, cores and cable destinations.","تعرف الأطراف والقلوب ووجهات الكابلات.")
+    ],
+    "speed-m155":[
+      T("Threaded sensor body","جسم الحساس الملولب","Provides the mechanical mounting interface; match the thread and reach to the exact M155 variant.","يوفر واجهة التثبيت الميكانيكية؛ طابق السن وطول الوصول مع نسخة M155 الفعلية."),
+      T("Magnetic pole piece","القطب المغناطيسي","Concentrates the magnetic field near the passing ferrous target.","يركز المجال المغناطيسي قرب الهدف الحديدي المار أمامه."),
+      T("Internal pickup coil","ملف الالتقاط الداخلي","Generates an induced AC signal as target motion changes magnetic flux.","يولد إشارة AC مستحثة عندما تغير حركة الهدف الفيض المغناطيسي."),
+      T("Two-pin connector","موصل ثنائي الطرفين","Carries the passive pickup signal to a compatible conditioner or speed input.","ينقل إشارة الحساس السلبي إلى مهيئ إشارة أو مدخل سرعة متوافق."),
+      T("Locknut","صامولة القفل","Secures the sensor position after the approved gap is set.","تثبت موضع الحساس بعد ضبط الفجوة المعتمدة."),
+      T("Target gear / ferrous target","ترس الهدف / الهدف الحديدي","Provides evenly spaced ferrous features that create repeatable pulses as it rotates.","يوفر أسناناً أو معالم حديدية متباعدة بانتظام لتوليد نبضات متكررة أثناء الدوران.")
+    ],
+    "calibration-f754":[
+      T("Display and soft keys","الشاشة ومفاتيح الوظائف","Shows measured/source values, units, status and guided calibration tasks.","تعرض القيم المقاسة أو المولدة والوحدات والحالة ومهام المعايرة."),
+      T("Measure input jacks","مقابس القياس","Accept signals for measurement using the exact jack/function shown in the 753/754 manual.","تستقبل الإشارات للقياس وفق المقبس والوظيفة المحددين في دليل 753/754."),
+      T("Source output jacks","مقابس التوليد","Provide selected electrical signals; do not connect a source output to an energized loop without an approved test boundary.","توفر الإشارات الكهربائية المختارة؛ لا توصل خرج التوليد بحلقة حية دون حدود اختبار معتمدة."),
+      T("Thermocouple connector","موصل الثرموكبل","Accepts the specified thermocouple mini-plug with correct polarity and type.","يستقبل قابس الثرموكبل المصغر المحدد مع مراعاة القطبية والنوع."),
+      T("Pressure module interface","واجهة وحدة الضغط","Connects compatible Fluke pressure modules. The 753/754 manual lists 700Pxx models; Fluke's official 750P/750R instruction sheet also lists the 753 and 754 among compatible calibrators. Do not assume the series are interchangeable; verify exact module part number, connector, range, media limits and calibration certificate.","تربط وحدات Fluke 700Pxx، كما يدرج دليل 750P/750R الرسمي معايري 753 و754 ضمن الأجهزة المتوافقة. طابق رقم الوحدة والموصل والمدى وشهادة المعايرة؛ ولا تفترض أن سلسلتي 700P و750P/750R متبادلتان."),
+      T("HART and USB interfaces","واجهتا HART وUSB","Support HART communication and PC data transfer as described in the model manual.","تدعمان اتصال HART ونقل البيانات إلى الحاسوب وفق دليل الموديل.")
+    ],
+    "calibration-mc6":[
+      T("Colour touchscreen","شاشة لمس ملونة","Displays the selectable operating modes and guided measurement/calibration functions.","تعرض أوضاع التشغيل والوظائف الموجهة للقياس والمعايرة."),
+      T("Universal TC connectors","موصلات الثرموكبل العامة","Provide thermocouple measurement/simulation using the selected type and polarity.","توفر قياس ومحاكاة الثرموكبل وفق النوع والقطبية المختارين."),
+      T("RTD and resistance terminals","أطراف RTD والمقاومة","Support resistance measurement/simulation and RTD connections according to the port diagram.","تدعم قياس ومحاكاة المقاومة وتوصيلات RTD وفق مخطط المنافذ."),
+      T("Current and voltage terminals","أطراف التيار والجهد","Provide separate input/output functions; check the selected mode and terminal limits.","توفر وظائف إدخال وإخراج منفصلة؛ تحقق من الوضع وحدود الأطراف."),
+      T("Pressure module connections","توصيلات وحدات الضغط","Interface with the installed internal/external pressure modules; range is module-specific.","تتصل بوحدات الضغط الداخلية أو الخارجية المركبة؛ المدى خاص بالوحدة."),
+      T("Communicator interface and options","واجهة وخيارات الاتصال","Provides HART/FOUNDATION Fieldbus/PROFIBUS PA only when the corresponding options are installed.","توفر HART وFOUNDATION Fieldbus وPROFIBUS PA فقط عند تثبيت الخيارات المقابلة.")
+    ],
+    "calibration-dpi611":[
+      T("Touchscreen and task dashboard","شاشة اللمس ولوحة المهام","Selects pressure, electrical and documenting tasks shown by the installed software version.","تختار مهام الضغط والكهرباء والتوثيق المتاحة في إصدار البرنامج المركب."),
+      T("Pressure test port","منفذ اختبار الضغط","Connects the pressure source and device under test using a correctly rated compatible adapter.","يربط مصدر الضغط والجهاز تحت الاختبار بمحول متوافق وذي تصنيف مناسب."),
+      T("Pressure pump and selector","مضخة الضغط ومحدد التشغيل","Provide the internal pressure-generation path; operate only as described in K0571.","يوفران مسار توليد الضغط الداخلي؛ يستخدمان وفق تعليمات K0571 فقط."),
+      T("Volume adjuster","ضابط حجم الضغط","Allows fine pressure adjustment within the selected pressure-generation mode.","يسمح بضبط الضغط بدقة ضمن وضع التوليد المختار."),
+      T("Pressure release valve","صمام تحرير الضغط","Releases pressure through the specified path before disconnecting the test assembly.","يحرر الضغط عبر المسار المحدد قبل فصل مجموعة الاختبار."),
+      T("Electrical input/output terminals","أطراف الإدخال والإخراج الكهربائية","Connect mA and other supported electrical tasks using the labelled ports and the on-screen connection diagram.","تربط مهام mA والإشارات الكهربائية المدعومة عبر المنافذ المسماة ومخطط التوصيل الظاهر.")
+    ],
+    "valves-act-657-667":[
+      T("Diaphragm casing","غلاف الغشاء","Contains the diaphragm and pressure chamber; casing details vary by actuator size.","يحتوي على الغشاء وحجرة الضغط؛ تختلف تفاصيل الغلاف حسب حجم المشغل."),
+      T("Molded diaphragm","الغشاء المصبوب","Converts loading pressure into force on the diaphragm plate.","يحول ضغط التحميل إلى قوة على لوحة الغشاء."),
+      T("Actuator spring and seat","نابض المشغل ومقعده","Opposes diaphragm force and determines spring action/range with the selected size.","يعاكس قوة الغشاء ويحدد فعل النابض ومداه مع الحجم المختار."),
+      T("Actuator stem and connector","ساق المشغل والوصلة","Transfers actuator motion to the valve stem; adjustment is size and valve-specific.","ينقل حركة المشغل إلى ساق الصمام؛ الضبط خاص بالحجم والصمام."),
+      T("Yoke and mounting","اليوك والتثبيت","Supports the actuator and interfaces with the valve bonnet/positioner mounting.","يدعم المشغل ويربطه بغطاء الصمام وحامل Positioner."),
+      T("Travel indicator and stops","مؤشر المشوار والمحددات","Indicates travel and limits stroke where the approved configuration includes stops.","يبين المشوار ويحد الحركة عند وجود محددات في التكوين المعتمد.")
+    ],
+    "analysis-gc-maxum-ii":[
+      T("Analyzer cabinet and purge enclosure","خزانة المحلل وحجرة التطهير","Protects internal modules; purge/pressurization configuration is application and certification-specific.","تحمي الوحدات الداخلية؛ نظام التطهير والضغط خاص بالتطبيق والاعتماد."),
+      T("Sample conditioning system","نظام تهيئة العينة","Controls sample delivery, filtration and conditioning before injection; exact layout is project-specific.","ينظم وصول العينة وترشيحها وتهيئتها قبل الحقن؛ التخطيط خاص بالمشروع."),
+      T("Sample valve / injector","صمام العينة / الحاقن","Introduces a repeatable sample quantity into the chromatographic flow path.","يدخل كمية عينة متكررة إلى مسار الكروماتوغراف."),
+      T("Column and oven assembly","مجموعة العمود والفرن","Separates components under the configured column and temperature program.","تفصل المكونات وفق العمود وبرنامج الحرارة المحددين."),
+      T("Detector module","وحدة الكاشف","Measures separated components; TCD/FID/FPD/PDD availability depends on the analyzer application.","تقيس المكونات المفصولة؛ توفر TCD/FID/FPD/PDD يعتمد على تطبيق المحلل."),
+      T("Electronics and maintenance panel","الإلكترونيات ولوحة الصيانة","Controls analysis functions and exposes diagnostics/chromatograms for maintenance.","تتحكم بوظائف التحليل وتعرض التشخيصات والكروماتوغرامات للصيانة.")
+    ],
+    "automation-sis-1756-l84es":[
+      T("Primary GuardLogix controller","المتحكم الأساسي GuardLogix","Executes standard and safety application tasks according to the approved configuration.","ينفذ مهام التحكم القياسي والسلامة وفق التكوين المعتمد."),
+      T("Safety partner controller","شريك السلامة","Required for the documented SIL 3 GuardLogix 5580 configuration; model compatibility must be verified.","مطلوب في تكوين GuardLogix 5580 الموثق لـSIL 3؛ يجب التحقق من توافق الموديل."),
+      T("ControlLogix chassis and power supply","هيكل ControlLogix ومصدر التغذية","Provides the platform and power for compatible controller and I/O modules.","يوفر المنصة والتغذية لوحدات المتحكم وI/O المتوافقة."),
+      T("Safety I/O modules","وحدات Safety I/O","Interface safety sensors and final elements through approved safety-rated connections.","تربط حساسات السلامة والعناصر النهائية عبر توصيلات معتمدة للسلامة."),
+      T("EtherNet/IP ports and network","منافذ وشبكة EtherNet/IP","Carry controller and I/O communications; topology and safety connections are project-specific.","تنقل اتصالات المتحكم وI/O؛ الطوبولوجيا واتصالات السلامة خاصة بالمشروع."),
+      T("Safety task and signature","مهمة السلامة والتوقيع","Provide the verified safety application context and change-detection record.","يوفران سياق تطبيق السلامة المتحقق منه وسجل كشف التغييرات.")
     ]
   };
 
@@ -1046,7 +1102,124 @@
     "piping-flange-joint":{
       ar:"سلامة الوصلة تعتمد على توافق الفلنجتين والحشية والبراغي وموادها وتشطيب سطح الإحكام ونمط الشد وتسلسله. لا يوجد عزم شد عام يصلح لكل وصلة.",
       en:"Joint integrity depends on flange compatibility, gasket, bolting, materials, facing finish and approved tightening pattern. There is no universal torque for every joint."
-    }
+    },
+    "analysis-ait-cond":[
+      T("Conductivity cell / electrodes","خلية التوصيلية / الأقطاب","Measures conductance; geometry and cell constant define the usable range.","تقيس الناقلية؛ هندسة الخلية وثابتها يحددان مجال الاستخدام."),
+      T("Temperature element","عنصر قياس الحرارة","Provides temperature input for configured compensation.","يوفر مدخل الحرارة للتعويض المضبوط."),
+      T("Sensor body / insulation","جسم الحساس / العزل","Holds electrodes and provides chemical/mechanical protection.","يثبت الأقطاب ويوفر الحماية الكيميائية والميكانيكية."),
+      T("Memosens connector / cable","موصل Memosens / الكابل","Carries digital sensor data and measurement signal to the transmitter.","ينقل بيانات الحساس الرقمية وإشارة القياس إلى المرسل.")
+    ],
+    "analysis-ait-do":[
+      T("Optical fluorescence cap","غطاء الفلورة البصري","Contains the oxygen-sensitive fluorescent layer used by the optical sensor.","يحتوي طبقة الفلورة الحساسة للأكسجين في الحساس البصري."),
+      T("Sensor optics","بصريات الحساس","Excites and reads fluorescence response to determine dissolved oxygen.","تثير الفلورة وتقيس استجابتها لتحديد الأكسجين المذاب."),
+      T("Temperature element","عنصر قياس الحرارة","Provides temperature input for measurement compensation.","يوفر مدخل الحرارة لتعويض القياس."),
+      T("Memosens head and cable","رأس وكابل Memosens","Transfers digital measurement and sensor data to the transmitter.","ينقل القياس الرقمي وبيانات الحساس إلى المرسل.")
+    ],
+    "analysis-ait-orp":[
+      T("Platinum or gold sensing element","عنصر قياس بلاتين أو ذهب","Develops the ORP potential with respect to the reference system.","يولد جهد ORP بالنسبة إلى النظام المرجعي."),
+      T("Reference electrode","القطب المرجعي","Provides the reference potential for ORP measurement.","يوفر الجهد المرجعي لقياس ORP."),
+      T("PTFE junction / diaphragm","وصلة PTFE / الحجاب","Maintains ionic contact while limiting contamination.","تحافظ على الاتصال الأيوني مع الحد من التلوث."),
+      T("Glass shaft and Memosens head","الساق الزجاجية ورأس Memosens","Provides chemical protection and digital sensor connection.","يوفر الحماية الكيميائية والاتصال الرقمي للحساس.")
+    ],
+    "analysis-ait-o2":[
+      T("Sample gas path","مسار غاز العينة","Carries conditioned sample gas through the measuring module.","ينقل غاز العينة المهيأ عبر وحدة القياس."),
+      T("Reference gas path","مسار الغاز المرجعي","Supplies the reference gas specified for the selected measuring range.","يوفر الغاز المرجعي المحدد لمجال القياس المختار."),
+      T("Paramagnetic measuring chamber","حجرة القياس البارامغناطيسية","Creates the measurement response to oxygen concentration in OXYMAT 7.","تنشئ استجابة القياس لتركيز الأكسجين في OXYMAT 7."),
+      T("Microflow sensor and pressure sensor","حساس التدفق الدقيق وحساس الضغط","Detects the measuring signal and compensates for sample pressure changes.","يكشف إشارة القياس ويعوض تغيرات ضغط العينة."),
+      T("Heater and temperature control","السخان والتحكم الحراري","Maintains the required measuring-chamber temperature.","يحافظ على درجة حرارة حجرة القياس المطلوبة.")
+    ],
+    "analysis-ait-gas":[
+      T("IR source","مصدر الأشعة تحت الحمراء","Emits radiation through the gas measurement path.","يبعث الأشعة عبر مسار قياس الغاز."),
+      T("Sample cell / optical path","خلية العينة / المسار البصري","Contains the sample gas and optical measurement path.","تحتوي غاز العينة ومسار القياس البصري."),
+      T("IR detector and filter","كاشف IR والمرشح","Measures wavelength-dependent absorption for the configured gas component.","يقيس الامتصاص المعتمد على الطول الموجي لمكون الغاز المضبوط."),
+      T("Sample conditioning and flow indication","تهيئة العينة ومؤشر التدفق","Conditions sample gas and indicates the flow state where fitted.","يهيئ غاز العينة ويبين حالة التدفق عند توفره."),
+      T("O2 sensor where fitted","حساس O2 عند تركيبه","Provides the oxygen channel on applicable ULTRAMAT 23 configurations.","يوفر قناة الأكسجين في تكوينات ULTRAMAT 23 المناسبة.")
+    ],
+    "pressure-psh-psl":[
+      T("Pressure bellows / sensing element","منفاخ / عنصر استشعار الضغط","Converts pressure change into mechanical movement; HP and LP elements differ by variant.","يحول تغير الضغط إلى حركة ميكانيكية؛ يختلف عنصر HP عن LP حسب النسخة."),
+      T("Range and differential spindles","مسمارا المجال والفرق","Set cut-in/cut-out and differential where adjustable; exact scales vary by KP model.","يضبطان cut-in/cut-out والفرق عند إمكانية الضبط؛ تختلف المقاييس حسب موديل KP."),
+      T("SPDT contact mechanism","آلية تلامس SPDT","Provides changeover contact state for control/protection circuit.","توفر حالة تلامس تحويلية لدائرة التحكم/الحماية."),
+      T("Reset mechanism","آلية إعادة الضبط","Automatic or manual reset depending on the model.","إعادة ضبط تلقائية أو يدوية حسب الموديل.")
+    ],
+    "level-ls-con":[
+      T("Conductive probe rods","قضبان المسبار الموصلة","Detect liquid presence at the installed point levels; number and length are configurable.","تكشف وجود السائل عند نقاط المستوى المركبة؛ العدد والطول قابلان للتكوين."),
+      T("Reference electrode","القطب المرجعي","Completes the conductive measurement path in the tank.","يكمل مسار القياس التوصيلي داخل الخزان."),
+      T("Electronics / transmitter insert","إلكترونيات / وحدة إرسال","Converts probe conductivity into PNP or relay switching output.","تحول توصيلية المسبار إلى خرج تبديل PNP أو Relay."),
+      T("M12 connector / cable","موصل M12 / الكابل","Carries supply and switching signals according to exact pinout.","ينقل التغذية وإشارات التبديل حسب pinout النسخة.")
+    ],
+    "level-lt-mag":[
+      T("Waveguide / sensing rod","دليل الموجة / قضيب الاستشعار","Carries the torsional pulse used to calculate float position.","ينقل النبضة الالتوائية المستخدمة لحساب موضع العوامة."),
+      T("Magnetic float","العوامة المغناطيسية","Moves with product/interface level and carries the position magnet.","تتحرك مع مستوى المنتج/الواجهة وتحمل مغناطيس الموضع."),
+      T("Transmitter head and electronics","رأس المرسل والإلكترونيات","Times the magnetostrictive pulse and outputs level data.","تقيس زمن النبضة المغناطيسية الالتوائية وتخرج بيانات المستوى."),
+      T("Temperature sensor / second float where fitted","حساس حرارة / عوامة ثانية عند تركيبها","Provides optional temperature or interface measurement on supported models.","يوفر قياس الحرارة أو الواجهة اختيارياً في الموديلات الداعمة.")
+    ],
+    "flow-ft-rotameter":[
+      T("Tapered measuring tube","أنبوب القياس المخروطي","Creates the variable annular area as the float rises.","ينشئ مساحة حلقية متغيرة مع ارتفاع العوام."),
+      T("Float","العوام","Moves to the equilibrium position corresponding to flow rate.","يتحرك إلى موضع اتزان يقابل معدل التدفق."),
+      T("Scale and indicator","التدريج والمؤشر","Display flow according to fluid calibration and float reference point.","يعرضان التدفق وفق معايرة المائع ونقطة قراءة العوام."),
+      T("Needle valve / regulator where fitted","صمام إبرة / منظم عند تركيبه","Controls flow or stabilizes pressure according to the variant.","يتحكم بالتدفق أو يثبت الضغط حسب النسخة.")
+    ],
+    "valves-cv-psv":[
+      T("Inlet nozzle / seat","فوهة الدخول / المقعد","Forms the primary sealing surface and flow entry.","يشكل سطح الإحكام الأساسي ومدخل التدفق."),
+      T("Disc / guide","القرص / الموجه","Lifts from the seat to release overpressure and returns to reseat.","يرتفع عن المقعد لتنفيس الضغط الزائد ثم يعود للإغلاق."),
+      T("Spring and adjustment assembly","الزنبرك ومجموعة الضبط","Establishes set pressure and is protected by seals/caps.","تحدد ضغط الضبط وتحميها أختام/أغطية."),
+      T("Bonnet / outlet body","الغطاء / جسم المخرج","Contains spring components and directs discharge per design.","يحتوي مكونات الزنبرك ويوجه التصريف حسب التصميم."),
+      T("Nameplate and certification","لوحة البيانات والشهادة","Records set pressure, capacity, materials and code approvals.","تسجل ضغط الضبط والسعة والمواد واعتمادات الكود.")
+    ],
+    "pressure-dpg":[
+      T("Bourdon / diaphragm sensing element","عنصر قياس بوردون / غشاء","Converts differential pressure into mechanical displacement.","يحول فرق الضغط إلى إزاحة ميكانيكية."),
+      T("HP and LP pressure ports","منافذ ضغط HP وLP","Apply high and low side pressures to the differential element.","تطبق ضغط الجانب العالي والمنخفض على عنصر القياس التفاضلي."),
+      T("Movement and pointer","آلية الحركة والمؤشر","Converts element displacement into dial indication.","تحول إزاحة العنصر إلى قراءة على القرص."),
+      T("Case and vent","الهيكل وفتحة التنفيس","Protects the movement and provides pressure relief as designed.","يحمي آلية الحركة ويوفر تنفيساً حسب التصميم.")
+    ],
+    "flow-fs":[
+      T("Thermal sensor tip","رأس الحساس الحراري","Senses heat transfer to infer relative liquid flow.","يستشعر انتقال الحرارة لاستنتاج التدفق النسبي للسائل."),
+      T("Temperature reference element","عنصر مرجعي للحرارة","Compensates for process temperature changes.","يعوض تغيرات حرارة العملية."),
+      T("Electronics and display","الإلكترونيات والشاشة","Calculates flow state and provides local indication.","تحسب حالة التدفق وتوفر عرضاً محلياً."),
+      T("Switch / analog output","خرج التبديل / التماثلي","Interfaces flow threshold or measured value with control system.","يربط حد التدفق أو القيمة المقاسة بنظام التحكم.")
+    ],
+    "analysis-ait-dp":[
+      T("Moisture sensor element","عنصر حساس الرطوبة","Measures water-vapour content for dew-point calculation.","يقيس محتوى بخار الماء لحساب نقطة الندى."),
+      T("Sensor housing and filter","جسم الحساس والمرشح","Protects the sensor while allowing representative gas contact.","يحمي الحساس مع السماح بملامسة عينة غاز ممثلة."),
+      T("Sample connection and cable","وصلة العينة والكابل","Carries sample gas and electrical signal to the monitor.","ينقل عينة الغاز والإشارة الكهربائية إلى وحدة العرض."),
+      T("Monitor / display unit","وحدة العرض والمراقبة","Displays dew point and alarm/fault messages.","تعرض نقطة الندى ورسائل الإنذار/العطل.")
+    ],
+    "switches-ls-limit":[
+      T("Actuator head / roller lever","رأس التشغيل / ذراع الرولر","Transfers mechanical target movement to the switch mechanism.","ينقل حركة الهدف الميكانيكية إلى آلية المفتاح."),
+      T("Spring and plunger","الزنبرك والدافع","Provides snap action and return force.","يوفر حركة التبديل السريع وقوة الرجوع."),
+      T("Contact block","كتلة التلامسات","Provides NO/NC/COM electrical switching contacts.","توفر تلامسات التبديل NO/NC/COM."),
+      T("Enclosure and conduit entry","الهيكل ومدخل القناة","Protects contacts and seals cable/conduit entry.","يحمي التلامسات ويؤمن إحكام مدخل الكابل/القناة.")
+    ],
+    "automation-barrier":[
+      T("Intrinsically safe input","مدخل آمن جوهرياً","Limits energy into the hazardous-area loop within certified entity parameters.","يحد الطاقة الداخلة إلى حلقة المنطقة الخطرة ضمن معاملات الكيان المعتمدة."),
+      T("Galvanic isolation","العزل الكهربائي","Separates hazardous-area circuit from safe-area output and supply.","يفصل دائرة المنطقة الخطرة عن خرج وتغذية المنطقة الآمنة."),
+      T("Line fault detection","كشف أعطال الخط","Detects open/short circuit when enabled and supported by the model.","يكشف قطع/قصر الخط عند تفعيله ودعمه في الموديل."),
+      T("Relay output and status LEDs","خرج الريليه ومؤشرات الحالة","Transfers the input state and indicates fault/power status.","ينقل حالة المدخل ويعرض حالة العطل/التغذية.")
+    ],
+    "flow-ft-turb":[
+      T("Rotor and blades","الدوار والشفرات","The rotor turns with fluid velocity and produces pulses proportional to flow.","يدور مع سرعة المائع وينتج نبضات متناسبة مع التدفق."),
+      T("Bearings and shaft","المحامل والعمود","Support rotor rotation and determine mechanical friction/life.","تدعم دوران الدوار وتحدد الاحتكاك والعمر الميكانيكي."),
+      T("Pickup coil / sensor","ملف الالتقاط / الحساس","Detects blade passage and produces a pulse train.","يكشف مرور الشفرات وينتج سلسلة نبضات."),
+      T("Meter body and flow conditioner","جسم المقياس ومهيئ التدفق","Houses the rotor and provides the specified flow path.","يحتوي الدوار ويوفر مسار التدفق المحدد.")
+    ],
+    "flow-fe-orifice":[
+      T("Orifice plate and bore","الصفيحة وفتحة القياس","Creates a defined restriction and DP proportional to flow squared.","تنشئ اختناقاً محدداً وفرق ضغط يتناسب مع مربع التدفق."),
+      T("Upstream / downstream taps","نقاط الضغط قبل/بعد","Provide pressure signals for DP measurement.","توفر إشارات الضغط لقياس DP."),
+      T("Orifice carrier / flange union","حامل الصفيحة / وصلة الفلنجات","Holds and centers the plate within the pipe.","يثبت الصفيحة ويوسّطها داخل الأنبوب."),
+      T("Gaskets and bolting","الحشيات والمسامير","Seal the pressure boundary and maintain alignment.","تحكم حدود الضغط وتحافظ على المحاذاة.")
+    ],
+    "flow-fe-venturi":[
+      T("Converging cone","مخروط التقارب","Accelerates fluid toward the throat and lowers static pressure.","يسرع المائع نحو الحلق ويخفض الضغط الساكن."),
+      T("Throat section","منطقة الحلق","Defines the minimum area and downstream pressure tap.","تحدد أصغر مساحة ونقطة الضغط عند الحلق."),
+      T("Diffuser","الناشر","Recovers pressure as flow area increases.","يستعيد الضغط مع زيادة مساحة المقطع."),
+      T("Pressure taps / impulse lines","نقاط الضغط / خطوط النبض","Transmit upstream and throat pressures to DP transmitter.","تنقل ضغط upstream والحلق إلى مرسل DP.")
+    ],
+    "flow-fe-pitot":[
+      T("Averaging head","رأس أخذ المتوسط","Collects multiple stagnation-pressure points across the pipe profile.","يجمع عدة نقاط من ضغط الركود عبر مقطع الأنبوب."),
+      T("High / low pressure ports","منافذ الضغط العالي/المنخفض","Generate the differential pressure signal.","تولد إشارة فرق الضغط."),
+      T("Probe stem and support","ساق المسبار والدعامة","Positions the head at the specified insertion depth and orientation.","تضع الرأس عند عمق الإدخال والاتجاه المحددين."),
+      T("Isolation valve / Flo-Tap","صمام العزل / Flo-Tap","Allows insertion/retraction only on approved retractable designs.","يسمح بالإدخال والسحب فقط في التصاميم القابلة للسحب والمعتمدة.")
+    ]
   };
 
   const photos = {
@@ -1088,6 +1261,9 @@
       {url:"https://commons.wikimedia.org/wiki/Special:FilePath/OPTIFLUX_2000.jpg",alt:"KROHNE OPTIFLUX 2000 electromagnetic flowmeter",caption:"KROHNE OPTIFLUX 2000 electromagnetic flowmeter.",source:"KROHNE",sourceUrl:"https://commons.wikimedia.org/wiki/File:OPTIFLUX_2000.jpg",license:"CC BY-SA 4.0",kind:"specific-model"},
       {url:"https://commons.wikimedia.org/wiki/Special:FilePath/Electromagnetic_Flow_Meter.png",alt:"Electromagnetic flowmeter illustration",caption:"Electromagnetic flowmeter example; verify body, liner and electrode details by model.",source:"Vision World Tech Private Limited",sourceUrl:"https://commons.wikimedia.org/wiki/File:Electromagnetic_Flow_Meter.png",license:"CC0 1.0",kind:"product-family"}
     ],
+    "analysis-ait-ph":[
+      {url:"https://www.fr.endress.com/__image/a/1453982/k/c0aa3bd546db59d30689ca36911af93637c42a13/ar/16-9/w/771/t/jpg/b/ffffff/n/true/fn/CM44P_DIN_rail_version.jpg",alt:"Endress+Hauser Liquiline CM44P DIN-rail process transmitter",caption:"Official Liquiline CM44P DIN-rail version photograph; the displayed channel is photometer mode, while the product family supports pH sensors with compatible configuration.",source:"Endress+Hauser",sourceUrl:"https://www.fr.endress.com/en/endress-hauser-group/press-center/news-and-press-releases/surveillance-process-simplicite",license:"Manufacturer-hosted image; reuse subject to Endress+Hauser website terms",kind:"specific-model"}
+    ],
     "piping-flange-joint":[
       {url:"https://commons.wikimedia.org/wiki/Special:FilePath/Conflat_Flange.jpg",alt:"ConFlat flange, copper gasket and blank flange",caption:"ConFlat vacuum flange with copper gasket and blank flange; not an ASME process-pipe flange.",source:"Kkmurray",sourceUrl:"https://commons.wikimedia.org/wiki/File:Conflat_Flange.jpg",license:"GFDL 1.2 or later",kind:"comparison-only"}
     ],
@@ -1103,13 +1279,67 @@
     "bolting-nut-2h":[
       {url:"https://commons.wikimedia.org/wiki/Special:FilePath/Nuts_and_bolts.jpg",alt:"Assorted nuts and bolts for engineering works",caption:"General engineering nuts and bolts photograph; not an ASTM A194 2H grade identification image.",source:"Gausanchennai",sourceUrl:"https://commons.wikimedia.org/wiki/File:Nuts_and_bolts.jpg",license:"CC BY-SA 4.0",kind:"application"}
     ],
+    "pressure-msv":[
+      {url:"https://www.emerson.com/is/image/emerson/rosemount-305-instrument-manifold-1-5-valve-manifolds-3?fmt=webp-alpha&qlt=95",alt:"Emerson Rosemount 305 five-valve integral manifold",caption:"Official Rosemount 305 manifold product image; the exact valve count and body style must be checked against the installed order code.",source:"Emerson",sourceUrl:"https://www.emerson.com/en/measurement-instrumentation/products/rosemount-305-instrument-manifold-family",license:"Manufacturer-hosted image; reuse subject to Emerson website terms",kind:"specific-model"}
+    ],
+    "switches-pickup":[
+      {url:"https://www.barksdale.com/sites/default/files/products/Mag%20PIckup.png",alt:"Dynalco magnetic pickup speed sensor",caption:"Official Dynalco magnetic pickup family photograph; not an exact M155 dimensioned view.",source:"Barksdale / Dynalco",sourceUrl:"https://www.barksdale.com/products/dynalco-magnetic-pickups",license:"Manufacturer-hosted image; reuse subject to Barksdale website terms",kind:"product-family"}
+    ],
+    "analysis-ait-o2":[
+      {url:"https://mall.industry.siemens.com/mall/collaterals/files/209/jpg/07/57/P_PA10_XX_00309t.jpg",alt:"Siemens OXYMAT 7 paramagnetic oxygen analyzer module",caption:"Official Siemens SiePortal product image of OXYMAT 7 module; exact GA700 base-unit and gas-path variant must be checked.",source:"Siemens",sourceUrl:"https://sieportal.siemens.com/en-ww/products-services/10140309",license:"Manufacturer-hosted image; reuse subject to Siemens website terms",kind:"specific-model"}
+    ],
+    "analysis-ait-orp":[
+      {url:"https://www.endress.com/__image/a/9145433/k/ed0c645d60893fd6323828838ef0c21d156098bb/ar/1-1/w/299/t/jpg/b/ffffff/n/true/fn/CPS12E-ORP-sensor-platinum-cap.jpg",alt:"Endress+Hauser Memosens CPS12E ORP sensor with platinum cap",caption:"Official CPS12E ORP sensor product image with platinum cap; the exact Pt/Au sensing element and order code must match the installed unit.",source:"Endress+Hauser",sourceUrl:"https://www.endress.com/en/support-overview/contact-support/support-memosens-cps12e",license:"Manufacturer-hosted image; reuse subject to Endress+Hauser website terms",kind:"specific-model"}
+    ],
+    "pressure-psh-psl":[
+      {url:"https://designcenter.danfoss.com/_next/image?url=https%3A%2F%2Fassets.danfoss.com%2Fphotos%2Fpreview%2Flatest%2F531154%2FID539561258372-0101.jpg&w=1920&q=75",alt:"Danfoss KP high and low pressure switch",caption:"Official Danfoss KP pressure switch family image; identify HP/LP and reset variant from the exact order code.",source:"Danfoss",sourceUrl:"https://designcenter.danfoss.com/products/climate-solutions-for-cooling/switches/pressure-switches/kp?tab=products",license:"Manufacturer-hosted image; reuse subject to Danfoss website terms",kind:"product-family"}
+    ],
+    "level-ls-con":[
+      {url:"https://www.mx.endress.com/__image/a/39039/ar/1-1/w/512/t/jpg/b/ffffff/n/true/fn/Liquipoint_FTW31_PP.jpg",alt:"Endress+Hauser Liquipoint FTW31 conductive point level switch",caption:"Official FTW31 rod-probe product image; probe count/length and output type depend on order code.",source:"Endress+Hauser",sourceUrl:"https://www.endress.com/en/field-instruments-overview/level-measurement/Conductive-level-Liquipoint-FTW31",license:"Manufacturer-hosted image; reuse subject to Endress+Hauser website terms",kind:"specific-model"}
+    ],
+    "valves-cv-psv":[
+      {url:"https://www.emerson.com/is/image/emerson/omni-trim-direct-pressure-relief-valves-2?fmt=png-alpha",alt:"Emerson Crosby OMNI-TRIM pressure relief valves",caption:"Official Crosby OMNI-TRIM relief valve family photograph; exact type, set pressure and certification must be verified from the nameplate.",source:"Emerson",sourceUrl:"https://www.emerson.com/en/final-control/products/crosby-omni-900-series",license:"Manufacturer-hosted image; reuse subject to Emerson website terms",kind:"product-family"}
+    ],
+    "flow-ft-turb":[
+      {url:"https://hofferflow.com/wp-content/uploads/2023/08/triflowmeter-300x300-1.jpg",alt:"Hoffer turbine flowmeter product assembly",caption:"Official Hoffer turbine flowmeter product-family photograph; exact rotor, pickup and process connection depend on model.",source:"Hoffer Flow Control",sourceUrl:"https://hofferflow.com/turbine-flow-meters/",license:"Manufacturer-hosted image; reuse subject to Hoffer website terms",kind:"product-family"}
+    ],
+    "analysis-ait-do":[
+      {url:"https://www.de.endress.com/__image/a/42254/ar/1-1/w/512/t/jpg/b/ffffff/n/true/fn/COS61D_front.jpg",alt:"Endress+Hauser Oxymax COS61D optical dissolved oxygen sensor",caption:"Official Oxymax COS61D sensor photograph; confirm exact cable/head and order-code variant.",source:"Endress+Hauser",sourceUrl:"https://www.endress.com/en/field-instruments-overview/liquid-analysis-product-overview/oxygen-optical-sensor-cos61d",license:"Manufacturer-hosted image; reuse subject to Endress+Hauser website terms",kind:"specific-model"}
+    ],
+    "analysis-ait-cond":[
+      {url:"https://www.fr.endress.com/__image/a/1453982/k/c0aa3bd546db59d30689ca36911af93637c42a13/ar/16-9/w/771/t/jpg/b/ffffff/n/true/fn/CM44P_DIN_rail_version.jpg",alt:"Endress+Hauser Liquiline CM44P DIN-rail multi-parameter transmitter",caption:"Official CM44P transmitter photograph; conductivity sensor itself is not shown and must be identified separately by its order code.",source:"Endress+Hauser",sourceUrl:"https://www.fr.endress.com/en/endress-hauser-group/press-center/news-and-press-releases/surveillance-process-simplicite",license:"Manufacturer-hosted image; reuse subject to Endress+Hauser website terms",kind:"product-family"}
+    ],
+    "analysis-fd":[
+      {url:"https://assetlibrary.msasafety.com/transform/3b22d1b1-8dc1-42ee-afb7-3212786f3fcd/FL5000-900x900",alt:"MSA General Monitors FL5000 multi-spectrum infrared flame detector",caption:"Official MSA FL5000 product photograph, red detector on mounting bracket; exact order code and hazardous-area approvals must be confirmed from the nameplate.",source:"MSA Safety",sourceUrl:"https://us.msasafety.com/Fixed-Gas-%26-Flame-Detection/Flame-Detectors/FL5000-MSIR-Flame-Detector/pn/10225125",license:"Manufacturer-hosted image; reuse subject to MSA website terms",kind:"specific-model"}
+    ],
     "mechanical-pump-cent":[
       {url:"https://commons.wikimedia.org/wiki/Special:FilePath/NWO-Pumpe2.JPG",alt:"Centrifugal pump and electric motor at pipeline station",caption:"Centrifugal pump driven by an electric motor in a pipeline installation.",source:"Wilfra / Nord-West-Oelleitung permission",sourceUrl:"https://commons.wikimedia.org/wiki/File:NWO-Pumpe2.JPG",license:"Public domain worldwide",kind:"application"}
+    ],
+    "speed-m155":[
+      {url:"https://cdn.radwell.com/productgoogleimages/e7b8805d85e74022b806cce1e9ffffde.jpg",alt:"Dynalco M155 magnetic pickup speed sensor",caption:"Reseller listing photograph identified as Dynalco M155; illustrative product image only. Confirm connector, dimensions and exact variant against the installed nameplate and manufacturer documentation.",source:"Radwell reseller listing",sourceUrl:"https://www.radwell.com/Buy/BARKSDALE/DYNALCO/M155",license:"Third-party reseller-hosted image; reuse/display terms not independently verified",kind:"specific-model"}
+    ],
+    "calibration-f754":[
+      {url:"https://static.grainger.com/rp/s/is/image/Grainger/F-754_01a_c__QDJG_v3",alt:"Fluke 754 Documenting Process Calibrator",caption:"Product photograph identified by a reseller as Fluke 754. Use it for visual identification only; confirm the instrument label and exact revision on the physical unit.",source:"Grainger reseller listing",sourceUrl:"https://www.grainger.com/product/FLUKE-Multifunction-Calibrator-Documenting-806NJ0",license:"Third-party reseller image; reuse/display rights not independently verified",kind:"specific-model"}
+    ],
+    "calibration-mc6":[
+      {url:"https://www.beamex.com/app/uploads/2022/11/mc6-straight-forward-v1-960x758.png",alt:"Beamex MC6 Advanced Field Calibrator and Communicator",caption:"Official Beamex MC6 product photograph. Connector arrangement and available options must be checked against the exact unit configuration.",source:"Beamex",sourceUrl:"https://www.beamex.com/us/calibrators/beamex-mc6/",license:"Manufacturer-hosted image; reuse subject to Beamex terms",kind:"specific-model"}
+    ],
+    "calibration-dpi611":[
+      {url:"https://www.nexinstrument.com/cdn-cgi/image/quality%3D100/assets/images/DPI611-13G.png",alt:"Druck DPI 611 handheld pressure calibrator",caption:"Reseller product photograph labelled DPI611-13G. Pressure range and pressure type must be read from the actual unit suffix and calibration certificate.",source:"Nex Instrument reseller listing",sourceUrl:"https://www.nexinstrument.com/DPI611-13G",license:"Third-party reseller image; reuse/display rights not independently verified",kind:"specific-model"}
+    ],
+    "valves-act-657-667":[
+      {url:"https://www.emerson.com/is/image/emerson/fisher-667-size-i-actuator-with-integral-mounted-fieldvue-dvc6200-instrument-3?fmt=png-alpha",alt:"Emerson Fisher 667 size I diaphragm actuator with integral FIELDVUE DVC6200",caption:"Official Emerson image of a Fisher 667 size I actuator with integral DVC6200. It is not a universal picture of every 657/667 size or accessory configuration; verify the installed nameplate.",source:"Emerson",sourceUrl:"https://www.emerson.com/en/final-control/products/fisher-667",license:"Manufacturer-hosted product image; reuse subject to Emerson terms",kind:"specific-model"}
+    ],
+    "analysis-gc-maxum-ii":[
+      {url:"https://www.valmet.com/globalassets/automation/analyzers-and-measurements/gas-chromatograph/as2024_3x1-system-integration-field-service_361.jpg?format=webp&quality=70&width=1290",alt:"Valmet MAXUM II process gas chromatograph system image",caption:"Official Valmet process gas chromatography image associated with MAXUM II support. It illustrates the product family and integration context, not the exact configuration of a particular installed analyzer.",source:"Valmet",sourceUrl:"https://www.valmet.com/automation/analyzers-measurements/gas-chromatographs/",license:"Manufacturer-hosted image; reuse subject to Valmet terms",kind:"family"}
+    ],
+    "automation-sis-1756-l84es":[
+      {url:"https://www.rockwellautomation.com/resources/images/productinfo/IDW_1000x1000/1756/1756-L84ES_1000x1000.jpg",alt:"Rockwell Automation GuardLogix 5580 controller catalog number 1756-L84ES",caption:"Official Rockwell product image for catalog number 1756-L84ES. Confirm series, firmware and safety partner from the installed unit label.",source:"Rockwell Automation",sourceUrl:"https://www.rockwellautomation.com/en-us/products/details.1756-l84es.html",license:"Manufacturer-hosted product image; reuse subject to Rockwell terms",kind:"specific-model"}
     ]
   };
 
   const categoryName = {
-    pressure:["ضغط","Pressure"],temperature:["حرارة","Temperature"],level:["مستوى","Level"],flow:["تدفق","Flow"],analysis:["تحليل","Analysis"],switches:["مفاتيح وحساسات","Switches & sensors"],valves:["صمامات","Valves"],piping:["أنابيب وفلنجات","Piping & flanges"],mechanical:["معدات ميكانيكية","Mechanical equipment"],bolting:["مسامير وربط","Bolting"],automation:["تحكم وكهرباء","Automation & electrical"]
+    pressure:["ضغط","Pressure"],temperature:["حرارة","Temperature"],level:["مستوى","Level"],flow:["تدفق","Flow"],analysis:["تحليل","Analysis"],switches:["مفاتيح وحساسات","Switches & sensors"],valves:["صمامات","Valves"],piping:["أنابيب وفلنجات","Piping & flanges"],mechanical:["معدات ميكانيكية","Mechanical equipment"],bolting:["مسامير وربط","Bolting"],automation:["تحكم وكهرباء","Automation & electrical"],speed:["سرعة وحساسات مغناطيسية","Speed & magnetic pickups"],calibration:["معايرة وأجهزة اختبار","Calibration & test equipment"]
   };
 
   const comparisonNotes = {
@@ -1137,7 +1367,42 @@
     "switches-px-ind":[["Pepperl+Fuchs inductive sensors","https://www.pepperl-fuchs.com/global/en/classid_142.htm"]],
     "bolting-stud-b7":[["ASTM A193/A193M bolting material","https://store.astm.org/a0193_a0193m-26.html"],["ASTM A194/A194M nuts","https://store.astm.org/a0194_a0194m-26.html"]],
     "piping-flg-wn":[["ASME B16.5 flange standard","https://www.asme.org/codes-standards/find-codes-standards/b16-5-pipe-flanges-flanged-fittings-nps-1-2-nps-24-metric-inch-standard/2025"]],
-    "valves-cv-globe":[["ASME B16.34 valve standard","https://www.asme.org/codes-standards/find-codes-standards/b16-34-valves-flanged-threaded-welding-end"]]
+    "valves-cv-globe":[["ASME B16.34 valve standard","https://www.asme.org/codes-standards/find-codes-standards/b16-34-valves-flanged-threaded-welding-end"]],
+    "calibration-f754":[
+      ["Fluke 754 official product page and documentation","https://www.fluke.com/en-us/product/calibration-tools/multifunction-calibrators/fluke-754"],
+      ["Fluke 753/754 User Manual","https://assets.fluke.com/manuals/75x_____umeng0100.pdf"],
+      ["Fluke 754 HART Mode User Guide","https://assets.fluke.com/manuals/754hart_ugeng0000.pdf"]
+    ],
+    "calibration-mc6":[
+      ["Beamex MC6 official product page","https://www.beamex.com/us/calibrators/beamex-mc6/"],
+      ["Beamex MC6 technical specifications","https://www.beamex.com/calibrators/beamex-mc6/technical-specifications/"],
+      ["Beamex MC6 User Manual","https://www.beamex.com/app/uploads/2026/06/mc6-user-manualeng.pdf"]
+    ],
+    "calibration-dpi611":[
+      ["Druck DPI 611 official product page and resources","https://druck.com/product/dpi-611-handheld-pressure-calibrator/"],
+      ["Druck DPI 611 User Manual K0571","https://crane.bynder.com/asset/459b854a-2ed3-4a8a-a633-b92e43969a81/K0571-DPI611-User-Manual.pdf"],
+      ["Druck DPI 611 manufacturer support page","https://www.bakerhughes.com/druck/test-and-calibration-instrumentation/dpi-611"],
+    ],
+    "valves-act-657-667":[
+      ["Emerson Fisher 657 official product page","https://www.emerson.com/en/final-control/products/fisher-657"],
+      ["Emerson Fisher 667 official product page","https://www.emerson.com/en/final-control/products/fisher-667"],
+      ["Fisher 657 instruction manual D100306X012 (sizes 30/30i–70/70i and 87)","https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/d100306x012-instruction-manual-657-diaphragm-actuator-sizes-30-30i-through-70-70i-and-87-fisher.pdf"],
+      ["Fisher 667 instruction manual D100310X012","https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/d100310x012-667-diaphragm-actuator-sizes-30-30i-76-76i-and-87-fisher.pdf"],
+      ["Fisher 657 sizes 80/100 instruction manual D100307X012","https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/d100307x012-instruction-manual-657-diaphragm-actuators-size-80-and-100-fisher.pdf"],
+      ["Fisher 667 sizes 80/100 instruction manual D100311X012","https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/d100311x012-instruction-manual-667-diaphragm-actuators-size-80-and-100-fisher.pdf"],
+      ["Fisher 657/667 safety manual D104327X012","https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/actuators/documents/FCV-OSI-Instruction-Manual-Supplement_-Safety-Manual-for-Fisher-657-667-Actuators-D104327X012-EN.pdf"]
+    ],
+    "analysis-gc-maxum-ii":[
+      ["Siemens MAXUM edition II Process Gas Chromatograph manual 2000596-001","https://support.industry.siemens.com/cs/attachments/42017550/MAXUM_Edition_II_Manual_2000596.pdf"],
+      ["Siemens MAXUM edition II General Maintenance Manual A5E42019842001","https://cache.industry.siemens.com/dl/files/983/109759983/att_972239/v1/a5e42019842001-Maxum-ii-general-maintenance.pdf"],
+      ["Siemens MAXUM edition II Application Catalog AP 01","https://cache.industry.siemens.com/dl/files/414/109765414/att_978610/v1/maxumII_ap01_en.pdf"]
+    ],
+    "automation-sis-1756-l84es":[
+      ["Rockwell GuardLogix 5580 controller 1756-L84ES official product page","https://www.rockwellautomation.com/en-us/products/details.1756-l84es.html"],
+      ["Rockwell GuardLogix 5580 safety partner 1756-L8SP official product page","https://www.rockwellautomation.com/en-us/products/details.1756-l8sp.html"],
+      ["GuardLogix 5580 Safety Application Instructions","https://www.rockwellautomation.com/en-gb/docs/technical/logix5000/_online/1756-rm012/guardlogix-5580-and-compact-guardlogix-5580-safety/safety-application-instructions.html"],
+      ["GuardLogix 5580 and 5570 Systems Selection Guide 1756-SG002","https://literature.rockwellautomation.com/idc/groups/literature/documents/sg/1756-sg002_-en-p.pdf"]
+    ]
   };
 
   const words = {
