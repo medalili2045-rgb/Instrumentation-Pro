@@ -307,7 +307,6 @@ const P={
 ["الاختبار والتوثيق","Testing and records","راجع Safety Requirements Specification وCause & Effect وI/O mapping وValidation Plan. اختبر الوظيفة كاملة من الحساس إلى Logic Solver إلى Final Element وفق خطة معتمدة وسجل Safety Signature ونتائج التحقق.","Review the Safety Requirements Specification, Cause & Effect, I/O mapping and validation plan. Test the complete function from sensor through logic solver to final element under an approved plan and record safety signature and validation results."],
 ["حدود الاستخدام والسلامة","Scope and safety limits","المتحكم ليس SIS كاملاً ولا يثبت SIL وحده. لا تتجاوز Interlocks أو تجبر Safety I/O في التشغيل؛ التغييرات تتطلب MOC واختباراً موثقاً وموافقة مسؤول السلامة.","The controller is not a complete SIS and does not establish SIL by itself. Never bypass interlocks or force safety I/O during operation; changes require MOC, documented testing and safety-authority approval."]
 ]]
-]]
 };
 const D={
 "pressure-ps":[{
