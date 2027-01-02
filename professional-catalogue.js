@@ -462,6 +462,7 @@
 
     html+='<p class="pro-disclaimer">'+esc(tr("disclaimer"))+'</p>';
     panel.innerHTML=html;
+    mountDossierTabs(panel,r);
     panel.dataset.contentType="catalogue";delete panel.dataset.tag;
     const dialogTitle=$("recordDialogTitle");if(dialogTitle)dialogTitle.textContent=displayName(r);
     const dialog=$("recordDialog");if(dialog&&!dialog.open)dialog.showModal();
