@@ -597,3 +597,13 @@ test("category browsing returns the selected category when the search field is b
   assert.ok(search.searchRecords("","mechanical").length>0);
   assert.equal(search.searchRecords("","all").length,0);
 });
+
+test("valve actuator catalogue covers pneumatic, electric and hydraulic power types",()=>{
+ for(const id of ["valves-aov","valves-mov","valves-act-hyd"]){
+  const r=records.find(item=>item.id===id);assert.ok(r,id+" catalogue record missing");
+  assert.ok(r.name?.ar&&r.name?.en);assert.ok(r.principle&&r.components&&r.inspection&&r.faults&&r.safety);
+  assert.ok(r.references?.length>0,id+" official references missing");
+ }
+ const hydraulic=records.find(item=>item.id==="valves-act-hyd");
+ assert.match(hydraulic.models.join(" "),/Bettis G-Series/);
+});
