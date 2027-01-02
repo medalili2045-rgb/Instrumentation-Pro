@@ -245,8 +245,8 @@ test("Dynalco M155 has a sourced reseller photo and model-linked bilingual compo
   assert.ok(record,"M155 catalogue record missing");
   assert.equal(record.category,"speed");
   assert.ok(record.models.some(model=>model.includes("M155")));
-  assert.match(record.description,/High Sensitivity/);
-  assert.match(record.description,/2000–2300 Ω/);
+  assert.match(record.principle,/High Sensitivity/);
+  assert.match(record.principle,/2000–2300 Ω/);
   assert.match(record.references.join(" "),/345dff7d8f903503/);
   assert.ok(record.detailedParts.length>=5);
   const photo=record.photos.find(item=>item.sourceUrl.includes("radwell.com"));
