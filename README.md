@@ -269,8 +269,8 @@ These are general educational playbooks, not model-specific work instructions. N
 
 ### Verification checkpoint
 
-- Latest development head: `43084edf18fb1ba18f95c23136dd80803ffe7dc4`.
-- GitHub Actions validation run [53235001327](https://github.com/medalili2045-rgb/Instrumentation-Pro/actions/runs/53235001327): 125 tests passed, 0 failed; JavaScript syntax, PWA manifest, offline assets and Android web-bundle inputs passed.
-- Android Debug APK run [53235001321](https://github.com/medalili2045-rgb/Instrumentation-Pro/actions/runs/53235001321) is still in progress at this checkpoint.
+- Latest development head: `0e74f4f24abe6d5cb47af144a875d9042d52a759`.
+- Latest pull-request validation run [53235069816](https://github.com/medalili2045-rgb/Instrumentation-Pro/actions/runs/53235069816): 125 tests passed, 0 failed; JavaScript syntax, PWA manifest, offline assets and Android web-bundle inputs passed.
+- Android Debug APK run [53235069841](https://github.com/medalili2045-rgb/Instrumentation-Pro/actions/runs/53235069841) is still in progress at this checkpoint.
 - PR [#22](https://github.com/medalili2045-rgb/Instrumentation-Pro/pull/22) remains open and unmerged into `main`.
 - Physical handset testing, release signing and production deployment remain outstanding.
