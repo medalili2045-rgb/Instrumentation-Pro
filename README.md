@@ -243,3 +243,11 @@ These are general educational playbooks, not model-specific work instructions. N
 - GitHub Actions validation run [53229034176](https://github.com/medalili2045-rgb/Instrumentation-Pro/actions/runs/53229034176): 119 tests passed, 0 failed; JavaScript syntax and PWA/offline asset checks passed.
 - Android debug APK run [53229034284](https://github.com/medalili2045-rgb/Instrumentation-Pro/actions/runs/53229034284): Gradle build succeeded and the debug APK artifact uploaded. Artifact [Instrumentation-Pro-debug-APK](https://github.com/medalili2045-rgb/Instrumentation-Pro/actions/runs/53229034284/artifacts/18437970850), 4,867,650 bytes (ZIP), SHA-256 `2f0a31a217633ddbabaaed1c95583bbbd57f539890f36fd313fce3cacbd111b0`.
 - This is a debug build; no physical Android handset test, release signing, PR merge or GitHub Pages deployment is claimed. External reseller image reuse rights also remain to be verified.
+
+
+## Model-scoped wiring reference — Rosemount 3051P (2027-01-02)
+
+- Added a clearly bounded Rosemount 3051P In-Line, 4–20 mA HART wiring note to the pressure-transmitter technical dossier.
+- The note records the exact terminal labels `pwr/comm+` and `pwr/comm−`, the `RL ≥ 250 Ω` HART-only condition, the TEST-terminal damage warning, unused conduit sealing, and the live-cover explosive-atmosphere warning.
+- Source: Emerson Reference Manual 00809-0700-4001, April 2024, Figure 4-6 and electrical-installation instructions: https://www.emerson.com/is/content/emerson/en/measurement-instrumentation/technical/products/pressure/documents/doc-rosemount-3051-00809-0700-4001.pdf
+- This is not generalized to other Rosemount 3051/3051S variants, output options or protocols. Exact order code and manual revision must be matched. An exact-model product photo and additional terminal variants remain pending.
