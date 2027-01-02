@@ -28,6 +28,7 @@ jobs:
           node --check visual-library.js
           node --check engineering-visuals.js
           node --check professional-catalogue-data.js
+          node --check professional-catalogue-coverage.js
           node --check professional-enrichment.js
           node --check professional-arabic-enrichment.js
           node --check professional-catalogue.js
@@ -67,6 +68,7 @@ jobs:
             './field-workpack-core.js',
             './field-workpack.js',
             './professional-catalogue-data.js',
+            './professional-catalogue-coverage.js',
             './professional-enrichment.js',
             './professional-arabic-enrichment.js',
             './professional-catalogue.js',
