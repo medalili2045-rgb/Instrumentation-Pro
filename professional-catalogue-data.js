@@ -265,5 +265,23 @@
     ]
   };
   for (const record of entries) record.references.push(...(diagnosticManuals[record.id] || []));
+  const extendedDiagnosticManuals = {
+    "pressure-msv":[
+      {label:"Emerson Rosemount 305 Integral Manifold — official product family and 2/3/5-valve configurations",url:"https://www.emerson.com/en/measurement-instrumentation/products/rosemount-305-instrument-manifold-family"},
+      {label:"Emerson Rosemount Instrument Manifolds — official selection and function guide",url:"https://www.emerson.com/en/measurement-instrumentation/catalog/pressure-measurement/instrument-manifolds/"}
+    ],
+    "analysis-ait-cond":[
+      {label:"Endress+Hauser Liquiline CM44P — official operating instructions, conductivity sensor diagnostics",url:"https://bdih-download.endress.com/files/DLA/005056A500261EEE9FAF77E47149C52F/BA01570CFR_0923-00.pdf"}
+    ],
+    "analysis-fd":[
+      {label:"MSA FL5000 — official troubleshooting guide",url:"https://docs.msasafety.com/fl5000/en-us/FL5000%2010238682/Troubleshooting.htm"},
+      {label:"MSA FL5000 — official instruction manual",url:"https://docs.msasafety.com/fl5000/en-us/FL5000%2010238682/PDF/OPM_FL5000_10238682_US.pdf"}
+    ],
+    "switches-pickup":[
+      {label:"Barksdale/Dynalco magnetic pickup speed sensors — official selection guide (includes M155)",url:"https://www.barksdale.com/sites/default/files/literature/documents/Dynalco-Magnetic-Pickup-Speed-Sensors-D0601-A-08-24.pdf"},
+      {label:"Barksdale/Dynalco — official magnetic pickup operating principle",url:"https://www.barksdale.com/products/dynalco-magnetic-pickups"}
+    ]
+  };
+  for (const record of entries) record.references.push(...(extendedDiagnosticManuals[record.id] || []));
   window.InstrumentationProfessionalCatalogue = entries;
 })();
